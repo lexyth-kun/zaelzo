@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In &amp; Privé Membership | ZAELZO Maison de Parfum</title>
+  <meta name="description" content="Masuk atau daftar akun ZAELZO Privé untuk melacak pesanan, menyimpan wishlist parfum, mengumpulkan poin, dan mengakses rilis terbatas." />
+
+    <link rel="canonical" href="https://zaelzo.biz.id/login/" />
+  <meta property="og:site_name" content="ZAELZO — Maison de Parfum" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zaelzo.biz.id/login/" />
+  <meta property="og:title" content="Sign In &amp; Privé Membership | ZAELZO Maison de Parfum" />
+  <meta property="og:description" content="Masuk atau daftar akun ZAELZO Privé untuk melacak pesanan, menyimpan wishlist parfum, mengumpulkan poin, dan mengakses rilis terbatas." />
+  <meta property="og:image" content="https://zaelzo.biz.id/assets/editorial/hero-campaign.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sign In &amp; Privé Membership | ZAELZO Maison de Parfum" />
+  <meta name="twitter:description" content="Masuk atau daftar akun ZAELZO Privé untuk melacak pesanan, menyimpan wishlist parfum, mengumpulkan poin, dan mengakses rilis terbatas." />
+  <meta name="twitter:image" content="https://zaelzo.biz.id/assets/editorial/hero-campaign.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <div id="zaelzo-header-mount"></div>
+
+  <main>
+    <section class="auth-split">
+      <!-- Left Editorial Campaign Column -->
+      <div class="auth-visual-side">
+        <img src="/assets/editorial/hero-campaign.jpg" alt="ZAELZO Extrait de Parfum Flacons" />
+        <div class="auth-visual-scrim" aria-hidden="true"></div>
+        <div class="auth-visual-copy">
+          <span class="eyebrow">ZAELZO Privé · Private Circle</span>
+          <h1 class="display-serif" style="font-size:clamp(2.2rem,4vw,3.4rem);margin-top:0.65rem;line-height:1.06;">
+            Enter the World of <em>ZAELZO</em>.
+          </h1>
+          <p style="margin-top:1rem;color:rgba(246,243,238,0.74);font-size:0.92rem;line-height:1.75;">
+            Nikmati akses lebih awal untuk batch terbatas, riwayat pesanan tersinkronisasi, profil aroma pribadi, dan poin loyalitas setiap pembelian.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Column -->
+      <div class="auth-form-side">
+        <div class="auth-card">
+          <div id="already-logged-banner" style="display:none;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.9rem 1rem;background:var(--sand);border:1px solid var(--ink-border);"></div>
+
+          <div>
+            <span class="eyebrow">Member Access</span>
+            <h2 class="section-heading" style="margin-top:0.35rem;">Account Concierge</h2>
+          </div>
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab-btn is-active" data-auth-tab="login">Sign In</button>
+            <button type="button" class="auth-tab-btn" data-auth-tab="register">Create Account</button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form class="auth-form" id="login-form">
+            <div class="field">
+              <label for="login-email">Email Address</label>
+              <input id="login-email" name="email" type="email" required placeholder="nama@email.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" required placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;">
+              <label class="filter-check"><input type="checkbox" checked /><span>Keep me signed in</span></label>
+              <button type="button" id="forgot-password-btn" style="color:var(--ink-muted);text-decoration:underline;">Forgot password?</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:0.35rem;">Sign In to ZAELZO Privé</button>
+          </form>
+
+          <!-- Register Form -->
+          <form class="auth-form" id="register-form" style="display:none;">
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" name="name" type="text" required placeholder="Nama lengkap Anda" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="reg-email">Email Address</label>
+              <input id="reg-email" name="email" type="email" required placeholder="nama@email.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="reg-password">Create Password</label>
+              <input id="reg-password" name="password" type="password" required minlength="6" placeholder="Minimal 6 karakter" autocomplete="new-password" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:0.35rem;">Join ZAELZO Privé</button>
+          </form>
+
+          <p style="font-size:0.76rem;color:var(--ink-subtle);line-height:1.6;">
+            Dengan melanjutkan, Anda menyetujui ketentuan layanan dan kebijakan privasi Maison ZAELZO.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="zaelzo-footer-mount"></div>
+
+  <script src="/js/products.js" defer></script>
+  <script src="/js/store.js" defer></script>
+  <script src="/js/ui.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+</body>
+</html>

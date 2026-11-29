@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Halaman Tidak Ditemukan | ZAELZO Maison de Parfum</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+</head>
+<body class="theme-dark-top" style="background:var(--noir);color:var(--alabaster);">
+  <div id="zaelzo-header-mount"></div>
+
+  <main style="display:flex;align-items:center;justify-content:center;min-height:74vh;padding:clamp(4rem,8vw,7rem) var(--gutter);text-align:center;">
+    <div style="max-width:540px;">
+      <span class="eyebrow">404 · Page Not Found</span>
+      <h1 class="display-serif" style="font-size:clamp(2.6rem,6vw,4.5rem);margin-top:0.85rem;line-height:1.02;">
+        A Scent Lost in <em>Silence.</em>
+      </h1>
+      <p class="section-sub section-sub--light" style="margin:1.25rem auto 2.2rem;">
+        Halaman yang Anda cari tidak tersedia atau telah dipindahkan. Kembali ke beranda atau jelajahi koleksi Extrait de Parfum ZAELZO.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+        <a href="/" class="btn btn-light">Back to Home</a>
+        <a href="/collection/" class="btn btn-outline-light">Explore Collection</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="zaelzo-footer-mount"></div>
+
+  <script src="/js/products.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.ZAELZO_UI.mountShell({ transparentHeader: false });
+    });
+  </script>
+</body>
+</html>

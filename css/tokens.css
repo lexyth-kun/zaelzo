@@ -1,0 +1,102 @@
+/* ==========================================================================
+   ZAELZO — MAISON DE PARFUM
+   Design System Tokens · Quiet Luxury & Haute Parfumerie
+   ========================================================================== */
+
+:root {
+  /* Core Luxury Palette (Obsidian, Warm Alabaster, Burnished Champagne) */
+  --noir: #0b0a09;
+  --noir-elevated: #141210;
+  --noir-surface: #1b1815;
+  --noir-border: rgba(246, 243, 238, 0.12);
+  --noir-border-strong: rgba(246, 243, 238, 0.24);
+
+  --alabaster: #f6f3ee;
+  --ivory: #fbf9f6;
+  --paper: #ffffff;
+  --sand: #ece6dc;
+  --sand-deep: #dfd7ca;
+
+  --ink: #171513;
+  --ink-muted: #5f5951;
+  --ink-subtle: #8c847a;
+  --ink-border: rgba(23, 21, 19, 0.11);
+  --ink-border-strong: rgba(23, 21, 19, 0.24);
+
+  --bronze: #b8935a;
+  --bronze-light: #d1b27e;
+  --bronze-dark: #8e6c38;
+  --bronze-tint: rgba(184, 147, 90, 0.12);
+
+  /* Semantic Status Colors (Restrained Luxury) */
+  --status-sale: #8c3424;
+  --status-success: #2f5944;
+  --status-error: #9e3226;
+
+  /* Fluid Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: 0.72rem;
+  --text-sm: 0.84rem;
+  --text-base: 0.96rem;
+  --text-md: 1.08rem;
+  --text-lg: clamp(1.2rem, 1.5vw, 1.4rem);
+  --text-xl: clamp(1.6rem, 2.5vw, 2.2rem);
+  --text-2xl: clamp(2.1rem, 4vw, 3.35rem);
+  --text-3xl: clamp(2.85rem, 6vw, 5.2rem);
+  --text-hero: clamp(3.1rem, 7.6vw, 6.8rem);
+
+  /* Spacing Scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.875rem;
+  --space-md: 1.35rem;
+  --space-lg: 2.25rem;
+  --space-xl: 3.75rem;
+  --space-2xl: clamp(4.5rem, 9vw, 8.5rem);
+
+  /* Layout */
+  --container-max: 1380px;
+  --container-narrow: 1080px;
+  --gutter: clamp(1.1rem, 3.8vw, 3.25rem);
+  --header-h: 74px;
+  --marquee-h: 34px;
+
+  /* Radii (Architectural & Crisp) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  /* Elevation & Transitions */
+  --shadow-subtle: 0 8px 30px rgba(11, 10, 9, 0.06);
+  --shadow-card: 0 18px 50px rgba(11, 10, 9, 0.09);
+  --shadow-drawer: -20px 0 60px rgba(11, 10, 9, 0.24);
+  --shadow-modal: 0 32px 90px rgba(11, 10, 9, 0.36);
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-slow: 750ms;
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 50;
+  --z-overlay: 80;
+  --z-drawer: 90;
+  --z-modal: 100;
+  --z-toast: 120;
+  --z-preloader: 200;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-h: 64px;
+    --marquee-h: 30px;
+  }
+}
