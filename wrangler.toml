@@ -1,0 +1,12 @@
+name = "zaelzo"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+# Setelah membuat D1 database di Cloudflare Dashboard (Workers & Pages -> D1 SQL Database):
+# Ganti database_id di bawah dengan ID database D1 Anda, ATAU atur binding "DB" langsung
+# lewat Cloudflare Dashboard -> Pages -> zaelzo -> Settings -> Bindings -> Add D1 database (Variable name: DB).
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "zaelzo-db"
+# database_id = "PASTE-YOUR-D1-DATABASE-ID-HERE"

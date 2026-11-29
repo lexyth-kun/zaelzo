@@ -980,7 +980,9 @@ ol {
   color: var(--ink);
   border-bottom: 1px solid var(--ink-border);
   transform: translateY(-100%);
-  transition: transform var(--dur-base) var(--ease-luxury);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-luxury), visibility var(--dur-base) ease;
   max-height: 86vh;
   overflow-y: auto;
   box-shadow: var(--shadow-modal);
@@ -988,6 +990,8 @@ ol {
 
 .search-overlay.is-open {
   transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .search-overlay-inner {

@@ -1,6 +1,7 @@
 /* ==========================================================================
    ZAELZO — MAISON DE PARFUM
    Authentication (/login/) & ZAELZO Privé Member Dashboard (/account/)
+   Clean accounts (0 orders & 0 pts on sign-up) + Cloudflare D1 Sync + WA Pay CTA
    ========================================================================== */
 
 (function () {
@@ -12,19 +13,39 @@
 
     window.ZAELZO_UI.mountShell({ transparentHeader: false });
 
-    // If already signed in, show quick link banner or allow redirect
-    const existing = window.ZAELZO_STORE.getUser();
-    const banner = document.getElementById('already-logged-banner');
-    if (existing && banner) {
-      banner.style.display = 'flex';
-      banner.innerHTML = `
-        <span style="font-size:0.84rem;">Masuk sebagai <strong>${existing.name}</strong> (${existing.email})</span>
-        <a href="/account/" class="btn btn-primary btn-sm">Buka Akun</a>
-      `;
+    const errorBox = document.createElement('div');
+    errorBox.className = 'auth-error-box';
+    errorBox.style.display = 'none';
+    loginForm.parentNode.insertBefore(errorBox, loginForm);
+
+    function showAuthError(msg) {
+      if (!msg) {
+        errorBox.style.display = 'none';
+        errorBox.textContent = '';
+      } else {
+        errorBox.style.display = 'block';
+        errorBox.textContent = msg;
+      }
     }
+
+    function updateExistingBanner() {
+      const existing = window.ZAELZO_STORE.getUser();
+      const banner = document.getElementById('already-logged-banner');
+      if (existing && banner) {
+        banner.style.display = 'flex';
+        banner.innerHTML = `
+          <span style="font-size:0.84rem;">Masuk sebagai <strong>${existing.name}</strong> (${existing.email})</span>
+          <a href="/account/" class="btn btn-primary btn-sm">Buka Akun</a>
+        `;
+      }
+    }
+
+    updateExistingBanner();
+    window.ZAELZO_STORE.syncSession().then(updateExistingBanner);
 
     tabBtns.forEach((btn) =>
       btn.addEventListener('click', () => {
+        showAuthError('');
         const mode = btn.dataset.authTab;
         tabBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
         loginForm.style.display = mode === 'login' ? 'flex' : 'none';
@@ -32,31 +53,63 @@
       })
     );
 
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      showAuthError('');
+      const submitBtn = loginForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Memverifikasi...';
+      }
       const fd = new FormData(e.target);
-      window.ZAELZO_STORE.loginUser({ email: fd.get('email') });
+      const res = await window.ZAELZO_STORE.loginUser({
+        email: fd.get('email'),
+        password: fd.get('password')
+      });
+      if (!res.ok) {
+        showAuthError(res.error || 'Gagal masuk.');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In to ZAELZO Privé';
+        }
+        return;
+      }
       window.ZAELZO_UI.toast('Selamat datang kembali di ZAELZO Privé.');
-      setTimeout(() => (window.location.href = '/account/'), 550);
+      setTimeout(() => (window.location.href = '/account/'), 450);
     });
 
-    registerForm.addEventListener('submit', (e) => {
+    registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      showAuthError('');
+      const submitBtn = registerForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Membuat Akun...';
+      }
       const fd = new FormData(e.target);
-      window.ZAELZO_STORE.loginUser({
+      const res = await window.ZAELZO_STORE.registerUser({
         name: fd.get('name'),
-        email: fd.get('email')
+        email: fd.get('email'),
+        password: fd.get('password')
       });
+      if (!res.ok) {
+        showAuthError(res.error || 'Gagal mendaftar.');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Join ZAELZO Privé';
+        }
+        return;
+      }
       window.ZAELZO_UI.toast('Akun ZAELZO Privé Anda berhasil dibuat.');
-      setTimeout(() => (window.location.href = '/account/'), 550);
+      setTimeout(() => (window.location.href = '/account/'), 450);
     });
 
     document.getElementById('forgot-password-btn')?.addEventListener('click', () => {
       const emailVal = loginForm.querySelector('[name="email"]')?.value;
       window.ZAELZO_UI.toast(
         emailVal
-          ? `Tautan reset kata sandi telah dikirim ke ${emailVal}.`
-          : 'Masukkan email Anda terlebih dahulu untuk menerima tautan reset.'
+          ? `Silakan hubungi Concierge WhatsApp ZAELZO untuk pemulihan akun ${emailVal}.`
+          : 'Masukkan email Anda terlebih dahulu.'
       );
     });
   }
@@ -67,78 +120,106 @@
 
     window.ZAELZO_UI.mountShell({ transparentHeader: false });
 
-    let user = window.ZAELZO_STORE.getUser();
-    if (!user) {
-      root.innerHTML = `
-        <div style="text-align:center;padding:5rem 1.5rem;background:var(--paper);border:1px solid var(--ink-border);margin-block:2.5rem 4rem;">
-          <span class="eyebrow">ZAELZO Privé</span>
-          <h2 class="section-heading" style="margin-top:0.65rem;">Silakan Masuk ke Akun Anda</h2>
-          <p class="section-sub" style="margin:0.85rem auto 1.75rem;">Kelola riwayat pesanan, wishlist parfum, poin loyalitas, dan profil aroma pribadi Anda.</p>
-          <a href="/login/" class="btn btn-primary">Sign In / Create Account</a>
-        </div>
-      `;
-      return;
-    }
-
     let activePanel = 'overview';
 
     function render() {
-      user = window.ZAELZO_STORE.getUser();
+      const user = window.ZAELZO_STORE.getUser();
+      if (!user) {
+        root.innerHTML = `
+          <div style="text-align:center;padding:5rem 1.5rem;background:var(--paper);border:1px solid var(--ink-border);margin-block:2.5rem 4rem;">
+            <span class="eyebrow">ZAELZO Privé</span>
+            <h2 class="section-heading" style="margin-top:0.65rem;">Silakan Masuk ke Akun Anda</h2>
+            <p class="section-sub" style="margin:0.85rem auto 1.75rem;">Kelola riwayat pesanan, wishlist parfum, poin loyalitas, dan profil aroma pribadi Anda.</p>
+            <a href="/login/" class="btn btn-primary">Sign In / Create Account</a>
+          </div>
+        `;
+        return;
+      }
+
       const orders = window.ZAELZO_STORE.getOrders();
       const wishlistIds = window.ZAELZO_STORE.getWishlist();
       const wishlistProducts = wishlistIds
         .map((id) => window.ZAELZO_CATALOG.getById(id))
         .filter(Boolean);
       const scentProfile = window.ZAELZO_STORE.getScentProfile();
+      const payApi = window.ZAELZO_PAYMENT_CONFIG;
 
       let panelHTML = '';
       if (activePanel === 'overview' || activePanel === 'orders') {
+        const ordersHTML = orders.length
+          ? orders
+              .map((o) => {
+                const isPending =
+                  (o.status || '').toLowerCase().includes('menunggu') ||
+                  (o.status || '').toLowerCase().includes('awaiting');
+                const waUrl = payApi ? payApi.buildWhatsAppConfirmUrl(o) : '#';
+                return `
+                  <article class="order-card">
+                    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;padding-bottom:0.85rem;border-bottom:1px solid var(--ink-border);">
+                      <div>
+                        <strong>Order #${o.id}</strong>
+                        <span style="font-size:0.78rem;color:var(--ink-muted);margin-left:0.65rem;">${o.date}</span>
+                      </div>
+                      <span class="badge ${isPending ? 'badge--bronze' : ''}">${o.status}</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:0.65rem;padding-block:0.9rem;">
+                      ${(o.items || [])
+                        .map(
+                          (i) => `
+                          <div style="display:flex;justify-content:space-between;font-size:0.88rem;gap:0.75rem;">
+                            <span>${i.name} (${i.size}) × ${i.qty}</span>
+                            <span>${window.ZAELZO_CATALOG.formatIDR(i.price * i.qty)}</span>
+                          </div>
+                        `
+                        )
+                        .join('')}
+                      ${o.vial ? `<div style="font-size:0.78rem;color:var(--status-success);">+ Complimentary Vial: ${o.vial}</div>` : ''}
+                      ${o.uniqueCode ? `<div style="font-size:0.78rem;color:var(--bronze-dark);">Kode Unik 3 Digit: +Rp ${o.uniqueCode}</div>` : ''}
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;padding-top:0.75rem;border-top:1px solid var(--ink-border);font-size:0.9rem;">
+                      <span style="color:var(--ink-muted);">${o.payment}</span>
+                      <strong>Total Transfer: ${window.ZAELZO_CATALOG.formatIDR(o.total)}</strong>
+                    </div>
+                    ${
+                      isPending && payApi
+                        ? `
+                        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;padding-top:0.85rem;border-top:1px dashed var(--ink-border);">
+                          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Konfirmasi via WhatsApp</a>
+                          <button type="button" class="btn btn-outline btn-sm" data-copy-order-total="${o.total}">Salin Nominal (${o.total})</button>
+                        </div>
+                      `
+                        : ''
+                    }
+                  </article>
+                `;
+              })
+              .join('')
+          : `
+            <div class="order-empty-box">
+              <span class="eyebrow eyebrow--muted">Order History</span>
+              <h4 class="display-serif" style="font-size:1.65rem;margin-top:0.4rem;">Belum Ada Pesanan</h4>
+              <p style="color:var(--ink-muted);font-size:0.88rem;max-width:40ch;margin:0.6rem auto 1.4rem;line-height:1.65;">
+                Riwayat pesanan Anda masih kosong. Setiap pembelian parfum ZAELZO termasuk gratis 1 vial 2ML pilihan Anda.
+              </p>
+              <a href="/collection/" class="btn btn-primary btn-sm">Explore Collection</a>
+            </div>
+          `;
+
         panelHTML = `
           <div class="loyalty-card">
             <div>
-              <span class="eyebrow">${user.tier} Member · Since ${user.joinedAt}</span>
+              <span class="eyebrow">${user.tier || 'Privé Member'} · Since ${user.joinedAt || '2026'}</span>
               <h2 class="display-serif" style="font-size:2.1rem;margin-top:0.35rem;">${user.name}</h2>
               <p style="font-size:0.84rem;color:rgba(246,243,238,0.68);">${user.email}</p>
             </div>
             <div style="text-align:right;">
               <span class="eyebrow eyebrow--light">Privé Balance</span>
-              <div class="display-serif" style="font-size:2.3rem;color:var(--bronze-light);">${user.points.toLocaleString('id-ID')} pts</div>
+              <div class="display-serif" style="font-size:2.3rem;color:var(--bronze-light);">${(Number(user.points) || 0).toLocaleString('id-ID')} pts</div>
             </div>
           </div>
 
           <h3 class="display-serif" style="font-size:1.75rem;margin-bottom:1.1rem;">Order History (${orders.length})</h3>
-          ${orders
-            .map(
-              (o) => `
-              <article class="order-card">
-                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;padding-bottom:0.85rem;border-bottom:1px solid var(--ink-border);">
-                  <div>
-                    <strong>Order #${o.id}</strong>
-                    <span style="font-size:0.78rem;color:var(--ink-muted);margin-left:0.65rem;">${o.date}</span>
-                  </div>
-                  <span class="badge badge--bronze">${o.status}</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:0.65rem;padding-block:0.9rem;">
-                  ${o.items
-                    .map(
-                      (i) => `
-                      <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
-                        <span>${i.name} (${i.size}) × ${i.qty}</span>
-                        <span>${window.ZAELZO_CATALOG.formatIDR(i.price * i.qty)}</span>
-                      </div>
-                    `
-                    )
-                    .join('')}
-                  ${o.vial ? `<div style="font-size:0.78rem;color:var(--status-success);">+ Complimentary Vial: ${o.vial}</div>` : ''}
-                </div>
-                <div style="display:flex;justify-content:space-between;padding-top:0.75rem;border-top:1px solid var(--ink-border);font-size:0.9rem;">
-                  <span style="color:var(--ink-muted);">${o.payment}</span>
-                  <strong>Total: ${window.ZAELZO_CATALOG.formatIDR(o.total)}</strong>
-                </div>
-              </article>
-            `
-            )
-            .join('')}
+          ${ordersHTML}
         `;
       } else if (activePanel === 'wishlist') {
         panelHTML = `
@@ -204,10 +285,19 @@
           render();
         })
       );
-      root.querySelector('#account-logout-btn')?.addEventListener('click', () => {
-        window.ZAELZO_STORE.logoutUser();
+      root.querySelectorAll('[data-copy-order-total]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const val = b.dataset.copyOrderTotal;
+          window.ZAELZO_PAYMENT_CONFIG?.copyToClipboard(
+            val,
+            `Nominal ${window.ZAELZO_CATALOG.formatIDR(Number(val))} disalin.`
+          );
+        })
+      );
+      root.querySelector('#account-logout-btn')?.addEventListener('click', async () => {
+        await window.ZAELZO_STORE.logoutUser();
         window.ZAELZO_UI.toast('Anda telah keluar dari akun ZAELZO Privé.');
-        setTimeout(() => (window.location.href = '/login/'), 500);
+        setTimeout(() => (window.location.href = '/login/'), 400);
       });
 
       const wishGrid = document.getElementById('account-wishlist-grid');
@@ -216,6 +306,9 @@
 
     render();
     window.ZAELZO_STORE.subscribe(render);
+    window.ZAELZO_STORE.syncSession().then(() => {
+      window.ZAELZO_STORE.syncOrders().then(render);
+    });
   }
 
   function boot() {

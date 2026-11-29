@@ -1,6 +1,7 @@
 /* ==========================================================================
    ZAELZO — MAISON DE PARFUM
-   Indonesian Luxury Checkout Flow (/checkout/)
+   Indonesian Boutique Checkout Flow (/checkout/)
+   Manual Payment: QRIS Statis & Bank Transfer + 3-Digit Unique Code + WhatsApp
    ========================================================================== */
 
 (function () {
@@ -23,6 +24,8 @@
       return;
     }
 
+    const payApi = window.ZAELZO_PAYMENT_CONFIG;
+    const payCfg = payApi.CONFIG;
     const user = window.ZAELZO_STORE.getUser();
     const subtotal = window.ZAELZO_STORE.getSubtotal();
     const promo = window.ZAELZO_STORE.getPromo();
@@ -35,12 +38,20 @@
         (v) => v.id === window.ZAELZO_STORE.getFreeVial()
       ) || window.ZAELZO_CATALOG.FREE_VIALS[0];
 
+    // Generate 3-digit unique verification code for this checkout session
+    const uniqueCode = payApi.generateUniqueCode();
+
     let shippingCost = freeShipEligible ? 0 : 22000;
     let shippingMethod = 'JNE YES / Express Insured';
-    let paymentMethod = 'QRIS Instant (BCA / Mandiri / GoPay / OVO)';
+    let paymentChannel = payCfg.qris.id;
+    let paymentLabel = payCfg.qris.label;
+
+    function getGrandTotal() {
+      return Math.max(0, subtotal - discount + giftFee + shippingCost + uniqueCode);
+    }
 
     function updateSummaryNumbers() {
-      const total = Math.max(0, subtotal - discount + giftFee + shippingCost);
+      const total = getGrandTotal();
       const shipEl = document.getElementById('co-shipping-val');
       const totalEl = document.getElementById('co-total-val');
       const btnEl = document.getElementById('co-submit-btn');
@@ -50,11 +61,31 @@
             ? 'Complimentary'
             : window.ZAELZO_CATALOG.formatIDR(shippingCost);
       }
-      if (totalEl) totalEl.textContent = window.ZAELZO_CATALOG.formatIDR(total);
+      if (totalEl) {
+        const parts = payApi.formatTransferAmountParts(total);
+        totalEl.innerHTML = `${parts.prefix}<span class="unique-code-accent">${parts.lastThree}</span>`;
+      }
       if (btnEl) {
-        btnEl.textContent = `Complete Order — ${window.ZAELZO_CATALOG.formatIDR(total)}`;
+        btnEl.textContent = `Buat Pesanan — ${window.ZAELZO_CATALOG.formatIDR(total)}`;
       }
     }
+
+    const bankCardsHTML = payCfg.banks
+      .map(
+        (b) => `
+        <label class="radio-card">
+          <span class="radio-card-left">
+            <input type="radio" name="payment" value="${b.id}" data-label="${b.label}" />
+            <span>
+              <strong style="display:block;font-size:0.9rem;">${b.label}</strong>
+              <span style="font-size:0.78rem;color:var(--ink-muted);">Transfer manual a.n. ${b.accountHolder} + kode unik 3 digit</span>
+            </span>
+          </span>
+          <span class="eyebrow eyebrow--muted" style="font-size:0.64rem;">${b.bankName.replace('Bank ', '')}</span>
+        </label>
+      `
+      )
+      .join('');
 
     root.innerHTML = `
       <form class="commerce-grid" id="checkout-form">
@@ -72,7 +103,7 @@
               </div>
               <div class="field">
                 <label for="co-phone">Nomor WhatsApp / Telepon</label>
-                <input id="co-phone" name="phone" type="tel" required placeholder="+62 812 3456 7890" />
+                <input id="co-phone" name="phone" type="tel" required placeholder="0812 3456 7890" />
               </div>
               <div class="field">
                 <label for="co-city">Kota / Kabupaten</label>
@@ -101,7 +132,7 @@
 
               <label class="radio-card">
                 <span class="radio-card-left">
-                  <input type="radio" name="shipping" value="32000" data-label="Paxel Same-Day Cold-Safe" />
+                  <input type="radio" name="shipping" value="32000" data-label="Paxel Same-Day Climate-Safe" />
                   <span>
                     <strong style="display:block;font-size:0.9rem;">Paxel Same-Day Climate-Safe</strong>
                     <span style="font-size:0.78rem;color:var(--ink-muted);">Jabodetabek, Bandung, Surabaya &amp; Bali</span>
@@ -128,37 +159,19 @@
             <div class="radio-card-list">
               <label class="radio-card">
                 <span class="radio-card-left">
-                  <input type="radio" name="payment" value="QRIS Instant (BCA / Mandiri / GoPay / OVO)" checked />
+                  <input type="radio" name="payment" value="${payCfg.qris.id}" data-label="${payCfg.qris.label}" checked />
                   <span>
-                    <strong style="display:block;font-size:0.9rem;">QRIS Instant</strong>
-                    <span style="font-size:0.78rem;color:var(--ink-muted);">Scan QR lewat semua m-Banking &amp; E-Wallet Indonesia</span>
+                    <strong style="display:block;font-size:0.9rem;">${payCfg.qris.label}</strong>
+                    <span style="font-size:0.78rem;color:var(--ink-muted);">Scan QRIS ZAELZO lewat semua m-Banking &amp; E-Wallet + kode unik 3 digit</span>
                   </span>
                 </span>
-                <span class="eyebrow" style="font-size:0.64rem;">Instant</span>
+                <span class="eyebrow" style="font-size:0.64rem;">QRIS</span>
               </label>
-
-              <label class="radio-card">
-                <span class="radio-card-left">
-                  <input type="radio" name="payment" value="Virtual Account (BCA / Mandiri / BNI / BRI)" />
-                  <span>
-                    <strong style="display:block;font-size:0.9rem;">Virtual Account Bank</strong>
-                    <span style="font-size:0.78rem;color:var(--ink-muted);">BCA, Bank Mandiri, BNI, BRI — verifikasi otomatis</span>
-                  </span>
-                </span>
-                <span class="eyebrow eyebrow--muted" style="font-size:0.64rem;">Auto</span>
-              </label>
-
-              <label class="radio-card">
-                <span class="radio-card-left">
-                  <input type="radio" name="payment" value="Credit / Debit Card (Visa / Mastercard)" />
-                  <span>
-                    <strong style="display:block;font-size:0.9rem;">Kartu Kredit / Debit (Visa, Mastercard, JCB)</strong>
-                    <span style="font-size:0.78rem;color:var(--ink-muted);">Enkripsi 3D Secure · Cicilan 0% tersedia</span>
-                  </span>
-                </span>
-                <span class="eyebrow eyebrow--muted" style="font-size:0.64rem;">3DS</span>
-              </label>
+              ${bankCardsHTML}
             </div>
+            <p style="font-size:0.78rem;color:var(--ink-muted);line-height:1.6;">
+              Kode unik 3 digit (<strong>+Rp ${uniqueCode}</strong>) ditambahkan otomatis untuk mempermudah pengecekan mutasi, lalu konfirmasi bukti transfer langsung via WhatsApp Admin ZAELZO.
+            </p>
           </div>
         </div>
 
@@ -187,8 +200,12 @@
             ${gift.enabled ? `<div class="summary-line"><span>Signature Gift Box</span><span>${window.ZAELZO_CATALOG.formatIDR(giftFee)}</span></div>` : ''}
             ${promo ? `<div class="summary-line" style="color:var(--status-success);"><span>Promo (${promo.code})</span><span>-${window.ZAELZO_CATALOG.formatIDR(discount)}</span></div>` : ''}
             <div class="summary-line"><span>Shipping</span><span id="co-shipping-val"></span></div>
+            <div class="summary-line">
+              <span>Kode Unik Verifikasi (3 Digit)</span>
+              <span style="color:var(--bronze-dark);font-weight:600;">+Rp ${uniqueCode}</span>
+            </div>
             <div class="summary-line is-total">
-              <span>Total</span>
+              <span>Total Transfer</span>
               <span class="display-serif" style="font-size:1.6rem;" id="co-total-val"></span>
             </div>
           </div>
@@ -208,56 +225,171 @@
     );
     root.querySelectorAll('[name="payment"]').forEach((r) =>
       r.addEventListener('change', () => {
-        paymentMethod = r.value;
+        paymentChannel = r.value;
+        paymentLabel = r.dataset.label;
       })
     );
 
     updateSummaryNumbers();
 
-    document.getElementById('checkout-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const total = Math.max(0, subtotal - discount + giftFee + shippingCost);
-      const order = window.ZAELZO_STORE.placeOrder({
-        customer: {
-          name: fd.get('name'),
-          email: fd.get('email'),
-          phone: fd.get('phone'),
-          city: fd.get('city'),
-          address: fd.get('address')
-        },
-        items,
-        subtotal,
-        discount,
-        shipping: shippingCost,
-        shippingMethod,
-        payment: paymentMethod,
-        vial: vialObj.name,
-        giftNote: gift.enabled ? gift.note : '',
-        total
-      });
+    function renderPaymentInvoice(order) {
+      const parts = payApi.formatTransferAmountParts(order.total);
+      const waUrl = payApi.buildWhatsAppConfirmUrl(order);
+      const isQRIS = order.paymentChannel === payCfg.qris.id;
+      const bank = payApi.getBankById(order.paymentChannel) || payCfg.banks[0];
+
+      const paymentInstructionHTML = isQRIS
+        ? `
+          <div class="qris-card-box">
+            <span class="eyebrow">Scan QRIS Statis</span>
+            <h3 class="display-serif" style="font-size:1.6rem;margin-top:0.25rem;">${payCfg.qris.merchantName}</h3>
+            <p style="font-size:0.75rem;color:var(--ink-subtle);margin-bottom:1.1rem;">NMID: ${payCfg.qris.nmid}</p>
+            <div class="qris-frame">
+              <img src="${payCfg.qris.image}" alt="QRIS ZAELZO Maison de Parfum" />
+            </div>
+            <p style="font-size:0.82rem;color:var(--ink-muted);max-width:44ch;margin:1rem auto 1.15rem;line-height:1.65;">
+              ${payCfg.qris.note}
+            </p>
+            <a href="${payCfg.qris.image}" download="QRIS-ZAELZO.svg" class="btn btn-outline btn-sm">Download QRIS</a>
+          </div>
+        `
+        : `
+          <div class="bank-card-box">
+            <span class="eyebrow">Transfer Rekening Resmi</span>
+            <h3 class="display-serif" style="font-size:1.75rem;margin-top:0.3rem;">${bank.bankName}</h3>
+            <div class="bank-account-row">
+              <div>
+                <span style="display:block;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-subtle);">Nomor Rekening</span>
+                <strong class="bank-account-num" id="invoice-bank-num">${bank.accountNumber}</strong>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="copy-bank-btn">Salin No. Rek</button>
+            </div>
+            <div class="bank-meta-row">
+              <span>Atas Nama: <strong>${bank.accountHolder}</strong></span>
+              <span>${bank.branch}</span>
+            </div>
+          </div>
+        `;
 
       root.innerHTML = `
-        <div style="max-width:680px;margin:3rem auto 5rem;background:var(--paper);border:1px solid var(--ink-border);padding:clamp(2rem,4vw,3.25rem);text-align:center;">
-          <span class="eyebrow">Order Confirmed · Maison ZAELZO</span>
-          <h2 class="section-heading" style="margin-top:0.65rem;">Terima Kasih, ${order.customer.name}</h2>
-          <p style="color:var(--ink-muted);margin-top:0.85rem;line-height:1.7;">
-            Pesanan Anda <strong>#${order.id}</strong> telah diterima. Tim atelier kami sedang menyiapkan flakon ZAELZO beserta gratis <strong>${order.vial}</strong> untuk pengiriman via ${order.shippingMethod}.
-          </p>
-          <div style="margin-block:2rem;padding:1.25rem;background:var(--alabaster);border:1px solid var(--ink-border);text-align:left;display:grid;gap:0.55rem;font-size:0.88rem;">
-            <div style="display:flex;justify-content:space-between;"><span>Nomor Pesanan</span><strong>#${order.id}</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Metode Pembayaran</span><strong>${order.payment}</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Alamat Tujuan</span><strong>${order.customer.city}</strong></div>
-            <div style="display:flex;justify-content:space-between;padding-top:0.6rem;border-top:1px solid var(--ink-border);"><span>Total Pembayaran</span><strong class="display-serif" style="font-size:1.35rem;">${window.ZAELZO_CATALOG.formatIDR(order.total)}</strong></div>
+        <div class="payment-invoice-shell" id="checkout-invoice-panel">
+          <div class="invoice-header">
+            <span class="badge badge--bronze">Menunggu Pembayaran · Berlaku ${payCfg.paymentExpiryHours} Jam</span>
+            <h2 class="section-heading" style="margin-top:0.9rem;">Instruksi Pembayaran</h2>
+            <p style="color:var(--ink-muted);margin-top:0.55rem;line-height:1.7;">
+              Pesanan <strong>#${order.id}</strong> atas nama <strong>${order.customer.name}</strong> telah tercatat. Selesaikan pembayaran sesuai nominal persis di bawah ini agar pesanan Anda segera diproses.
+            </p>
           </div>
-          <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;">
-            <a href="/account/" class="btn btn-primary">Lihat Riwayat Pesanan</a>
-            <a href="/collection/" class="btn btn-outline">Kembali ke Collection</a>
+
+          <div class="transfer-amount-box">
+            <span class="eyebrow eyebrow--light">Total Transfer Persis (Termasuk Kode Unik +Rp ${order.uniqueCode})</span>
+            <div class="transfer-amount-value">
+              ${parts.prefix}<span class="transfer-unique-highlight">${parts.lastThree}</span>
+            </div>
+            <p class="transfer-amount-warn">
+              Mohon transfer tepat hingga <strong>3 digit terakhir (${parts.lastThree})</strong> untuk mempercepat verifikasi pesanan Anda.
+            </p>
+            <button type="button" class="btn btn-light btn-sm" id="copy-amount-btn">Salin Nominal (${parts.raw})</button>
+          </div>
+
+          ${paymentInstructionHTML}
+
+          <div class="invoice-wa-box">
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:1rem;line-height:1.65;">
+              Sudah melakukan transfer? Klik tombol di bawah untuk mengirim rincian pesanan &amp; lampirkan bukti transfer langsung ke WhatsApp Admin ZAELZO.
+            </p>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full" id="confirm-wa-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.41ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.87 9.87 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.85-9.91 9.85Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>Konfirmasi Pembayaran via WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="invoice-details-grid">
+            <div class="invoice-detail-row"><span>Nomor Pesanan</span><strong>#${order.id}</strong></div>
+            <div class="invoice-detail-row"><span>Metode Pembayaran</span><strong>${order.payment}</strong></div>
+            <div class="invoice-detail-row"><span>Pengiriman</span><strong>${order.shippingMethod} · ${order.customer.city}</strong></div>
+            <div class="invoice-detail-row"><span>Free 2ML Vial</span><strong style="color:var(--status-success);">${order.vial}</strong></div>
+            <div class="invoice-detail-row"><span>Subtotal Produk</span><span>${window.ZAELZO_CATALOG.formatIDR(order.subtotal)}</span></div>
+            ${order.discount ? `<div class="invoice-detail-row" style="color:var(--status-success);"><span>Diskon Promo</span><span>-${window.ZAELZO_CATALOG.formatIDR(order.discount)}</span></div>` : ''}
+            ${order.giftFee ? `<div class="invoice-detail-row"><span>Signature Gift Box</span><span>${window.ZAELZO_CATALOG.formatIDR(order.giftFee)}</span></div>` : ''}
+            <div class="invoice-detail-row"><span>Ongkos Kirim</span><span>${order.shipping === 0 ? 'Complimentary' : window.ZAELZO_CATALOG.formatIDR(order.shipping)}</span></div>
+            <div class="invoice-detail-row"><span>Kode Unik 3 Digit</span><strong style="color:var(--bronze-dark);">+Rp ${order.uniqueCode}</strong></div>
+            <div class="invoice-detail-row is-total">
+              <span>Total Transfer</span>
+              <strong class="display-serif" style="font-size:1.35rem;">${parts.full}</strong>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;margin-top:1.75rem;">
+            <a href="/account/" class="btn btn-outline">Lihat Riwayat Pesanan</a>
+            <a href="/collection/" class="btn btn-primary">Kembali ke Collection</a>
           </div>
         </div>
       `;
+
+      document.getElementById('copy-amount-btn')?.addEventListener('click', () => {
+        payApi.copyToClipboard(
+          parts.raw,
+          `Nominal ${parts.full} berhasil disalin.`
+        );
+      });
+
+      document.getElementById('copy-bank-btn')?.addEventListener('click', () => {
+        const cleanNum = String(bank.accountNumber).replace(/\s+/g, '');
+        payApi.copyToClipboard(
+          cleanNum,
+          `Nomor rekening ${bank.bankName} berhasil disalin.`
+        );
+      });
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      window.ZAELZO_UI.toast(`Pesanan #${order.id} berhasil dikonfirmasi.`);
+      window.ZAELZO_UI.toast(`Pesanan #${order.id} dibuat. Silakan selesaikan pembayaran.`);
+    }
+
+    document.getElementById('checkout-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('co-submit-btn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Membuat Pesanan...';
+      }
+
+      const fd = new FormData(e.target);
+      const total = getGrandTotal();
+
+      try {
+        const order = await window.ZAELZO_STORE.placeOrder({
+          customer: {
+            name: fd.get('name'),
+            email: fd.get('email'),
+            phone: fd.get('phone'),
+            city: fd.get('city'),
+            address: fd.get('address')
+          },
+          items,
+          subtotal,
+          discount,
+          giftFee,
+          shipping: shippingCost,
+          shippingMethod,
+          paymentChannel,
+          payment: paymentLabel,
+          vial: vialObj.name,
+          giftNote: gift.enabled ? gift.note : '',
+          uniqueCode,
+          total
+        });
+
+        renderPaymentInvoice(order);
+      } catch {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          updateSummaryNumbers();
+        }
+        window.ZAELZO_UI.toast('Terjadi kendala saat membuat pesanan. Silakan coba lagi.');
+      }
     });
   }
 

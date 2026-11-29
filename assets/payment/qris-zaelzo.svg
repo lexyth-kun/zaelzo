@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" role="img" aria-label="ZAELZO QRIS Placeholder">
+  <rect width="360" height="440" fill="#FBF9F6" />
+  <rect x="12" y="12" width="336" height="416" fill="none" stroke="#171513" stroke-opacity="0.16" stroke-width="1.2" />
+  <rect x="12" y="12" width="336" height="62" fill="#0B0A09" />
+  <text x="180" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="8" fill="#F6F3EE">ZAELZO</text>
+  <text x="180" y="61" text-anchor="middle" font-family="sans-serif" font-size="8.5" letter-spacing="3.5" fill="#D4B483">QRIS STATIS · MAISON DE PARFUM</text>
+
+  <!-- Stylized Placeholder QR Matrix -->
+  <g transform="translate(65, 102)" fill="#171513">
+    <rect x="0" y="0" width="230" height="230" fill="#FFFFFF" stroke="#171513" stroke-opacity="0.14" stroke-width="1" />
+    <!-- Top-left finder -->
+    <rect x="16" y="16" width="54" height="54" fill="none" stroke="#171513" stroke-width="7" />
+    <rect x="30" y="30" width="26" height="26" />
+    <!-- Top-right finder -->
+    <rect x="160" y="16" width="54" height="54" fill="none" stroke="#171513" stroke-width="7" />
+    <rect x="174" y="30" width="26" height="26" />
+    <!-- Bottom-left finder -->
+    <rect x="16" y="160" width="54" height="54" fill="none" stroke="#171513" stroke-width="7" />
+    <rect x="30" y="174" width="26" height="26" />
+    <!-- Decorative architectural QR pattern modules -->
+    <rect x="86" y="18" width="12" height="12" />
+    <rect x="110" y="18" width="12" height="12" />
+    <rect x="134" y="18" width="12" height="12" />
+    <rect x="98" y="36" width="12" height="12" />
+    <rect x="122" y="36" width="24" height="12" />
+    <rect x="86" y="56" width="24" height="12" />
+    <rect x="134" y="56" width="12" height="12" />
+    <rect x="18" y="88" width="12" height="12" />
+    <rect x="42" y="88" width="24" height="12" />
+    <rect x="18" y="112" width="24" height="12" />
+    <rect x="54" y="112" width="12" height="12" />
+    <rect x="30" y="134" width="36" height="12" />
+    <rect x="164" y="88" width="24" height="12" />
+    <rect x="200" y="88" width="14" height="12" />
+    <rect x="164" y="112" width="12" height="24" />
+    <rect x="188" y="112" width="26" height="12" />
+    <rect x="188" y="136" width="12" height="12" />
+    <rect x="88" y="164" width="12" height="12" />
+    <rect x="112" y="164" width="24" height="12" />
+    <rect x="150" y="164" width="12" height="24" />
+    <rect x="176" y="164" width="38" height="12" />
+    <rect x="88" y="188" width="24" height="24" />
+    <rect x="124" y="188" width="12" height="24" />
+    <rect x="162" y="196" width="24" height="16" />
+    <rect x="198" y="188" width="16" height="24" />
+    <!-- Center ZAELZO Monogram Emblem -->
+    <rect x="84" y="84" width="62" height="62" fill="#0B0A09" stroke="#B8935A" stroke-width="1.5" />
+    <text x="115" y="125" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#F6F3EE">Z</text>
+  </g>
+
+  <text x="180" y="362" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" letter-spacing="2.2" fill="#171513">QRIS PLACEHOLDER</text>
+  <text x="180" y="382" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#6B645C">Ganti dengan gambar QRIS resmi Anda di</text>
+  <text x="180" y="399" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#9A7642">assets/payment/qris-zaelzo.png</text>
+</svg>

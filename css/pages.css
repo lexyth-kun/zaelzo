@@ -1114,3 +1114,201 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   MANUAL PAYMENT INVOICE (QRIS STATIS, BANK TRANSFER, 3-DIGIT CODE & WHATSAPP)
+   ========================================================================== */
+.unique-code-accent {
+  color: var(--bronze-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.payment-invoice-shell {
+  max-width: 720px;
+  margin: 2.5rem auto 5rem;
+  background: var(--paper);
+  border: 1px solid var(--ink-border);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.invoice-header {
+  text-align: center;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--ink-border);
+}
+
+.transfer-amount-box {
+  margin-block: 1.75rem;
+  background: var(--noir);
+  color: var(--alabaster);
+  border: 1px solid rgba(184, 147, 90, 0.36);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.transfer-amount-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: var(--alabaster);
+}
+
+.transfer-unique-highlight {
+  color: var(--bronze-light);
+  padding: 0 0.22rem;
+  border-bottom: 2px solid var(--bronze-light);
+}
+
+.transfer-amount-warn {
+  font-size: 0.82rem;
+  color: rgba(246, 243, 238, 0.72);
+  max-width: 44ch;
+  line-height: 1.6;
+}
+
+.qris-card-box,
+.bank-card-box {
+  background: var(--ivory);
+  border: 1px solid var(--ink-border-strong);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.qris-frame {
+  width: min(100%, 275px);
+  margin-inline: auto;
+  background: #ffffff;
+  border: 1px solid var(--ink-border);
+  padding: 0.65rem;
+}
+
+.qris-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bank-card-box {
+  text-align: left;
+}
+
+.bank-account-row {
+  margin-top: 1.15rem;
+  padding: 1rem 1.15rem;
+  background: var(--paper);
+  border: 1px solid var(--ink-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.bank-account-num {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.bank-meta-row {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.invoice-wa-box {
+  background: var(--sand);
+  border: 1px solid var(--ink-border);
+  padding: 1.35rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.btn-whatsapp {
+  background-color: #144d37;
+  color: var(--alabaster);
+  border-color: #144d37;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+  padding: 0.85rem 1.1rem;
+}
+
+.btn-whatsapp:hover {
+  background-color: #0e3a29;
+  border-color: #0e3a29;
+  color: var(--ivory);
+}
+
+@media (max-width: 520px) {
+  .btn-whatsapp {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    padding: 0.8rem 0.85rem;
+  }
+  .invoice-detail-row {
+    font-size: 0.82rem;
+  }
+  .invoice-detail-row strong {
+    text-align: right;
+  }
+}
+
+.invoice-details-grid {
+  padding: 1.35rem;
+  background: var(--alabaster);
+  border: 1px solid var(--ink-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.invoice-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.invoice-detail-row span:first-child {
+  color: var(--ink-muted);
+}
+
+.invoice-detail-row.is-total {
+  padding-top: 0.7rem;
+  margin-top: 0.2rem;
+  border-top: 1px solid var(--ink-border-strong);
+  color: var(--ink);
+}
+
+.auth-error-box {
+  padding: 0.8rem 1rem;
+  background: rgba(155, 44, 44, 0.08);
+  border: 1px solid rgba(155, 44, 44, 0.35);
+  color: var(--status-error);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.order-empty-box {
+  background: var(--paper);
+  border: 1px solid var(--ink-border);
+  padding: clamp(2.25rem, 5vw, 3.5rem) 1.5rem;
+  text-align: center;
+}
+
