@@ -693,29 +693,20 @@
 }
 
 /* ==========================================================================
-   CHAPTER 2: CAMPAIGN FILM SHOWCASE (VIDEO PLACEHOLDER READY)
+   CHAPTER 2: CAMPAIGN FILM SHOWCASE (PURE AUTOPLAY CINEMA)
    ========================================================================== */
 .film-section {
   position: relative;
-  background: var(--noir-elevated);
+  background: var(--noir);
   color: var(--alabaster);
-  padding-block: var(--space-2xl);
+  padding-block: clamp(2rem, 5vw, 4.5rem);
   border-top: 1px solid var(--noir-border);
-}
-
-.film-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 
 .film-stage {
   position: relative;
-  aspect-ratio: 16 / 8.5;
-  min-height: 340px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   background: var(--noir);
   overflow: hidden;
   border: 1px solid var(--noir-border);
@@ -727,180 +718,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: 1;
-}
-
-.film-poster-motion {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.film-poster-motion img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: filmKenBurns 22s ease-in-out infinite alternate;
-  filter: brightness(0.78) contrast(1.06);
-}
-
-@keyframes filmKenBurns {
-  0% { transform: scale(1) translate3d(0, 0, 0); }
-  100% { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
-}
-
-.film-stage-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(11, 10, 9, 0.25) 0%, rgba(11, 10, 9, 0.14) 45%, rgba(11, 10, 9, 0.82) 100%);
+  display: block;
   pointer-events: none;
-}
-
-.film-stage-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  padding: clamp(1.25rem, 3.5vw, 3rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.film-top-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(246, 243, 238, 0.72);
-}
-
-.film-center-play {
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.85rem;
-  border: 1px solid rgba(246, 243, 238, 0.36);
-  background: rgba(11, 10, 9, 0.48);
-  backdrop-filter: blur(12px);
-  color: var(--alabaster);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  transition: all var(--dur-base) var(--ease-luxury);
-}
-
-.film-center-play:hover {
-  background: var(--alabaster);
-  color: var(--noir);
-  border-color: var(--alabaster);
-  transform: scale(1.03);
-}
-
-.film-bottom-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.film-caption {
-  font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2.6vw, 2.15rem);
-  font-weight: 300;
-  line-height: 1.15;
-  max-width: 28ch;
-}
-
-.film-controls {
-  display: flex;
-  gap: 0.6rem;
-}
-
-.film-ctrl-btn {
-  padding: 0.5rem 0.95rem;
-  border: 1px solid rgba(246, 243, 238, 0.28);
-  background: rgba(11, 10, 9, 0.55);
-  color: var(--alabaster);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  transition: all 180ms ease;
-}
-
-.film-ctrl-btn:hover {
-  background: var(--alabaster);
-  color: var(--noir);
-}
-
-/* Film Lightbox Modal */
-.film-lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
-  background: rgba(11, 10, 9, 0.94);
-  backdrop-filter: blur(16px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(1rem, 4vw, 3rem);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-
-.film-lightbox.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.film-lightbox-box {
-  position: relative;
-  width: min(100%, 1120px);
-  aspect-ratio: 16 / 9;
-  background: var(--noir);
-  border: 1px solid var(--noir-border-strong);
-  overflow: hidden;
-}
-
-.film-lightbox-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  z-index: 5;
-  width: 44px;
-  height: 44px;
-  background: rgba(11, 10, 9, 0.72);
-  border: 1px solid rgba(246, 243, 238, 0.26);
-  color: var(--alabaster);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.film-reel-caption {
-  position: absolute;
-  left: 2rem;
-  right: 2rem;
-  bottom: 2rem;
-  z-index: 4;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--alabaster);
 }
 
 @media (max-width: 680px) {
+  .film-section {
+    padding-block: 1.5rem;
+  }
+
   .film-stage {
-    aspect-ratio: 4 / 5;
-    min-height: 420px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
   }
 }
 

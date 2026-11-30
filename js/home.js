@@ -249,91 +249,52 @@
   }
 
   /* ========================================================================
-     2. CAMPAIGN FILM SHOWCASE & LIGHTBOX (Video Placeholder Ready)
+     2. CAMPAIGN FILM SHOWCASE (PURE AUTOPLAY & CONTINUOUS LOOP)
      ======================================================================== */
   function initFilmShowcase() {
     const videoEl = document.getElementById('campaign-video');
-    const toggleBtn = document.getElementById('film-play-toggle');
-    const muteBtn = document.getElementById('film-mute-toggle');
-    const openLightboxBtn = document.getElementById('open-film-lightbox');
-    const lightbox = document.getElementById('film-lightbox');
-    const closeLightboxBtn = document.getElementById('close-film-lightbox');
+    if (!videoEl) return;
 
-    let hasVideoSource = false;
-    function activateVideo() {
-      hasVideoSource = true;
-      if (videoEl) videoEl.style.opacity = '1';
-    }
-    if (videoEl) {
-      if (videoEl.readyState >= 2) {
-        activateVideo();
-      } else {
-        videoEl.addEventListener('loadeddata', activateVideo);
-        videoEl.addEventListener('canplay', activateVideo);
-        videoEl.addEventListener('playing', activateVideo);
-      }
-      videoEl.play().catch(() => {});
-      videoEl.addEventListener('error', () => {
-        hasVideoSource = false;
-        videoEl.style.display = 'none';
-      });
-    }
-    const lightboxVideo = lightbox?.querySelector('video');
-    if (lightboxVideo) {
-      if (lightboxVideo.readyState >= 2) lightboxVideo.style.opacity = '1';
-      lightboxVideo.addEventListener('loadeddata', () => {
-        lightboxVideo.style.opacity = '1';
-      });
-      lightboxVideo.addEventListener('canplay', () => {
-        lightboxVideo.style.opacity = '1';
-      });
-      lightboxVideo.addEventListener('playing', () => {
-        lightboxVideo.style.opacity = '1';
-      });
-    }
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.loop = true;
+    videoEl.playsInline = true;
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('webkit-playsinline', '');
 
-    let isPaused = false;
-    toggleBtn?.addEventListener('click', () => {
-      const posterImg = document.querySelector('.film-poster-motion img');
-      if (hasVideoSource && videoEl) {
-        if (videoEl.paused) {
-          videoEl.play();
-          toggleBtn.textContent = 'Pause';
-        } else {
-          videoEl.pause();
-          toggleBtn.textContent = 'Play';
+    const attemptPlay = () => {
+      if (videoEl.paused) {
+        const promise = videoEl.play();
+        if (promise && typeof promise.catch === 'function') {
+          promise.catch(() => {});
         }
-      } else if (posterImg) {
-        isPaused = !isPaused;
-        posterImg.style.animationPlayState = isPaused ? 'paused' : 'running';
-        toggleBtn.textContent = isPaused ? 'Play' : 'Pause';
       }
-    });
+    };
 
-    muteBtn?.addEventListener('click', () => {
-      if (hasVideoSource && videoEl) {
-        videoEl.muted = !videoEl.muted;
-        muteBtn.textContent = videoEl.muted ? 'Unmute' : 'Mute';
-      } else {
-        window.ZAELZO_UI.toast('Audio film aktif otomatis saat video kampanye Anda ditambahkan.');
-      }
-    });
+    attemptPlay();
+    videoEl.addEventListener('canplay', attemptPlay, { once: true });
+    videoEl.addEventListener('loadeddata', attemptPlay, { once: true });
 
-    openLightboxBtn?.addEventListener('click', () => {
-      if (!lightbox) return;
-      lightbox.classList.add('is-open');
-      document.body.classList.add('no-scroll');
-    });
-
-    function closeFilmModal() {
-      lightbox?.classList.remove('is-open');
-      document.body.classList.remove('no-scroll');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) attemptPlay();
+          });
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(videoEl);
     }
 
-    closeLightboxBtn?.addEventListener('click', closeFilmModal);
-    lightbox?.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeFilmModal();
-    });
+    // Fallback unlock if mobile low-power mode deferred initial autoplay
+    const unlockOnGesture = () => {
+      attemptPlay();
+      window.removeEventListener('touchstart', unlockOnGesture);
+      window.removeEventListener('pointerdown', unlockOnGesture);
+    };
+    window.addEventListener('touchstart', unlockOnGesture, { passive: true, once: true });
+    window.addEventListener('pointerdown', unlockOnGesture, { passive: true, once: true });
   }
 
   /* ========================================================================
