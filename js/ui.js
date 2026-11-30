@@ -11,11 +11,11 @@ window.ZAELZO_UI = (function () {
   };
 
   const ICONS = {
-    menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="15" y2="17"/></svg>`,
-    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>`,
-    user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`,
-    bag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
-    close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>`,
+    menu: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="15" y2="17"/></svg>`,
+    search: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>`,
+    user: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`,
+    bag: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
+    close: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>`,
     heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16" stroke-width="1.6"><path d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8 3.8 5 7 5c1.9 0 3.6 1 5 2.7C13.4 6 15.1 5 17 5c3.2 0 5.4 3 4.2 6.3-1.7 4.5-9.2 9.2-9.2 9.2z"/></svg>`,
     arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="15" height="15" stroke-width="1.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>`
   };
@@ -202,8 +202,7 @@ window.ZAELZO_UI = (function () {
       <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
         <div class="drawer-header">
           <a href="/" class="drawer-brand-lockup" aria-label="ZAELZO Home">
-            <img src="/assets/brand/logo-monogram-transparent.svg" alt="" class="drawer-monogram-img" aria-hidden="true" />
-            <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="drawer-wordmark-img" />
+            <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="drawer-wordmark-img" style="height:17px;max-height:18px;width:auto;display:block;object-fit:contain;" />
           </a>
           <button class="drawer-close-btn" data-close-overlay aria-label="Close menu">${ICONS.close}</button>
         </div>
@@ -212,7 +211,7 @@ window.ZAELZO_UI = (function () {
           <a href="/collection/" class="mobile-nav-link"><span>Collection</span>${ICONS.arrow}</a>
           <a href="/scent-finder/" class="mobile-nav-link"><span>Scent Finder</span>${ICONS.arrow}</a>
           <a href="/collection/?category=Discovery+%26+Bundles" class="mobile-nav-link"><span>Discovery &amp; Bundles</span>${ICONS.arrow}</a>
-          <a href="/about/" class="mobile-nav-link"><span>ZAELZO</span>${ICONS.arrow}</a>
+          <a href="/about/" class="mobile-nav-link"><span>About ZAELZO</span>${ICONS.arrow}</a>
           <a href="/cart/" class="mobile-nav-link"><span>Shopping Bag</span>${ICONS.arrow}</a>
           <a href="/login/" class="mobile-nav-link" id="mobile-auth-link"><span>Account / Login</span>${ICONS.arrow}</a>
         </nav>
