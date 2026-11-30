@@ -143,9 +143,9 @@
 
               <label class="radio-card">
                 <span class="radio-card-left">
-                  <input type="radio" name="shipping" value="48000" data-label="Instant Concierge Courier (3 Jam)" />
+                  <input type="radio" name="shipping" value="48000" data-label="Instant Express Courier (3 Jam)" />
                   <span>
-                    <strong style="display:block;font-size:0.9rem;">Instant Concierge Courier (Tiba 3 Jam)</strong>
+                    <strong style="display:block;font-size:0.9rem;">Instant Express Courier (Tiba 3 Jam)</strong>
                     <span style="font-size:0.78rem;color:var(--ink-muted);">Khusus area Jakarta &amp; sekitarnya</span>
                   </span>
                 </span>
@@ -245,7 +245,7 @@
             <h3 class="display-serif" style="font-size:1.6rem;margin-top:0.25rem;">${payCfg.qris.merchantName}</h3>
             <p style="font-size:0.75rem;color:var(--ink-subtle);margin-bottom:1.1rem;">NMID: ${payCfg.qris.nmid}</p>
             <div class="qris-frame">
-              <img src="${payCfg.qris.image}" alt="QRIS ZAELZO Maison de Parfum" />
+              <img src="${payCfg.qris.image}" alt="QRIS ZAELZO House of Perfume" />
             </div>
             <p style="font-size:0.82rem;color:var(--ink-muted);max-width:44ch;margin:1rem auto 1.15rem;line-height:1.65;">
               ${payCfg.qris.note}

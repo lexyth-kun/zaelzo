@@ -30,7 +30,7 @@
         <div style="text-align:center;padding:5rem 1.5rem;background:var(--paper);border:1px solid var(--ink-border);margin-block:2.5rem 4rem;">
           <span class="eyebrow">Shopping Bag</span>
           <h2 class="section-heading" style="margin-top:0.75rem;">Your Bag is Currently Empty</h2>
-          <p class="section-sub" style="margin:0.85rem auto 1.75rem;">Temukan Extrait de Parfum ZAELZO pilihan Anda atau mulai dengan Discovery Coffret 5×2ML.</p>
+          <p class="section-sub" style="margin:0.85rem auto 1.75rem;">Temukan Extrait de Parfum ZAELZO pilihan Anda atau mulai dengan Kotak Penjelajah 5×2ML.</p>
           <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;">
             <a href="/collection/" class="btn btn-primary">Explore Collection</a>
             <a href="/scent-finder/" class="btn btn-outline">Take Scent Finder</a>

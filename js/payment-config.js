@@ -15,7 +15,7 @@ window.ZAELZO_PAYMENT_CONFIG = (function () {
   const CONFIG = {
     // TODO: Isi nomor WhatsApp admin Anda (format 628xxxxxxxxxx tanpa +/spasi)
     whatsappNumber: '',
-    merchantName: 'ZAELZO — Maison de Parfum',
+    merchantName: 'ZAELZO — House of Perfume',
     paymentExpiryHours: 24,
 
     // Kode unik 3 digit otomatis (101 - 999) untuk memudahkan verifikasi mutasi
@@ -30,7 +30,7 @@ window.ZAELZO_PAYMENT_CONFIG = (function () {
       id: 'qris',
       label: 'QRIS Statis (Semua Bank & E-Wallet)',
       shortLabel: 'QRIS Statis',
-      merchantName: 'ZAELZO MAISON DE PARFUM',
+      merchantName: 'ZAELZO HOUSE OF PERFUME',
       nmid: 'ID102026ZAELZO000',
       image: '/assets/payment/qris-zaelzo.svg',
       note: 'Scan melalui BCA Mobile, Livin Mandiri, BRImo, BNI Mobile, GoPay, OVO, DANA, atau ShopeePay lalu masukkan nominal persis hingga 3 digit terakhir.'
@@ -44,7 +44,7 @@ window.ZAELZO_PAYMENT_CONFIG = (function () {
         label: 'Transfer Bank BCA',
         shortLabel: 'Transfer BCA',
         accountNumber: '0000 0000 00',
-        accountHolder: 'ZAELZO MAISON DE PARFUM',
+        accountHolder: 'ZAELZO HOUSE OF PERFUME',
         branch: 'KCU Jakarta'
       },
       {
@@ -53,7 +53,7 @@ window.ZAELZO_PAYMENT_CONFIG = (function () {
         label: 'Transfer Bank Mandiri',
         shortLabel: 'Transfer Mandiri',
         accountNumber: '000 00 0000000 0',
-        accountHolder: 'ZAELZO MAISON DE PARFUM',
+        accountHolder: 'ZAELZO HOUSE OF PERFUME',
         branch: 'KC Jakarta'
       }
     ]

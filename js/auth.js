@@ -1,6 +1,6 @@
 /* ==========================================================================
    ZAELZO — MAISON DE PARFUM
-   Authentication (/login/) & ZAELZO Privé Member Dashboard (/account/)
+   Authentication (/login/) & ZAELZO Club Member Dashboard (/account/)
    Clean accounts (0 orders & 0 pts on sign-up) + Cloudflare D1 Sync + WA Pay CTA
    ========================================================================== */
 
@@ -70,11 +70,11 @@
         showAuthError(res.error || 'Gagal masuk.');
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Sign In to ZAELZO Privé';
+          submitBtn.textContent = 'Sign In to ZAELZO Club';
         }
         return;
       }
-      window.ZAELZO_UI.toast('Selamat datang kembali di ZAELZO Privé.');
+      window.ZAELZO_UI.toast('Selamat datang kembali di ZAELZO Club.');
       setTimeout(() => (window.location.href = '/account/'), 450);
     });
 
@@ -96,11 +96,11 @@
         showAuthError(res.error || 'Gagal mendaftar.');
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Join ZAELZO Privé';
+          submitBtn.textContent = 'Join ZAELZO Club';
         }
         return;
       }
-      window.ZAELZO_UI.toast('Akun ZAELZO Privé Anda berhasil dibuat.');
+      window.ZAELZO_UI.toast('Akun ZAELZO Club Anda berhasil dibuat.');
       setTimeout(() => (window.location.href = '/account/'), 450);
     });
 
@@ -108,7 +108,7 @@
       const emailVal = loginForm.querySelector('[name="email"]')?.value;
       window.ZAELZO_UI.toast(
         emailVal
-          ? `Silakan hubungi Concierge WhatsApp ZAELZO untuk pemulihan akun ${emailVal}.`
+          ? `Silakan hubungi Admin WhatsApp ZAELZO untuk pemulihan akun ${emailVal}.`
           : 'Masukkan email Anda terlebih dahulu.'
       );
     });
@@ -127,7 +127,7 @@
       if (!user) {
         root.innerHTML = `
           <div style="text-align:center;padding:5rem 1.5rem;background:var(--paper);border:1px solid var(--ink-border);margin-block:2.5rem 4rem;">
-            <span class="eyebrow">ZAELZO Privé</span>
+            <span class="eyebrow">ZAELZO Club</span>
             <h2 class="section-heading" style="margin-top:0.65rem;">Silakan Masuk ke Akun Anda</h2>
             <p class="section-sub" style="margin:0.85rem auto 1.75rem;">Kelola riwayat pesanan, wishlist parfum, poin loyalitas, dan profil aroma pribadi Anda.</p>
             <a href="/login/" class="btn btn-primary">Sign In / Create Account</a>
@@ -208,12 +208,12 @@
         panelHTML = `
           <div class="loyalty-card">
             <div>
-              <span class="eyebrow">${user.tier || 'Privé Member'} · Since ${user.joinedAt || '2026'}</span>
+              <span class="eyebrow">${user.tier || 'Club Member'} · Since ${user.joinedAt || '2026'}</span>
               <h2 class="display-serif" style="font-size:2.1rem;margin-top:0.35rem;">${user.name}</h2>
               <p style="font-size:0.84rem;color:rgba(246,243,238,0.68);">${user.email}</p>
             </div>
             <div style="text-align:right;">
-              <span class="eyebrow eyebrow--light">Privé Balance</span>
+              <span class="eyebrow eyebrow--light">Member Points</span>
               <div class="display-serif" style="font-size:2.3rem;color:var(--bronze-light);">${(Number(user.points) || 0).toLocaleString('id-ID')} pts</div>
             </div>
           </div>
@@ -260,7 +260,7 @@
                   </div>
                 </div>`
               : `<div style="background:var(--paper);border:1px solid var(--ink-border);padding:3rem;text-align:center;">
-                  <p style="color:var(--ink-muted);margin-bottom:1.25rem;">Anda belum menyelesaikan kuis Olfactory Concierge.</p>
+                  <p style="color:var(--ink-muted);margin-bottom:1.25rem;">Anda belum menyelesaikan kuis Scent Advisor.</p>
                   <a href="/scent-finder/" class="btn btn-primary btn-sm">Start Scent Finder</a>
                 </div>`
           }
@@ -296,7 +296,7 @@
       );
       root.querySelector('#account-logout-btn')?.addEventListener('click', async () => {
         await window.ZAELZO_STORE.logoutUser();
-        window.ZAELZO_UI.toast('Anda telah keluar dari akun ZAELZO Privé.');
+        window.ZAELZO_UI.toast('Anda telah keluar dari akun ZAELZO Club.');
         setTimeout(() => (window.location.href = '/login/'), 400);
       });
 

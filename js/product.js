@@ -88,7 +88,7 @@
 
         <div>
           <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem;">
-            <span class="eyebrow eyebrow--muted">Select Flacon Size</span>
+            <span class="eyebrow eyebrow--muted">Select Bottle Size</span>
             <span style="font-size:0.74rem;color:var(--status-success);">In Stock (${selectedVariant.stock} tersisa)</span>
           </div>
           <div class="variant-selector-grid">
@@ -167,7 +167,7 @@
               <strong>${product.performance.longevityLabel}</strong>
             </div>
             <div class="perf-item">
-              <span>Sillage &amp; Projection</span>
+              <span>Scent Trail &amp; Projection</span>
               <strong>${product.performance.sillageLabel}</strong>
             </div>
             <div class="perf-item">
@@ -207,13 +207,13 @@
           <div class="accordion-item">
             <button type="button" class="accordion-trigger"><span>Ingredients &amp; Safety Assurance</span><span>+</span></button>
             <div class="accordion-body">
-              Alcohol Denat (Food-Grade Botanical), Parfum (IFRA-Compliant Fine Fragrance Oil ${product.concentration}), Aqua, Tocopherol. Terdaftar resmi BPOM (${product.bpom}), 100% cruelty-free, bebas paraben, dan dimaserasi selama 6 minggu sebelum pengemasan.
+              Alcohol Denat (Food-Grade Botanical), Parfum (IFRA-Compliant Fine Fragrance Oil ${product.concentration}), Aqua, Tocopherol. Terdaftar resmi BPOM (${product.bpom}), 100% cruelty-free, bebas paraben, dan dimatangkan selama 6 minggu sebelum pengemasan.
             </div>
           </div>
           <div class="accordion-item">
             <button type="button" class="accordion-trigger"><span>Shipping, Returns &amp; Authenticity</span><span>+</span></button>
             <div class="accordion-body">
-              Pesanan sebelum pukul 15.00 WIB dikirim di hari yang sama dengan proteksi kotak ganda anti-pecah. Garansi tukar baru 7 hari jika flakon rusak dalam pengiriman (disertai video unboxing).
+              Pesanan sebelum pukul 15.00 WIB dikirim di hari yang sama dengan proteksi kotak ganda anti-pecah. Garansi tukar baru 7 hari jika botol rusak dalam pengiriman (disertai video unboxing).
             </div>
           </div>
         </div>

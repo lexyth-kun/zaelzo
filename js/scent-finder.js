@@ -1,6 +1,6 @@
 /* ==========================================================================
    ZAELZO — MAISON DE PARFUM
-   4-Step Olfactory Concierge / Scent Finder (/scent-finder/)
+   4-Step Scent Advisor / Scent Finder (/scent-finder/)
    Matched to Indonesian Signature Collection
    ========================================================================== */
 
@@ -90,7 +90,7 @@
     {
       step: 4,
       eyebrow: 'Langkah 04 dari 04 · Jejak Aroma',
-      question: 'Seberapa kuat jejak aroma (sillage) yang Anda inginkan?',
+      question: 'Seberapa kuat jejak aroma yang Anda inginkan?',
       options: [
         {
           title: 'Lembut & Intim',
@@ -200,7 +200,7 @@
 
       root.innerHTML = `
         <div style="text-align:center;">
-          <span class="eyebrow">Rekomendasi Khusus Untuk Anda · Olfactory Concierge</span>
+          <span class="eyebrow">Rekomendasi Khusus Untuk Anda · Scent Advisor</span>
           <h1 class="display-serif" style="font-size:clamp(2.2rem,5vw,3.6rem);margin-top:0.5rem;">Aroma Khas Pilihan Anda</h1>
         </div>
 

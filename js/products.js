@@ -27,18 +27,18 @@ window.ZAELZO_CATALOG = (function () {
       auraGlow: 'rgba(229, 163, 155, 0.24)',
       rating: 4.95,
       reviewCount: 168,
-      image: '/assets/products/product-1.png',
-      cutout: '/assets/products/bottle-1-cutout.png',
+      image: '/assets/products/product-1.png?v=20261130',
+      cutout: '/assets/products/bottle-1-cutout.png?v=20261130',
       gallery: [
-        '/assets/products/product-1.png',
+        '/assets/products/product-1.png?v=20261130',
         '/assets/labels/label-melati-kedaton.jpg',
         '/assets/editorial/editorial-marble.jpg',
         '/assets/editorial/discovery-coffret.jpg'
       ],
       notes: {
-        top: ['Leci Embun', 'Lada Merah Muda', 'Bergamot Calabria'],
+        top: ['Leci Embun', 'Lada Merah Muda', 'Bergamot Segar'],
         heart: ['Melati Kedaton', 'Mawar Damaskus', 'Peony Putih'],
-        base: ['White Musk Halus', 'Biji Ambrette', 'Cendana Putih']
+        base: ['White Musk Halus', 'Biji Musk Alami', 'Cendana Putih']
       },
       accords: [
         { name: 'Melati Keraton', pct: 95 },
@@ -89,7 +89,7 @@ window.ZAELZO_CATALOG = (function () {
       archetype: 'Sang Memikat',
       tagline: 'Popcorn karamel keemasan, mentega panggang hangat, dan vanilla Madagaskar yang memeluk.',
       story:
-        'Sebuah nostalgia manis yang diangkat ke tingkat haute parfumerie. Cerita Popcorn menangkap kehangatan popcorn karamel renyah dan sentuhan mentega panggang yang gurih, lalu meleleh lembut bersama gula aren, kacang tonka, dan vanilla Madagaskar yang creamy tanpa pernah terasa enek.',
+        'Sebuah nostalgia manis yang diangkat ke tingkat fine perfumery. Cerita Popcorn menangkap kehangatan popcorn karamel renyah dan sentuhan mentega panggang yang gurih, lalu meleleh lembut bersama gula aren, kacang tonka, dan vanilla Madagaskar yang creamy tanpa pernah terasa enek.',
       category: 'Extrait de Parfum',
       gender: 'Unisex',
       scentFamily: 'Gourmand',
@@ -102,10 +102,10 @@ window.ZAELZO_CATALOG = (function () {
       auraGlow: 'rgba(205, 162, 81, 0.28)',
       rating: 4.97,
       reviewCount: 214,
-      image: '/assets/products/product-2.png',
-      cutout: '/assets/products/bottle-2-cutout.png',
+      image: '/assets/products/product-2.png?v=20261130',
+      cutout: '/assets/products/bottle-2-cutout.png?v=20261130',
       gallery: [
-        '/assets/products/product-2.png',
+        '/assets/products/product-2.png?v=20261130',
         '/assets/labels/label-cerita-popcorn.jpg',
         '/assets/editorial/hero-campaign.jpg',
         '/assets/editorial/discovery-coffret.jpg'
@@ -113,7 +113,7 @@ window.ZAELZO_CATALOG = (function () {
       notes: {
         top: ['Popcorn Karamel', 'Mentega Panggang', 'Kulit Jeruk Mandarin'],
         heart: ['Gula Aren Hangat', 'Kacang Tonka', 'Resin Amber Emas'],
-        base: ['Vanilla Madagaskar', 'Benzoin Siam', 'Kayu Cendana Creamy']
+        base: ['Vanilla Madagaskar', 'Resin Manis', 'Kayu Cendana Creamy']
       },
       accords: [
         { name: 'Karamel Popcorn', pct: 96 },
@@ -164,7 +164,7 @@ window.ZAELZO_CATALOG = (function () {
       archetype: 'Sang Misterius',
       tagline: 'Gaharu tua yang basah oleh hujan rimba, berpadu asap dupa, lumut kayu, dan nilam pekat.',
       story:
-        'Menghadirkan kedalaman rimba tropis selepas hujan deras. Hutan Hujan Amazon membuka dengan kesegaran tanah basah, lada hitam, dan pala sebelum menyelam ke jantung kayu gaharu tua, dupa olibanum, dan daun pakis gelap yang berakhir dalam jejak lumut ek dan nilam Sumatra yang berwibawa.',
+        'Menghadirkan kedalaman rimba tropis selepas hujan deras. Hutan Hujan Amazon membuka dengan kesegaran tanah basah, lada hitam, dan pala sebelum menyelam ke jantung kayu gaharu tua, dupa kemenyan, dan daun pakis gelap yang berakhir dalam jejak lumut ek dan nilam Sumatra yang berwibawa.',
       category: 'Extrait de Parfum',
       gender: 'For Him',
       scentFamily: 'Woody & Oud',
@@ -177,18 +177,18 @@ window.ZAELZO_CATALOG = (function () {
       auraGlow: 'rgba(158, 62, 11, 0.28)',
       rating: 4.96,
       reviewCount: 142,
-      image: '/assets/products/product-3.png',
-      cutout: '/assets/products/bottle-3-cutout.png',
+      image: '/assets/products/product-3.png?v=20261130',
+      cutout: '/assets/products/bottle-3-cutout.png?v=20261130',
       gallery: [
-        '/assets/products/product-3.png',
+        '/assets/products/product-3.png?v=20261130',
         '/assets/labels/label-hutan-hujan-amazon.jpg',
         '/assets/editorial/hero-campaign.jpg',
         '/assets/editorial/atelier-ingredients.jpg'
       ],
       notes: {
         top: ['Hujan Rimba', 'Lada Hitam Tumbuk', 'Pala Nusantara'],
-        heart: ['Kayu Gaharu Tua', 'Dupa Olibanum', 'Daun Pakis Gelap'],
-        base: ['Lumut Kayu Ek', 'Kayu Guaiac', 'Nilam Sumatra']
+        heart: ['Kayu Gaharu Tua', 'Dupa Kemenyan', 'Daun Pakis Gelap'],
+        base: ['Lumut Kayu Ek', 'Kayu Asap', 'Nilam Sumatra']
       },
       accords: [
         { name: 'Gaharu Berasap', pct: 95 },
@@ -226,7 +226,7 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '11 Nov 2026',
           variant: '50ML',
-          text: 'Konsentrasi Extrait 40% ini benar-benar terasa. Warna cairan cokelat cognac dan label tekstur kayunya sangat berkelas.'
+          text: 'Konsentrasi Extrait 40% ini benar-benar terasa. Warna cairan amber gelap dan label tekstur kayunya sangat berkelas.'
         }
       ]
     },
@@ -239,7 +239,7 @@ window.ZAELZO_CATALOG = (function () {
       archetype: 'Sang Tenang',
       tagline: 'Hembusan angin laut jernih, garam samudra mineral, dan jeruk pesisir yang bersih.',
       story:
-        'Menangkap rasa lapang saat berdiri di tepian pantai berpasir putih dengan semilir angin samudra. Tepi Pantai memadukan kesegaran lemon pesisir dan kabut garam laut mineral dengan cemara biru serta ambroxan kristal—segar, jernih, dan tetap elegan di cuaca tropis Indonesia.',
+        'Menangkap rasa lapang saat berdiri di tepian pantai berpasir putih dengan semilir angin samudra. Tepi Pantai memadukan kesegaran lemon pesisir dan kabut garam laut mineral dengan cemara biru serta amber kristal—segar, jernih, dan tetap elegan di cuaca tropis Indonesia.',
       category: 'Extrait de Parfum',
       gender: 'For Him',
       scentFamily: 'Fresh & Aquatic',
@@ -252,24 +252,24 @@ window.ZAELZO_CATALOG = (function () {
       auraGlow: 'rgba(102, 183, 206, 0.24)',
       rating: 4.92,
       reviewCount: 119,
-      image: '/assets/products/product-4.png',
-      cutout: '/assets/products/bottle-4-cutout.png',
+      image: '/assets/products/product-4.png?v=20261130',
+      cutout: '/assets/products/bottle-4-cutout.png?v=20261130',
       gallery: [
-        '/assets/products/product-4.png',
+        '/assets/products/product-4.png?v=20261130',
         '/assets/labels/label-tepi-pantai.jpg',
         '/assets/editorial/editorial-marble.jpg',
         '/assets/editorial/discovery-coffret.jpg'
       ],
       notes: {
         top: ['Kabut Garam Laut', 'Lemon Pesisir', 'Jeruk Bali Putih'],
-        heart: ['Cemara Biru', 'Daun Sage', 'Bunga Neroli'],
-        base: ['Ambroxan Kristal', 'Kayu Apung', 'Musk Bersih']
+        heart: ['Cemara Biru', 'Daun Herbal Segar', 'Bunga Jeruk'],
+        base: ['Amber Kristal', 'Kayu Apung', 'Musk Bersih']
       },
       accords: [
         { name: 'Laut Mineral', pct: 94 },
         { name: 'Citrus Segar', pct: 88 },
         { name: 'Cemara Aromatik', pct: 76 },
-        { name: 'Ambroxan Bersih', pct: 84 }
+        { name: 'Amber Bersih', pct: 84 }
       ],
       performance: {
         longevity: 86,
@@ -293,7 +293,7 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '23 Nov 2026',
           variant: '100ML',
-          text: 'Tepi Pantai adalah parfum fresh terbaik untuk cuaca panas! Garam laut dan nerolinya terasa natural banget, seperti angin laut sungguhan.'
+          text: 'Tepi Pantai adalah parfum fresh terbaik untuk cuaca panas! Garam laut dan bunga jeruknya terasa natural banget, seperti angin laut sungguhan.'
         },
         {
           author: 'Bima Aryo',
@@ -314,7 +314,7 @@ window.ZAELZO_CATALOG = (function () {
       archetype: 'Sang Bercahaya',
       tagline: 'Percikan yuzu cerah, daun teh hijau berembun, dan kehangatan kayu cedar keemasan.',
       story:
-        'Cahaya matahari pagi Nusantara yang tertangkap di dalam flakon kristal. Mentari Pagi membuka dengan keceriaan yuzu segar, jeruk nipis Bali, dan buah pir putih, berpadu halus bersama daun teh hijau, melati pagi, serta akar wangi yang bersih dan membangkitkan semangat.',
+        'Cahaya matahari pagi Nusantara yang tertangkap di dalam botol kristal. Mentari Pagi membuka dengan keceriaan yuzu segar, jeruk nipis Bali, dan buah pir putih, berpadu halus bersama daun teh hijau, melati pagi, serta akar wangi yang bersih dan membangkitkan semangat.',
       category: 'Extrait de Parfum',
       gender: 'Unisex',
       scentFamily: 'Citrus & Solar',
@@ -327,17 +327,18 @@ window.ZAELZO_CATALOG = (function () {
       auraGlow: 'rgba(214, 184, 60, 0.24)',
       rating: 4.93,
       reviewCount: 156,
-      image: '/assets/products/product-5.png',
-      cutout: '/assets/products/bottle-5-cutout.png',
+      image: '/assets/products/product-5.png?v=20261130',
+      cutout: '/assets/products/bottle-5-cutout.png?v=20261130',
       gallery: [
-        '/assets/products/product-5.png',
+        '/assets/products/product-5.png?v=20261130',
+        '/assets/labels/label-mentari-pagi.jpg',
         '/assets/editorial/editorial-marble.jpg',
         '/assets/editorial/atelier-ingredients.jpg',
         '/assets/editorial/discovery-coffret.jpg'
       ],
       notes: {
         top: ['Yuzu Segar', 'Jeruk Nipis Bali', 'Buah Pir Putih'],
-        heart: ['Daun Teh Hijau', 'Melati Pagi', 'Petitgrain'],
+        heart: ['Daun Teh Hijau', 'Melati Pagi', 'Daun Jeruk'],
         base: ['Kayu Cedar Emas', 'Akar Wangi', 'Musk Hangat']
       },
       accords: [
@@ -378,8 +379,8 @@ window.ZAELZO_CATALOG = (function () {
       number: '06',
       name: 'Kotak Penjelajah',
       subtitle: 'Set 5 × 2ML Extrait de Parfum',
-      archetype: 'Antologi Lengkap',
-      tagline: 'Jelajahi kelima varian Extrait de Parfum ZAELZO sebelum memilih flakon penuh favorit Anda.',
+      archetype: 'Koleksi Lengkap',
+      tagline: 'Jelajahi kelima varian Extrait de Parfum ZAELZO sebelum memilih botol penuh favorit Anda.',
       story:
         'Koleksi lengkap kelima varian ikonik ZAELZO (Melati Kedaton, Cerita Popcorn, Hutan Hujan Amazon, Tepi Pantai, dan Mentari Pagi) dalam kotak hitam eksklusif. Dirancang untuk merasakan perkembangan tiap aroma di kulit Anda dari pagi hingga malam—dilengkapi voucher Rp 100.000 untuk pembelian botol penuh berikutnya.',
       category: 'Discovery & Bundles',
@@ -422,7 +423,7 @@ window.ZAELZO_CATALOG = (function () {
         season: 'Sepanjang Tahun'
       },
       variants: [
-        { size: '5 × 2ML Coffret', price: 139000, compareAt: 175000, stock: 54, default: true },
+        { size: '5 × 2ML Discovery Set', price: 139000, compareAt: 175000, stock: 54, default: true },
         { size: '5 × 10ML Collector Vault', price: 499000, compareAt: 625000, stock: 16 }
       ],
       pairWith: 'cerita-popcorn',
@@ -432,7 +433,7 @@ window.ZAELZO_CATALOG = (function () {
           city: 'Yogyakarta',
           rating: 5,
           date: '24 Nov 2026',
-          variant: '5 × 2ML Coffret',
+          variant: '5 × 2ML Discovery Set',
           text: 'Kotak Penjelajah super rapi dan mewah untuk kado. Akhirnya bisa mencoba semua varian ZAELZO di kulit sebelum ambil ukuran 100ML.'
         }
       ]
@@ -451,7 +452,7 @@ window.ZAELZO_CATALOG = (function () {
       gender: 'For Him',
       scentFamily: 'Woody & Oud',
       characters: ['Fresh', 'Aquatic', 'Woody', 'Oud', 'Smoky'],
-      concentration: '2 Flakon Penuh · Hemat Rp 109.000',
+      concentration: '2 Botol Penuh · Hemat Rp 109.000',
       bpom: 'BPOM Certified Duo',
       badge: 'Bundle · -15%',
       badgeType: 'sale',
@@ -464,13 +465,13 @@ window.ZAELZO_CATALOG = (function () {
       isCoverImage: true,
       gallery: [
         '/assets/editorial/hero-campaign.jpg',
-        '/assets/products/product-4.png',
-        '/assets/products/product-3.png'
+        '/assets/products/product-4.png?v=20261130',
+        '/assets/products/product-3.png?v=20261130'
       ],
       notes: {
         top: ['Garam Laut Mineral', 'Lemon Pesisir', 'Lada Hitam'],
-        heart: ['Cemara Biru', 'Kayu Gaharu Tua', 'Dupa Olibanum'],
-        base: ['Ambroxan Kristal', 'Lumut Ek', 'Nilam Sumatra']
+        heart: ['Cemara Biru', 'Kayu Gaharu Tua', 'Dupa Kemenyan'],
+        base: ['Amber Kristal', 'Lumut Ek', 'Nilam Sumatra']
       },
       accords: [
         { name: 'Kesegaran Siang', pct: 90 },
@@ -515,7 +516,7 @@ window.ZAELZO_CATALOG = (function () {
       gender: 'Unisex',
       scentFamily: 'Gourmand',
       characters: ['Citrus', 'Gourmand', 'Manis', 'Vanilla', 'Hangat'],
-      concentration: '2 Flakon Penuh · Hemat Rp 109.000',
+      concentration: '2 Botol Penuh · Hemat Rp 109.000',
       bpom: 'BPOM Certified Duo',
       badge: 'Bundle · -15%',
       badgeType: 'sale',
@@ -528,8 +529,8 @@ window.ZAELZO_CATALOG = (function () {
       isCoverImage: true,
       gallery: [
         '/assets/editorial/editorial-marble.jpg',
-        '/assets/products/product-5.png',
-        '/assets/products/product-2.png'
+        '/assets/products/product-5.png?v=20261130',
+        '/assets/products/product-2.png?v=20261130'
       ],
       notes: {
         top: ['Yuzu Segar', 'Popcorn Karamel', 'Mentega Panggang'],
@@ -576,7 +577,7 @@ window.ZAELZO_CATALOG = (function () {
   ];
 
   const PROMO_CODES = {
-    ZAELZO15: { type: 'percent', value: 15, label: 'Diskon 15% Privé Welcome' },
+    ZAELZO15: { type: 'percent', value: 15, label: 'Diskon 15% Member Welcome' },
     WELCOME10: { type: 'percent', value: 10, label: 'Diskon 10% Pesanan Pertama' },
     COFFRET100: { type: 'fixed', value: 100000, label: 'Voucher Rp 100.000 Kotak Penjelajah' }
   };

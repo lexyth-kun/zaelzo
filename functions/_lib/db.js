@@ -30,10 +30,10 @@ export function dbUnavailableResponse() {
 
 export function computeTier(points = 0) {
   const pts = Number(points) || 0;
-  if (pts >= 3000) return 'Privé Noir';
-  if (pts >= 1500) return 'Privé Gold';
-  if (pts >= 500) return 'Privé Silver';
-  return 'Privé Member';
+  if (pts >= 3000) return 'Club Black';
+  if (pts >= 1500) return 'Club Gold';
+  if (pts >= 500) return 'Club Silver';
+  return 'Club Member';
 }
 
 export function formatJoinedMonth(isoStr) {

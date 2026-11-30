@@ -75,7 +75,7 @@ window.ZAELZO_UI = (function () {
         .join('');
 
       headerMount.innerHTML = `
-        <div class="announcement-bar" role="region" aria-label="Maison Privileges">
+        <div class="announcement-bar" role="region" aria-label="ZAELZO Privileges">
           <div class="announcement-track">${marqueeHTML}</div>
         </div>
         <header class="site-header ${isTransparent ? 'header-transparent' : ''}" id="site-header">
@@ -86,7 +86,7 @@ window.ZAELZO_UI = (function () {
               </button>
               <a href="/collection/" class="nav-link ${route === 'collection' ? 'is-active' : ''}">Collection</a>
               <a href="/scent-finder/" class="nav-link ${route === 'scent-finder' ? 'is-active' : ''}">Scent Finder</a>
-              <a href="/about/" class="nav-link ${route === 'about' ? 'is-active' : ''}">Maison</a>
+              <a href="/about/" class="nav-link ${route === 'about' ? 'is-active' : ''}">About</a>
             </nav>
 
             <a href="/" class="brand-wordmark brand-logo-link" aria-label="ZAELZO Home">
@@ -126,28 +126,28 @@ window.ZAELZO_UI = (function () {
                   <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="footer-wordmark-img" />
                 </a>
                 <p class="footer-brand-desc">
-                  Indonesian haute parfumerie crafted in small calibrated batches. High-concentration Extrait de Parfum sculpted for enduring presence.
+                  Indonesian fine perfumery crafted in small calibrated batches. High-concentration Extrait de Parfum sculpted for enduring presence.
                 </p>
               </div>
 
               <div>
-                <h3 class="footer-col-title">Boutique</h3>
+                <h3 class="footer-col-title">Shop</h3>
                 <ul class="footer-links">
                   <li><a href="/collection/">All Fragrances</a></li>
                   <li><a href="/collection/?category=Discovery+%26+Bundles">Kotak Penjelajah &amp; Bundles</a></li>
                   <li><a href="/collection/?gender=For+Her">For Her</a></li>
                   <li><a href="/collection/?gender=For+Him">For Him</a></li>
-                  <li><a href="/scent-finder/">Olfactory Concierge</a></li>
+                  <li><a href="/scent-finder/">Scent Advisor</a></li>
                 </ul>
               </div>
 
               <div>
                 <h3 class="footer-col-title">Client Care</h3>
                 <ul class="footer-links">
-                  <li><a href="/about/">Our Maison &amp; Craft</a></li>
+                  <li><a href="/about/">Our Story &amp; Craft</a></li>
                   <li><a href="/cart/">Shopping Bag</a></li>
-                  <li><a href="/login/">ZAELZO Privé Account</a></li>
-                  <li><a href="/about/#boutiques">Appointed Boutiques</a></li>
+                  <li><a href="/login/">ZAELZO Club Account</a></li>
+                  <li><a href="/about/#boutiques">Official Stores</a></li>
                   <li><a href="/about/#authenticity">BPOM &amp; Authenticity</a></li>
                 </ul>
               </div>
@@ -155,7 +155,7 @@ window.ZAELZO_UI = (function () {
               <div>
                 <h3 class="footer-col-title">Private List</h3>
                 <p class="footer-newsletter-text">
-                  Receive private invitations to numbered releases, complimentary samples, and seasonal ateliers.
+                  Receive private invitations to numbered releases, complimentary samples, and seasonal launches.
                 </p>
                 <form class="footer-newsletter-form" id="footer-newsletter-form">
                   <input type="email" required placeholder="Your email address" aria-label="Email address" />
@@ -170,7 +170,7 @@ window.ZAELZO_UI = (function () {
             </div>
 
             <div class="footer-bottom">
-              <p>&copy; 2026 ZAELZO Maison de Parfum. All rights reserved.</p>
+              <p>&copy; 2026 ZAELZO House of Perfume. All rights reserved.</p>
               <nav class="footer-social-links" aria-label="Social Media">
                 <a href="${SOCIAL.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
                 <a href="${SOCIAL.tiktok}" target="_blank" rel="noopener noreferrer">TikTok</a>
@@ -212,7 +212,7 @@ window.ZAELZO_UI = (function () {
           <a href="/collection/" class="mobile-nav-link"><span>Collection</span>${ICONS.arrow}</a>
           <a href="/scent-finder/" class="mobile-nav-link"><span>Scent Finder</span>${ICONS.arrow}</a>
           <a href="/collection/?category=Discovery+%26+Bundles" class="mobile-nav-link"><span>Discovery &amp; Bundles</span>${ICONS.arrow}</a>
-          <a href="/about/" class="mobile-nav-link"><span>Maison ZAELZO</span>${ICONS.arrow}</a>
+          <a href="/about/" class="mobile-nav-link"><span>ZAELZO</span>${ICONS.arrow}</a>
           <a href="/cart/" class="mobile-nav-link"><span>Shopping Bag</span>${ICONS.arrow}</a>
           <a href="/login/" class="mobile-nav-link" id="mobile-auth-link"><span>Account / Login</span>${ICONS.arrow}</a>
         </nav>
@@ -461,7 +461,7 @@ window.ZAELZO_UI = (function () {
         <div class="cart-empty-state">
           <span class="eyebrow">Shopping Bag</span>
           <h3>Your Bag is Empty</h3>
-          <p>Mulai jelajahi koleksi Extrait de Parfum ZAELZO atau temukan aroma khas Anda lewat Olfactory Concierge.</p>
+          <p>Mulai jelajahi koleksi Extrait de Parfum ZAELZO atau temukan aroma khas Anda lewat Scent Advisor.</p>
           <a href="/collection/" class="btn btn-primary btn-sm">Explore Collection</a>
           <a href="/scent-finder/" class="link-underline">Take Scent Finder</a>
         </div>
