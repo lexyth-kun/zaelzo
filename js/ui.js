@@ -605,21 +605,53 @@ window.ZAELZO_UI = (function () {
       if (e.key === 'Escape') closeAllOverlays();
     });
 
-    if (isTransparent) {
-      const header = document.getElementById('site-header');
+    const header = document.getElementById('site-header');
+    if (header) {
+      let lastScrollY = window.scrollY;
+      let ticking = false;
+
+      const updateHeaderOnScroll = () => {
+        ticking = false;
+        const y = Math.max(0, window.scrollY);
+        const isMobile = window.innerWidth <= 860;
+        const overlayOpen = document.body.classList.contains('no-scroll');
+
+        if (isTransparent) {
+          header.classList.toggle('is-scrolled', y > 26);
+          const lightTrigger = document.getElementById('light-surface-start');
+          if (lightTrigger) {
+            const rect = lightTrigger.getBoundingClientRect();
+            header.classList.toggle('is-light-surface', rect.top <= 72);
+          }
+        }
+
+        if (!isMobile || overlayOpen || y <= 56) {
+          header.classList.remove('is-header-hidden');
+        } else {
+          const delta = y - lastScrollY;
+          if (delta > 8 && y > 88) {
+            header.classList.add('is-header-hidden');
+          } else if (delta < -10) {
+            header.classList.remove('is-header-hidden');
+          }
+        }
+        lastScrollY = y;
+      };
+
       const onScroll = () => {
-        if (!header) return;
-        const y = window.scrollY;
-        header.classList.toggle('is-scrolled', y > 40);
-        // Switch header to light alabaster once user enters light marketplace sections
-        const lightTrigger = document.getElementById('light-surface-start');
-        if (lightTrigger) {
-          const rect = lightTrigger.getBoundingClientRect();
-          header.classList.toggle('is-light-surface', rect.top <= 84);
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateHeaderOnScroll);
         }
       };
+
       window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 860) {
+          header.classList.remove('is-header-hidden');
+        }
+      });
+      updateHeaderOnScroll();
     }
   }
 
