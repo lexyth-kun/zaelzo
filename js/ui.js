@@ -610,6 +610,38 @@ window.ZAELZO_UI = (function () {
       if (e.key === 'Escape') closeAllOverlays();
     });
 
+    /* Prevent pinch zoom & double-tap zoom on mobile touch devices */
+    if (!window.__zaelzoZoomLocked) {
+      window.__zaelzoZoomLocked = true;
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+        document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+      });
+      document.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+      let lastTouchEnd = 0;
+      document.addEventListener(
+        'touchend',
+        (e) => {
+          const now = Date.now();
+          if (now - lastTouchEnd <= 280) {
+            const tag = (e.target && e.target.tagName) || '';
+            if (!['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(tag)) {
+              e.preventDefault();
+            }
+          }
+          lastTouchEnd = now;
+        },
+        { passive: false }
+      );
+    }
+
     const header = document.getElementById('site-header');
     if (header) {
       let lastScrollY = window.scrollY;

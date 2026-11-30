@@ -234,18 +234,68 @@
 }
 
 @media (max-width: 768px) {
+  .hero-section {
+    height: calc(100svh - var(--marquee-h));
+    min-height: calc(100svh - var(--marquee-h));
+    padding-top: calc(var(--header-h) + 0.5rem);
+    padding-bottom: 0.9rem;
+  }
   .hero-bg-media img {
-    object-position: 72% 35%;
+    object-position: 68% 35%;
     filter: brightness(0.56);
   }
   .hero-bg-scrim {
     background: linear-gradient(180deg, rgba(11, 10, 9, 0.52) 0%, rgba(11, 10, 9, 0.72) 55%, rgba(11, 10, 9, 0.96) 100%);
   }
+  .hero-copy {
+    padding-block: 0.35rem;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    margin-bottom: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.19em;
+  }
+  .hero-title {
+    font-size: clamp(2.15rem, 10vw, 2.95rem);
+    line-height: 0.98;
+  }
+  .hero-desc {
+    margin-top: 0.65rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
   .hero-actions {
-    flex-direction: column;
+    margin-top: 1.05rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.55rem;
   }
   .hero-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0.6rem 0.6rem;
+    font-size: 0.61rem;
+    letter-spacing: 0.12em;
+  }
+  .hero-bottom-bar {
+    padding-top: 0.75rem;
+    gap: 0.5rem;
+  }
+  .hero-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
+    gap: 0.45rem;
+  }
+  .hero-spec-label {
+    font-size: 0.51rem;
+    letter-spacing: 0.12em;
+  }
+  .hero-spec-val {
+    font-size: 0.78rem;
+    line-height: 1.2;
   }
   .hero-scroll-cue {
     display: none;
@@ -617,17 +667,28 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .scroll-bottle-stage {
-    height: clamp(185px, 31svh, 245px);
+    height: clamp(195px, 33svh, 255px);
   }
   .story-note-list {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
+  }
+  .story-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 0.45rem;
   }
   .story-cta-row .btn {
-    padding: 0.42rem 0.75rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.12em;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0.42rem 0.5rem;
+    font-size: 0.57rem;
+    letter-spacing: 0.08em;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

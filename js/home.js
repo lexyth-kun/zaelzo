@@ -118,7 +118,7 @@
     }
     if (ctaRow) {
       ctaRow.innerHTML = `
-        <a href="/product/?slug=${product.slug}" class="btn btn-light btn-sm">Jelajahi ${product.name}</a>
+        <a href="/product/?slug=${product.slug}" class="btn btn-light btn-sm">Lihat Detail</a>
         <button type="button" class="btn btn-outline-light btn-sm" id="story-quick-add-btn">
           Add ${defVar.size} · ${window.ZAELZO_CATALOG.formatIDR(defVar.price)}
         </button>
