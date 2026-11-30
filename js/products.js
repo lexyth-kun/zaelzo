@@ -590,8 +590,144 @@ window.ZAELZO_CATALOG = (function () {
     PENJELAJAH15: { type: 'fixed', value: 15000, label: 'Voucher Rp 15.000 Kotak Penjelajah' }
   };
 
+  const BASE_PRODUCTS = JSON.parse(JSON.stringify(PRODUCTS));
+  const STORAGE_KEYS = {
+    CUSTOM_PRODUCTS: 'zaelzo_admin_custom_products_v1',
+    STOCK_OVERRIDES: 'zaelzo_admin_stock_overrides_v1'
+  };
+  const catalogListeners = new Set();
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function readLocal(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeLocal(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {
+      /* ignore quota errors */
+    }
+  }
+
+  function getLocalCatalogOverrides() {
+    return {
+      customProducts: readLocal(STORAGE_KEYS.CUSTOM_PRODUCTS, []),
+      stockOverrides: readLocal(STORAGE_KEYS.STOCK_OVERRIDES, {})
+    };
+  }
+
+  function isVariantOutOfStock(product, variant) {
+    if (!product || !variant) return true;
+    if (product.soldOut) return true;
+    if (variant.soldOut) return true;
+    return Number(variant.stock) <= 0;
+  }
+
+  function isProductSoldOut(product) {
+    if (!product) return true;
+    if (product.soldOut) return true;
+    const vars = Array.isArray(product.variants) ? product.variants : [];
+    if (!vars.length) return true;
+    return vars.every((v) => isVariantOutOfStock(product, v));
+  }
+
+  function applyCatalogOverrides({ customProducts, stockOverrides, persist = false } = {}) {
+    const currentLocal = getLocalCatalogOverrides();
+    const customList = Array.isArray(customProducts)
+      ? customProducts
+      : currentLocal.customProducts;
+    const overrides =
+      stockOverrides && typeof stockOverrides === 'object'
+        ? stockOverrides
+        : currentLocal.stockOverrides;
+
+    if (persist) {
+      writeLocal(STORAGE_KEYS.CUSTOM_PRODUCTS, customList);
+      writeLocal(STORAGE_KEYS.STOCK_OVERRIDES, overrides);
+    }
+
+    const baseClone = clone(BASE_PRODUCTS);
+    const customClone = clone(customList).map((p) => ({ ...p, isCustom: true }));
+    const merged = [...baseClone, ...customClone].map((p) => {
+      const ov = overrides[p.id];
+      const next = { ...p, soldOut: Boolean(p.soldOut) };
+      if (ov) {
+        if (typeof ov.soldOut === 'boolean') next.soldOut = ov.soldOut;
+        if (ov.variants && typeof ov.variants === 'object') {
+          next.variants = (next.variants || []).map((v) => {
+            const vOv = ov.variants[v.size];
+            if (!vOv) return v;
+            const st = Math.max(0, Math.round(Number(vOv.stock) ?? Number(v.stock) ?? 0));
+            return {
+              ...v,
+              stock: st,
+              soldOut: Boolean(vOv.soldOut) || st <= 0
+            };
+          });
+        }
+      }
+      return next;
+    });
+
+    PRODUCTS.splice(0, PRODUCTS.length, ...merged);
+    catalogListeners.forEach((fn) => {
+      try {
+        fn(PRODUCTS);
+      } catch (err) {
+        console.error(err);
+      }
+    });
+    return PRODUCTS;
+  }
+
+  function onCatalogUpdate(fn) {
+    catalogListeners.add(fn);
+    return () => catalogListeners.delete(fn);
+  }
+
+  async function syncRemoteCatalog() {
+    try {
+      const res = await fetch('/api/catalog', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) return { synced: false };
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) return { synced: false };
+      const data = await res.json();
+      if (!data || !data.ok) return { synced: false };
+      applyCatalogOverrides({
+        customProducts: Array.isArray(data.customProducts) ? data.customProducts : [],
+        stockOverrides: data.stockOverrides || {},
+        persist: true
+      });
+      return { synced: true, data };
+    } catch {
+      return { synced: false };
+    }
+  }
+
+  // Apply cached/local overrides immediately before initial page scripts mount
+  applyCatalogOverrides({ persist: false });
+  // Refresh from Cloudflare D1 asynchronously when deployed
+  if (typeof window !== 'undefined' && typeof fetch === 'function') {
+    syncRemoteCatalog();
+  }
+
   function getDefaultVariant(product) {
-    return product.variants.find((v) => v.default) || product.variants[0];
+    const def = product.variants.find((v) => v.default) || product.variants[0];
+    if (!isVariantOutOfStock(product, def)) return def;
+    const firstAvail = product.variants.find((v) => !isVariantOutOfStock(product, v));
+    return firstAvail || def;
   }
 
   function getBySlug(slug) {
@@ -615,13 +751,21 @@ window.ZAELZO_CATALOG = (function () {
   }
 
   return {
+    BASE_PRODUCTS,
     PRODUCTS,
     FREE_VIALS,
     PROMO_CODES,
+    STORAGE_KEYS,
     getDefaultVariant,
     getBySlug,
     getById,
     getSignatureFive,
+    isVariantOutOfStock,
+    isProductSoldOut,
+    getLocalCatalogOverrides,
+    applyCatalogOverrides,
+    syncRemoteCatalog,
+    onCatalogUpdate,
     formatIDR,
     formatIDRHTML
   };

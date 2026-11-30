@@ -1,8 +1,11 @@
 import {
+  adminUnauthorizedResponse,
   dbUnavailableResponse,
+  ensureAdminTables,
   formatOrderRow,
   getSessionUser,
-  jsonResponse
+  jsonResponse,
+  verifyAdminKey
 } from '../_lib/db.js';
 
 function makeOrderId() {
@@ -19,12 +22,15 @@ export async function onRequestGet({ request, env }) {
 
   try {
     // Admin key check (optional): header X-Admin-Key matching Cloudflare env ADMIN_KEY
-    const adminKey = request.headers.get('X-Admin-Key');
-    if (adminKey && env.ADMIN_KEY && adminKey === env.ADMIN_KEY) {
-      const { results } = await env.DB.prepare(
-        'SELECT * FROM orders ORDER BY created_at DESC LIMIT 200'
-      ).all();
-      return jsonResponse({ ok: true, orders: (results || []).map(formatOrderRow) });
+    if (request.headers.get('X-Admin-Key')) {
+      const auth = verifyAdminKey(request, env);
+      if (auth.ok) {
+        const { results } = await env.DB.prepare(
+          'SELECT * FROM orders ORDER BY created_at DESC LIMIT 300'
+        ).all();
+        return jsonResponse({ ok: true, orders: (results || []).map(formatOrderRow) });
+      }
+      return adminUnauthorizedResponse(auth);
     }
 
     const user = await getSessionUser(request, env.DB);
@@ -115,6 +121,21 @@ export async function onRequestPost({ request, env }) {
       .bind(orderId)
       .first();
 
+    // Clear logged-in user's live cart snapshot in D1 after checkout succeeds
+    try {
+      await ensureAdminTables(env.DB);
+      const cartKey = (user ? user.email : email).toLowerCase();
+      if (cartKey) {
+        await env.DB.prepare(
+          'UPDATE user_carts SET items_json = ?, subtotal = 0, item_count = 0, updated_at = ? WHERE cart_key = ?'
+        )
+          .bind('[]', createdAt, cartKey)
+          .run();
+      }
+    } catch {
+      /* ignore non-critical cart clear failure */
+    }
+
     return jsonResponse({ ok: true, order: formatOrderRow(saved) }, 201);
   } catch {
     return jsonResponse({ ok: false, error: 'Gagal menyimpan pesanan.' }, 500);
@@ -124,10 +145,8 @@ export async function onRequestPost({ request, env }) {
 export async function onRequestPatch({ request, env }) {
   if (!env || !env.DB) return dbUnavailableResponse();
 
-  const adminKey = request.headers.get('X-Admin-Key');
-  if (!adminKey || !env.ADMIN_KEY || adminKey !== env.ADMIN_KEY) {
-    return jsonResponse({ ok: false, error: 'Unauthorized' }, 401);
-  }
+  const auth = verifyAdminKey(request, env);
+  if (!auth.ok) return adminUnauthorizedResponse(auth);
 
   try {
     const body = await request.json();

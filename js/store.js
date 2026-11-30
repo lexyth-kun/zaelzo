@@ -7,6 +7,7 @@
 window.ZAELZO_STORE = (function () {
   const KEYS = {
     CART: 'zaelzo_cart_v1',
+    USER_CARTS: 'zaelzo_user_carts_v1',
     WISHLIST: 'zaelzo_wishlist_v1',
     VIAL: 'zaelzo_free_vial_v1',
     PROMO: 'zaelzo_promo_v1',
@@ -109,8 +110,69 @@ window.ZAELZO_STORE = (function () {
     return readJSON(KEYS.CART, []);
   }
 
+  let remoteCartTimer = null;
+
+  function syncUserCartSnapshot(items) {
+    const user = getUser();
+    if (!user || !user.email) return;
+    const email = String(user.email).toLowerCase();
+    const safeItems = Array.isArray(items) ? items : [];
+    const subtotal = safeItems.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
+    const itemCount = safeItems.reduce((sum, i) => sum + (Number(i.qty) || 1), 0);
+    const now = new Date().toISOString();
+
+    const map = readJSON(KEYS.USER_CARTS, {});
+    if (itemCount > 0) {
+      map[email] = {
+        cartKey: email,
+        userId: user.id || '',
+        email,
+        name: user.name || email,
+        items: safeItems,
+        subtotal,
+        itemCount,
+        updatedAt: now
+      };
+    } else {
+      delete map[email];
+    }
+    writeJSON(KEYS.USER_CARTS, map);
+
+    clearTimeout(remoteCartTimer);
+    remoteCartTimer = setTimeout(() => {
+      apiRequest('/api/cart', {
+        method: 'PUT',
+        body: JSON.stringify({ items: safeItems })
+      });
+    }, 250);
+  }
+
+  async function hydrateRemoteCartForUser() {
+    const user = getUser();
+    if (!user || !user.email) return;
+    const localItems = getCart();
+    if (localItems.length > 0) {
+      syncUserCartSnapshot(localItems);
+      return;
+    }
+    const res = await apiRequest('/api/cart', { method: 'GET' });
+    if (!res.unavailable && res.data && res.data.ok && Array.isArray(res.data.items) && res.data.items.length > 0) {
+      writeJSON(KEYS.CART, res.data.items);
+      syncUserCartSnapshot(res.data.items);
+      emit('cart');
+    } else {
+      const map = readJSON(KEYS.USER_CARTS, {});
+      const saved = map[String(user.email).toLowerCase()];
+      if (saved && Array.isArray(saved.items) && saved.items.length > 0) {
+        writeJSON(KEYS.CART, saved.items);
+        emit('cart');
+      }
+    }
+  }
+
   function saveCart(items) {
     writeJSON(KEYS.CART, items);
+    syncUserCartSnapshot(items);
     emit('cart');
   }
 
@@ -120,6 +182,10 @@ window.ZAELZO_STORE = (function () {
     const variant =
       product.variants.find((v) => v.size === variantSize) ||
       window.ZAELZO_CATALOG.getDefaultVariant(product);
+    if (window.ZAELZO_CATALOG.isVariantOutOfStock(product, variant)) {
+      window.ZAELZO_UI?.toast(`Maaf, ${product.name} (${variant.size}) sedang stok habis.`);
+      return null;
+    }
     const items = getCart();
     const existing = items.find(
       (i) => i.productId === product.id && i.size === variant.size
@@ -275,10 +341,14 @@ window.ZAELZO_STORE = (function () {
   async function syncSession() {
     const res = await apiRequest('/api/auth/me', { method: 'GET' });
     if (res.unavailable) {
+      await hydrateRemoteCartForUser();
       return getUser();
     }
     if (res.data && res.data.ok) {
       setLocalUser(res.data.user || null);
+      if (res.data.user) {
+        await hydrateRemoteCartForUser();
+      }
       return res.data.user || null;
     }
     return getUser();
@@ -309,6 +379,7 @@ window.ZAELZO_STORE = (function () {
     if (!res.unavailable) {
       if (res.data && res.data.ok && res.data.user) {
         setLocalUser(res.data.user);
+        await hydrateRemoteCartForUser();
         return { ok: true, user: res.data.user, source: 'd1' };
       }
       return {
@@ -332,7 +403,8 @@ window.ZAELZO_STORE = (function () {
       password: cleanPassword,
       points: 0,
       tier: computeTier(0),
-      joinedAt: formatCurrentMonth()
+      joinedAt: formatCurrentMonth(),
+      createdAt: new Date().toISOString()
     };
     accounts[cleanEmail] = newAccount;
     writeJSON(KEYS.ACCOUNTS, accounts);
@@ -346,6 +418,7 @@ window.ZAELZO_STORE = (function () {
       joinedAt: newAccount.joinedAt
     };
     setLocalUser(publicUser);
+    await hydrateRemoteCartForUser();
     return { ok: true, user: publicUser, source: 'local' };
   }
 
@@ -366,6 +439,7 @@ window.ZAELZO_STORE = (function () {
     if (!res.unavailable) {
       if (res.data && res.data.ok && res.data.user) {
         setLocalUser(res.data.user);
+        await hydrateRemoteCartForUser();
         return { ok: true, user: res.data.user, source: 'd1' };
       }
       return {
@@ -396,12 +470,17 @@ window.ZAELZO_STORE = (function () {
       joinedAt: existing.joinedAt || formatCurrentMonth()
     };
     setLocalUser(publicUser);
+    await hydrateRemoteCartForUser();
     return { ok: true, user: publicUser, source: 'local' };
   }
 
   async function logoutUser() {
+    const current = getCart();
+    if (current.length) syncUserCartSnapshot(current);
     await apiRequest('/api/auth/logout', { method: 'POST' });
     setLocalUser(null);
+    writeJSON(KEYS.CART, []);
+    emit('cart');
   }
 
   /* ---- ORDERS (CLEAN — NO DUMMY ORDERS, SCOPED BY ACCOUNT / D1) ---- */
@@ -465,7 +544,12 @@ window.ZAELZO_STORE = (function () {
 
     let record = null;
     if (!res.unavailable && res.data && res.data.ok && res.data.order) {
-      record = { ...res.data.order, ownerEmail, persistedInD1: true };
+      record = {
+        ...res.data.order,
+        customer: { ...(orderPayload.customer || {}), ...(res.data.order.customer || {}) },
+        ownerEmail,
+        persistedInD1: true
+      };
     } else {
       const now = new Date();
       const dateStr = now.toLocaleDateString('id-ID', {
@@ -492,6 +576,123 @@ window.ZAELZO_STORE = (function () {
     clearCart();
     emit('orders');
     return record;
+  }
+
+  /* ---- LOCAL ADMIN HELPERS (USED WHEN CLOUDFLARE D1 IS NOT BOUND YET) ---- */
+  function getLocalAdminSnapshot() {
+    const orders = readJSON(KEYS.ORDERS, []);
+    const accountsObj = readJSON(KEYS.ACCOUNTS, {});
+    const cartsMap = readJSON(KEYS.USER_CARTS, {});
+    const currentUser = getUser();
+    const currentCart = getCart();
+
+    if (currentUser && currentUser.email) {
+      const em = String(currentUser.email).toLowerCase();
+      if (!accountsObj[em]) {
+        accountsObj[em] = {
+          id: currentUser.id || 'local_' + em,
+          email: em,
+          name: currentUser.name || em,
+          points: Number(currentUser.points) || 0,
+          tier: currentUser.tier || computeTier(currentUser.points),
+          joinedAt: currentUser.joinedAt || formatCurrentMonth(),
+          createdAt: new Date().toISOString()
+        };
+      }
+      if (currentCart.length > 0 && !cartsMap[em]) {
+        cartsMap[em] = {
+          cartKey: em,
+          userId: currentUser.id || '',
+          email: em,
+          name: currentUser.name || em,
+          items: currentCart,
+          subtotal: currentCart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0),
+          itemCount: currentCart.reduce((s, i) => s + (Number(i.qty) || 1), 0),
+          updatedAt: new Date().toISOString()
+        };
+      }
+    }
+
+    const ordersByEmail = new Map();
+    orders.forEach((o) => {
+      const em = String(o.ownerEmail || o.customer?.email || '').toLowerCase();
+      if (!em) return;
+      if (!ordersByEmail.has(em)) ordersByEmail.set(em, []);
+      ordersByEmail.get(em).push(o);
+    });
+
+    const carts = Object.values(cartsMap)
+      .filter((c) => c && Number(c.itemCount) > 0 && Array.isArray(c.items) && c.items.length > 0)
+      .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+
+    const users = Object.values(accountsObj)
+      .map((acc) => {
+        const em = String(acc.email || '').toLowerCase();
+        const userOrders = ordersByEmail.get(em) || [];
+        const totalSpent = userOrders
+          .filter((o) => o.status !== 'Dibatalkan')
+          .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+        const pts = Number(acc.points) || 0;
+        const cart = cartsMap[em] && cartsMap[em].itemCount > 0 ? cartsMap[em] : null;
+        return {
+          id: acc.id,
+          name: acc.name,
+          email: acc.email,
+          points: pts,
+          tier: computeTier(pts),
+          joinedAt: acc.joinedAt || formatCurrentMonth(),
+          createdAt: acc.createdAt || '',
+          orderCount: userOrders.length,
+          totalSpent,
+          cart
+        };
+      })
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+
+    const localCatalog = window.ZAELZO_CATALOG
+      ? window.ZAELZO_CATALOG.getLocalCatalogOverrides()
+      : { customProducts: [], stockOverrides: {} };
+
+    return {
+      mode: 'local',
+      orders,
+      users,
+      carts,
+      customProducts: localCatalog.customProducts,
+      stockOverrides: localCatalog.stockOverrides
+    };
+  }
+
+  function updateLocalOrderStatus(orderId, status) {
+    const orders = readJSON(KEYS.ORDERS, []);
+    const target = orders.find((o) => o.id === orderId);
+    if (!target) return null;
+    const prevStatus = target.status;
+    target.status = status;
+    writeJSON(KEYS.ORDERS, orders);
+
+    // Award loyalty points once when verified as paid (same rule as D1)
+    if (status === 'Pembayaran Terverifikasi' && prevStatus !== 'Pembayaran Terverifikasi') {
+      const em = String(target.ownerEmail || target.customer?.email || '').toLowerCase();
+      const earnedPts = Math.round((Number(target.subtotal) || 0) / 1000);
+      if (em && earnedPts > 0) {
+        const accounts = readJSON(KEYS.ACCOUNTS, {});
+        if (accounts[em]) {
+          accounts[em].points = (Number(accounts[em].points) || 0) + earnedPts;
+          accounts[em].tier = computeTier(accounts[em].points);
+          writeJSON(KEYS.ACCOUNTS, accounts);
+        }
+        const curUser = getUser();
+        if (curUser && String(curUser.email || '').toLowerCase() === em) {
+          curUser.points = (Number(curUser.points) || 0) + earnedPts;
+          curUser.tier = computeTier(curUser.points);
+          setLocalUser(curUser);
+        }
+      }
+    }
+
+    emit('orders');
+    return target;
   }
 
   /* ---- SCENT PROFILE ---- */
@@ -547,6 +748,8 @@ window.ZAELZO_STORE = (function () {
     getOrders,
     syncOrders,
     placeOrder,
+    getLocalAdminSnapshot,
+    updateLocalOrderStatus,
     getScentProfile,
     saveScentProfile,
     getReviewsFor,

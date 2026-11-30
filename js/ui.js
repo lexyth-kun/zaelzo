@@ -184,6 +184,10 @@ window.ZAELZO_UI = (function () {
     mountOverlays();
     bindShellEvents(isTransparent);
     syncGlobalCounters();
+    if (route !== 'login' && route !== 'account' && !window.__zaelzoSessionSynced) {
+      window.__zaelzoSessionSynced = true;
+      window.ZAELZO_STORE.syncSession().then(syncGlobalCounters);
+    }
     window.ZAELZO_STORE.subscribe(() => {
       syncGlobalCounters();
       renderCartDrawer();
@@ -312,6 +316,7 @@ window.ZAELZO_UI = (function () {
     let selectedVariant = window.ZAELZO_CATALOG.getDefaultVariant(product);
 
     function render() {
+      const selOut = window.ZAELZO_CATALOG.isVariantOutOfStock(product, selectedVariant);
       modal.innerHTML = `
         <div class="quick-modal-grid">
           <div class="quick-modal-media ${product.isCoverImage ? 'media-cover' : ''}">
@@ -329,25 +334,27 @@ window.ZAELZO_UI = (function () {
                   ? `<span class="price-compare">${window.ZAELZO_CATALOG.formatIDR(selectedVariant.compareAt)}</span>`
                   : ''
               }
+              ${selOut ? `<span class="badge badge--soldout">Stok Habis</span>` : ''}
             </div>
             <div>
               <p class="eyebrow eyebrow--muted" style="margin-bottom:0.55rem;">Select Size</p>
               <div class="variant-selector-grid" style="grid-template-columns:repeat(2,1fr);">
                 ${product.variants
-                  .map(
-                    (v) => `
-                    <button type="button" class="variant-pill ${v.size === selectedVariant.size ? 'is-selected' : ''}" data-qm-size="${v.size}">
+                  .map((v) => {
+                    const out = window.ZAELZO_CATALOG.isVariantOutOfStock(product, v);
+                    return `
+                    <button type="button" class="variant-pill ${v.size === selectedVariant.size ? 'is-selected' : ''} ${out ? 'is-sold-out' : ''}" data-qm-size="${v.size}">
                       <span class="variant-pill-size">${v.size}</span>
-                      <span class="variant-pill-price">${window.ZAELZO_CATALOG.formatIDR(v.price)}</span>
+                      <span class="variant-pill-price">${out ? 'Stok Habis' : window.ZAELZO_CATALOG.formatIDR(v.price)}</span>
                     </button>
-                  `
-                  )
+                  `;
+                  })
                   .join('')}
               </div>
             </div>
             <div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.5rem;">
-              <button type="button" class="btn btn-primary btn-full" id="qm-add-btn">
-                <span>Add to Bag — ${window.ZAELZO_CATALOG.formatIDRHTML(selectedVariant.price)}</span>
+              <button type="button" class="btn btn-primary btn-full" id="qm-add-btn" ${selOut ? 'disabled' : ''}>
+                <span>${selOut ? 'Stok Habis' : `Add to Bag — ${window.ZAELZO_CATALOG.formatIDRHTML(selectedVariant.price)}`}</span>
               </button>
               <a href="/product/?slug=${product.slug}" class="btn btn-outline btn-full btn-sm">View Full Olfactory Profile</a>
             </div>
@@ -368,10 +375,12 @@ window.ZAELZO_UI = (function () {
         })
       );
       modal.querySelector('#qm-add-btn')?.addEventListener('click', () => {
-        window.ZAELZO_STORE.addToCart(product.id, selectedVariant.size, 1);
-        closeAllOverlays();
-        openCartDrawer();
-        toast(`${product.name} (${selectedVariant.size}) ditambahkan ke bag.`);
+        const res = window.ZAELZO_STORE.addToCart(product.id, selectedVariant.size, 1);
+        if (res) {
+          closeAllOverlays();
+          openCartDrawer();
+          toast(`${product.name} (${selectedVariant.size}) ditambahkan ke bag.`);
+        }
       });
     }
 
@@ -701,6 +710,8 @@ window.ZAELZO_UI = (function () {
   function createProductCardHTML(product) {
     const def = window.ZAELZO_CATALOG.getDefaultVariant(product);
     const wish = window.ZAELZO_STORE.isWishlisted(product.id);
+    const allSoldOut = window.ZAELZO_CATALOG.isProductSoldOut(product);
+    const defSoldOut = window.ZAELZO_CATALOG.isVariantOutOfStock(product, def);
     const discountPct = def.compareAt
       ? Math.round(((def.compareAt - def.price) / def.compareAt) * 100)
       : 0;
@@ -712,11 +723,12 @@ window.ZAELZO_UI = (function () {
         : '';
 
     return `
-      <article class="product-card" data-product-card="${product.id}">
+      <article class="product-card ${allSoldOut ? 'is-sold-out' : ''}" data-product-card="${product.id}">
         <div class="product-card-media ${product.isCoverImage ? 'media-cover' : ''}">
           <div class="product-badges">
-            ${product.badge ? `<span class="badge ${badgeClass}">${product.badge}</span>` : ''}
-            ${discountPct > 0 && product.badgeType !== 'sale' ? `<span class="badge badge--light">-${discountPct}%</span>` : ''}
+            ${allSoldOut ? `<span class="badge badge--soldout">Stok Habis</span>` : ''}
+            ${!allSoldOut && product.badge ? `<span class="badge ${badgeClass}">${product.badge}</span>` : ''}
+            ${!allSoldOut && discountPct > 0 && product.badgeType !== 'sale' ? `<span class="badge badge--light">-${discountPct}%</span>` : ''}
           </div>
           <button type="button" class="wishlist-btn ${wish ? 'is-active' : ''}" data-wishlist-id="${product.id}" aria-label="Save to wishlist" aria-pressed="${wish}">
             ${ICONS.heart}
@@ -728,17 +740,18 @@ window.ZAELZO_UI = (function () {
           <div class="product-card-quickbar">
             <div class="quick-sizes">
               ${product.variants
-                .map(
-                  (v) => `
-                  <button type="button" class="quick-size-btn ${v.size === def.size ? 'is-selected' : ''}" data-card-size="${v.size}" data-card-price="${v.price}" data-card-compare="${v.compareAt || ''}">
+                .map((v) => {
+                  const vOut = window.ZAELZO_CATALOG.isVariantOutOfStock(product, v);
+                  return `
+                  <button type="button" class="quick-size-btn ${v.size === def.size ? 'is-selected' : ''} ${vOut ? 'is-sold-out' : ''}" data-card-size="${v.size}" data-card-price="${v.price}" data-card-compare="${v.compareAt || ''}" data-card-soldout="${vOut ? '1' : '0'}">
                     ${v.size.replace(' Vial', '').replace(' Coffret', '').replace(' Collector Vault', '')}
                   </button>
-                `
-                )
+                `;
+                })
                 .join('')}
             </div>
-            <button type="button" class="quick-add-btn" data-quick-add="${product.id}" data-selected-size="${def.size}">
-              Quick Add · ${window.ZAELZO_CATALOG.formatIDRHTML(def.price)}
+            <button type="button" class="quick-add-btn" data-quick-add="${product.id}" data-selected-size="${def.size}" ${defSoldOut ? 'disabled' : ''}>
+              ${defSoldOut ? 'Stok Habis' : `Quick Add · ${window.ZAELZO_CATALOG.formatIDRHTML(def.price)}`}
             </button>
           </div>
         </div>
@@ -762,11 +775,11 @@ window.ZAELZO_UI = (function () {
                   : `<span class="price-compare" data-display-compare style="display:none"></span>`
               }
             </div>
-            <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-subtle);">${def.size}</span>
+            <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:${allSoldOut ? 'var(--status-error)' : 'var(--ink-subtle)'};">${allSoldOut ? 'Stok Habis' : def.size}</span>
           </div>
 
           <div class="product-card-mobile-cta">
-            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-mobile-quick-add="${product.id}" data-size="${def.size}">Add</button>
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-mobile-quick-add="${product.id}" data-size="${def.size}" ${defSoldOut ? 'disabled' : ''}>${defSoldOut ? 'Stok Habis' : 'Add'}</button>
             <button type="button" class="btn btn-outline btn-sm" data-open-quick-modal="${product.id}">Options</button>
           </div>
         </div>
@@ -788,9 +801,13 @@ window.ZAELZO_UI = (function () {
           sizeBtn.classList.add('is-selected');
           const price = Number(sizeBtn.dataset.cardPrice);
           const comp = Number(sizeBtn.dataset.cardCompare || 0);
+          const isOut = sizeBtn.dataset.cardSoldout === '1';
           if (quickBtn) {
             quickBtn.dataset.selectedSize = sizeBtn.dataset.cardSize;
-            quickBtn.innerHTML = `Quick Add · ${window.ZAELZO_CATALOG.formatIDRHTML(price)}`;
+            quickBtn.disabled = isOut;
+            quickBtn.innerHTML = isOut
+              ? 'Stok Habis'
+              : `Quick Add · ${window.ZAELZO_CATALOG.formatIDRHTML(price)}`;
           }
           if (priceEl) priceEl.textContent = window.ZAELZO_CATALOG.formatIDR(price);
           if (compEl) {

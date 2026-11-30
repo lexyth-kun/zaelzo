@@ -25,18 +25,21 @@ Buka file `js/payment-config.js` dan ubah 3 bagian berikut:
 Tanpa langkah ini, website tetap berjalan mulus (fallback ke penyimpanan lokal browser). Setelah 4 langkah berikut dilakukan, seluruh akun member & pesanan masuk akan tersimpan permanen di database cloud Cloudflare D1:
 
 1. Masuk ke **Cloudflare Dashboard** → **Storage & Databases** → **D1 SQL Database** → klik **Create** → beri nama **`zaelzo-db`**.
-2. Buka database `zaelzo-db` → tab **Console** → salin seluruh isi file **`schema.sql`** lalu klik **Execute** (membuat tabel `users`, `sessions`, dan `orders`).
+2. Buka database `zaelzo-db` → tab **Console** → salin seluruh isi file **`schema.sql`** lalu klik **Execute** (membuat tabel `users`, `sessions`, `orders`, `custom_products`, `stock_overrides`, dan `user_carts`). *(Catatan: tabel admin baru juga otomatis dibuat pada akses pertama jika belum ada.)*
 3. Masuk ke project **Workers & Pages** → **`zaelzo`** → **Settings** → **Bindings** → klik **Add** → pilih **D1 database**:
    - **Variable name:** `DB` *(harus huruf besar `DB`)*
    - **D1 database:** pilih `zaelzo-db`
    - Klik **Save**.
-4. *(Opsional untuk API Admin)* Di menu **Settings → Variables and Secrets**, tambahkan Secret bernama `ADMIN_KEY` (isi kata sandi acak buatan Anda) agar Anda bisa membaca/memperbarui status order lewat endpoint `/api/orders` dengan header `X-Admin-Key`.
-5. Lakukan **Retry deployment** (atau push commit baru ke GitHub) agar binding `DB` langsung aktif di `https://zaelzo.biz.id`.
+4. **Wajib untuk Panel `/admin/`:** Di menu **Settings → Variables and Secrets**, tambahkan Secret bernama **`ADMIN_KEY`** (isi kata sandi rahasia pilihan Anda). Kunci ini digunakan saat membuka **`https://zaelzo.biz.id/admin/`**.
+5. Lakukan **Retry deployment** (atau push commit baru ke GitHub) agar binding `DB` dan `ADMIN_KEY` langsung aktif di `https://zaelzo.biz.id`.
 
 ---
 
-## 3. Cara Cek & Verifikasi Pesanan Masuk
+## 3. Menggunakan Panel Admin (`/admin/`)
 
-- Pembeli menyelesaikan checkout → mendapatkan **Kode Unik 3 Digit** (mis. `+Rp 428`) → klik **"Konfirmasi Pembayaran via WhatsApp"** dengan rincian pesanan terisi otomatis.
-- Cek mutasi QRIS / BCA / Mandiri sesuai 3 digit terakhir.
-- Seluruh daftar pesanan yang masuk juga tersimpan di **Cloudflare Dashboard → D1 → `zaelzo-db` → Tables → `orders`**, sehingga Anda dapat melihat semua order pelanggan kapan saja langsung dari dashboard Cloudflare.
+Buka **`https://zaelzo.biz.id/admin/`** lalu masukkan `ADMIN_KEY` Anda (jika database D1 belum dihubungkan, mode lokal browser menggunakan PIN default `ZAELZO2026`). Fitur yang tersedia:
+
+- **Produk & Stok:** Tambah produk baru (dengan upload foto otomatis terkompresi, varian ukuran, harga, notes), edit/hapus produk kustom, serta tombol 1-klik **"Tandai Stok Habis"** per produk maupun per ukuran (`2ML / 35ML / 50ML / 100ML`) yang langsung menonaktifkan tombol beli di storefront.
+- **Pesanan:** Lihat semua pesanan masuk lengkap dengan alamat Indonesia, kode unik 3 digit, nominal transfer, ubah status (`Menunggu Pembayaran` → `Pembayaran Terverifikasi` → `Dikirim` → `Selesai` / `Dibatalkan`), otomatis tambah poin member saat terverifikasi, serta tombol langsung WhatsApp pembeli.
+- **Akun Member:** Lihat seluruh akun terdaftar beserta tier, poin, jumlah pesanan, total belanja, dan isi keranjang aktif masing-masing akun.
+- **Keranjang Akun:** Pantau produk apa saja yang sedang dimasukkan ke Shopping Bag oleh setiap akun yang login secara real-time.

@@ -53,6 +53,7 @@
       if (!infoWrap) return;
 
       const wish = window.ZAELZO_STORE.isWishlisted(product.id);
+      const isOut = window.ZAELZO_CATALOG.isVariantOutOfStock(product, selectedVariant);
       const saveAmount = selectedVariant.compareAt
         ? selectedVariant.compareAt - selectedVariant.price
         : 0;
@@ -84,42 +85,48 @@
               ? `<span class="pdp-save-tag">Save ${window.ZAELZO_CATALOG.formatIDRHTML(saveAmount)}</span>`
               : ''
           }
+          ${isOut ? `<span class="badge badge--soldout">Stok Habis</span>` : ''}
         </div>
 
         <div>
           <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem;">
             <span class="eyebrow eyebrow--muted">Select Bottle Size</span>
-            <span style="font-size:0.74rem;color:var(--status-success);">In Stock (<span class="nominal-num">${selectedVariant.stock}</span> tersisa)</span>
+            ${
+              isOut
+                ? `<span style="font-size:0.74rem;color:var(--status-error);font-weight:600;">Stok Habis</span>`
+                : `<span style="font-size:0.74rem;color:var(--status-success);">In Stock (<span class="nominal-num">${selectedVariant.stock}</span> tersisa)</span>`
+            }
           </div>
           <div class="variant-selector-grid">
             ${product.variants
-              .map(
-                (v) => `
-                <button type="button" class="variant-pill ${v.size === selectedVariant.size ? 'is-selected' : ''}" data-pdp-size="${v.size}">
+              .map((v) => {
+                const vOut = window.ZAELZO_CATALOG.isVariantOutOfStock(product, v);
+                return `
+                <button type="button" class="variant-pill ${v.size === selectedVariant.size ? 'is-selected' : ''} ${vOut ? 'is-sold-out' : ''}" data-pdp-size="${v.size}">
                   <span class="variant-pill-size">${v.size}</span>
-                  <span class="variant-pill-price">${window.ZAELZO_CATALOG.formatIDR(v.price)}</span>
+                  <span class="variant-pill-price">${vOut ? 'Stok Habis' : window.ZAELZO_CATALOG.formatIDR(v.price)}</span>
                 </button>
-              `
-              )
+              `;
+              })
               .join('')}
           </div>
         </div>
 
         <div class="pdp-purchase-row">
           <div class="qty-stepper" style="height:46px;">
-            <button type="button" id="pdp-qty-minus" style="width:40px;height:100%;">&minus;</button>
+            <button type="button" id="pdp-qty-minus" style="width:40px;height:100%;" ${isOut ? 'disabled' : ''}>&minus;</button>
             <span id="pdp-qty-val" style="min-width:34px;">${qty}</span>
-            <button type="button" id="pdp-qty-plus" style="width:40px;height:100%;">+</button>
+            <button type="button" id="pdp-qty-plus" style="width:40px;height:100%;" ${isOut ? 'disabled' : ''}>+</button>
           </div>
-          <button type="button" class="btn btn-primary" id="pdp-add-bag">
-            <span>Add to Bag — ${window.ZAELZO_CATALOG.formatIDRHTML(selectedVariant.price * qty)}</span>
+          <button type="button" class="btn btn-primary" id="pdp-add-bag" ${isOut ? 'disabled' : ''}>
+            <span>${isOut ? 'Stok Habis' : `Add to Bag — ${window.ZAELZO_CATALOG.formatIDRHTML(selectedVariant.price * qty)}`}</span>
           </button>
           <button type="button" class="btn btn-outline" id="pdp-wishlist-btn" data-wishlist-id="${product.id}" aria-label="Save to wishlist" style="padding-inline:1rem;">
             ${window.ZAELZO_UI.ICONS.heart}
           </button>
         </div>
 
-        <button type="button" class="btn btn-bronze btn-full" id="pdp-buy-now">Buy It Now · Express Checkout</button>
+        <button type="button" class="btn btn-bronze btn-full" id="pdp-buy-now" ${isOut ? 'disabled' : ''}>${isOut ? 'Stok Sedang Habis' : 'Buy It Now · Express Checkout'}</button>
 
         <div class="pdp-perks-note">
           <strong>Complimentary 2ML Discovery Vial Included</strong>
@@ -244,14 +251,18 @@
       });
 
       infoWrap.querySelector('#pdp-add-bag')?.addEventListener('click', () => {
-        window.ZAELZO_STORE.addToCart(product.id, selectedVariant.size, qty);
-        window.ZAELZO_UI.openCartDrawer();
-        window.ZAELZO_UI.toast(`${qty}× ${product.name} (${selectedVariant.size}) ditambahkan ke Bag.`);
+        const res = window.ZAELZO_STORE.addToCart(product.id, selectedVariant.size, qty);
+        if (res) {
+          window.ZAELZO_UI.openCartDrawer();
+          window.ZAELZO_UI.toast(`${qty}× ${product.name} (${selectedVariant.size}) ditambahkan ke Bag.`);
+        }
       });
 
       infoWrap.querySelector('#pdp-buy-now')?.addEventListener('click', () => {
-        window.ZAELZO_STORE.addToCart(product.id, selectedVariant.size, qty);
-        window.location.href = '/checkout/';
+        const res = window.ZAELZO_STORE.addToCart(product.id, selectedVariant.size, qty);
+        if (res) {
+          window.location.href = '/checkout/';
+        }
       });
 
       infoWrap.querySelector('#pdp-wishlist-btn')?.addEventListener('click', () => {
@@ -264,9 +275,11 @@
 
       infoWrap.querySelector('#pdp-pair-add')?.addEventListener('click', () => {
         if (pairProd && pairVar) {
-          window.ZAELZO_STORE.addToCart(pairProd.id, pairVar.size, 1);
-          window.ZAELZO_UI.openCartDrawer();
-          window.ZAELZO_UI.toast(`${pairProd.name} ditambahkan untuk layering.`);
+          const res = window.ZAELZO_STORE.addToCart(pairProd.id, pairVar.size, 1);
+          if (res) {
+            window.ZAELZO_UI.openCartDrawer();
+            window.ZAELZO_UI.toast(`${pairProd.name} ditambahkan untuk layering.`);
+          }
         }
       });
 
@@ -317,8 +330,9 @@
       window.ZAELZO_UI.toast('Terima kasih! Ulasan Anda telah dipublikasikan.');
     });
 
-    const relatedGrid = document.getElementById('pdp-related-grid');
-    if (relatedGrid) {
+    function renderRelated() {
+      const relatedGrid = document.getElementById('pdp-related-grid');
+      if (!relatedGrid) return;
       const related = window.ZAELZO_CATALOG.PRODUCTS.filter(
         (p) => p.id !== product.id
       ).slice(0, 4);
@@ -331,6 +345,21 @@
     renderGallery();
     renderDetails();
     renderReviews();
+    renderRelated();
+
+    window.ZAELZO_CATALOG.onCatalogUpdate(() => {
+      const refreshed = window.ZAELZO_CATALOG.getBySlug(slug);
+      if (refreshed) {
+        Object.assign(product, refreshed);
+        selectedVariant =
+          product.variants.find((v) => v.size === selectedVariant.size) ||
+          window.ZAELZO_CATALOG.getDefaultVariant(product);
+        if (breadcrumbName) breadcrumbName.textContent = product.name;
+        renderGallery();
+        renderDetails();
+        renderRelated();
+      }
+    });
   }
 
   if (document.readyState === 'loading') {

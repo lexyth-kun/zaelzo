@@ -229,3 +229,71 @@ export function formatOrderRow(row) {
     items
   };
 }
+
+export function verifyAdminKey(request, env) {
+  const configured = String((env && env.ADMIN_KEY) || '').trim();
+  if (!configured) {
+    return { ok: false, notConfigured: true };
+  }
+  const provided = String(request.headers.get('X-Admin-Key') || '').trim();
+  if (!provided || provided.length !== configured.length) {
+    return { ok: false, notConfigured: false };
+  }
+  let diff = 0;
+  for (let i = 0; i < configured.length; i++) {
+    diff |= provided.charCodeAt(i) ^ configured.charCodeAt(i);
+  }
+  return { ok: diff === 0, notConfigured: false };
+}
+
+export function adminUnauthorizedResponse(check) {
+  if (check && check.notConfigured) {
+    return jsonResponse(
+      {
+        ok: false,
+        code: 'ADMIN_KEY_NOT_CONFIGURED',
+        error:
+          'Secret ADMIN_KEY belum diatur di Cloudflare Pages (Settings -> Variables and Secrets).'
+      },
+      403
+    );
+  }
+  return jsonResponse(
+    { ok: false, code: 'UNAUTHORIZED', error: 'Kunci Admin (ADMIN_KEY) tidak valid.' },
+    401
+  );
+}
+
+let adminSchemaReady = false;
+
+export async function ensureAdminTables(db) {
+  if (!db || adminSchemaReady) return;
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS custom_products (
+      id TEXT PRIMARY KEY,
+      slug TEXT NOT NULL UNIQUE,
+      data_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS stock_overrides (
+      product_id TEXT PRIMARY KEY,
+      sold_out INTEGER NOT NULL DEFAULT 0,
+      variants_json TEXT NOT NULL DEFAULT '{}',
+      updated_at TEXT NOT NULL
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS user_carts (
+      cart_key TEXT PRIMARY KEY,
+      user_id TEXT,
+      user_email TEXT NOT NULL,
+      user_name TEXT NOT NULL,
+      items_json TEXT NOT NULL DEFAULT '[]',
+      subtotal INTEGER NOT NULL DEFAULT 0,
+      item_count INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL
+    )`),
+    db.prepare('CREATE INDEX IF NOT EXISTS idx_user_carts_updated ON user_carts(updated_at DESC)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS idx_user_carts_email ON user_carts(user_email)')
+  ]);
+  adminSchemaReady = true;
+}

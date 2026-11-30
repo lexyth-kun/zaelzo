@@ -117,18 +117,21 @@
       `;
     }
     if (ctaRow) {
+      const isOut = window.ZAELZO_CATALOG.isVariantOutOfStock(product, defVar);
       ctaRow.innerHTML = `
         <a href="/product/?slug=${product.slug}" class="btn btn-light btn-sm">Lihat Detail</a>
-        <button type="button" class="btn btn-outline-light btn-sm" id="story-quick-add-btn">
-          <span>Add ${defVar.size} · ${window.ZAELZO_CATALOG.formatIDRHTML(defVar.price)}</span>
+        <button type="button" class="btn btn-outline-light btn-sm" id="story-quick-add-btn" ${isOut ? 'disabled' : ''}>
+          <span>${isOut ? 'Stok Habis' : `Add ${defVar.size} · ${window.ZAELZO_CATALOG.formatIDRHTML(defVar.price)}`}</span>
         </button>
       `;
       document
         .getElementById('story-quick-add-btn')
         ?.addEventListener('click', () => {
-          window.ZAELZO_STORE.addToCart(product.id, defVar.size, 1);
-          window.ZAELZO_UI.openCartDrawer();
-          window.ZAELZO_UI.toast(`${product.name} (${defVar.size}) ditambahkan ke Bag.`);
+          const res = window.ZAELZO_STORE.addToCart(product.id, defVar.size, 1);
+          if (res) {
+            window.ZAELZO_UI.openCartDrawer();
+            window.ZAELZO_UI.toast(`${product.name} (${defVar.size}) ditambahkan ke Bag.`);
+          }
         });
     }
   }
@@ -325,17 +328,20 @@
       window.ZAELZO_UI.bindProductCards(grid);
     }
 
+    let activeFilter = 'All';
     tabsWrap.querySelectorAll('[data-family-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         tabsWrap
           .querySelectorAll('[data-family-filter]')
           .forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
-        renderGrid(btn.dataset.familyFilter);
+        activeFilter = btn.dataset.familyFilter;
+        renderGrid(activeFilter);
       });
     });
 
     renderGrid('All');
+    window.ZAELZO_CATALOG.onCatalogUpdate(() => renderGrid(activeFilter));
   }
 
   /* ========================================================================

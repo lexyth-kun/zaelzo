@@ -260,6 +260,7 @@
       });
 
     render();
+    window.ZAELZO_CATALOG.onCatalogUpdate(render);
   }
 
   if (document.readyState === 'loading') {
