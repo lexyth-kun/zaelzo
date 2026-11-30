@@ -1686,36 +1686,13 @@ section[id],
   color: var(--alabaster);
 }
 
-.footer-wordmark-giant {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(1rem, 2.2vw, 1.85rem);
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-  opacity: 0.16;
-  user-select: none;
-  overflow: hidden;
-}
-
-.footer-giant-monogram {
-  height: clamp(54px, 8vw, 108px);
-  width: auto;
-}
-
-.footer-giant-wordmark {
-  width: min(82%, 720px);
-  height: auto;
-}
-
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--noir-border);
+  padding-top: 1.75rem;
   font-size: 0.76rem;
   color: rgba(246, 243, 238, 0.52);
 }

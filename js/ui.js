@@ -169,11 +169,6 @@ window.ZAELZO_UI = (function () {
               </div>
             </div>
 
-            <div class="footer-wordmark-giant" aria-hidden="true">
-              <img src="/assets/brand/logo-monogram-transparent.svg" alt="" class="footer-giant-monogram" />
-              <img src="/assets/brand/wordmark-gold.png" alt="" class="footer-giant-wordmark" />
-            </div>
-
             <div class="footer-bottom">
               <p>&copy; 2026 ZAELZO House of Perfume. All rights reserved.</p>
               <nav class="footer-social-links" aria-label="Social Media">
