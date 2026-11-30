@@ -118,7 +118,7 @@
     }
     if (ctaRow) {
       ctaRow.innerHTML = `
-        <a href="/product/?slug=${product.slug}" class="btn btn-light btn-sm">Discover ${product.name.split(' ')[0]}</a>
+        <a href="/product/?slug=${product.slug}" class="btn btn-light btn-sm">Jelajahi ${product.name}</a>
         <button type="button" class="btn btn-outline-light btn-sm" id="story-quick-add-btn">
           Add ${defVar.size} · ${window.ZAELZO_CATALOG.formatIDR(defVar.price)}
         </button>
@@ -377,7 +377,7 @@
           return `
             <button type="button" class="bundle-bottle-choice ${picked ? 'is-picked' : ''}" data-pick-id="${p.id}">
               <img src="${p.image}" alt="${p.name}" />
-              <span>${p.name.split(' ')[0]}</span>
+              <span>${p.name}</span>
             </button>
           `;
         })

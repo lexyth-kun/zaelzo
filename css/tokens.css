@@ -4,12 +4,12 @@
    ========================================================================== */
 
 :root {
-  /* Core Luxury Palette (Obsidian, Warm Alabaster, Burnished Champagne) */
-  --noir: #0b0a09;
-  --noir-elevated: #141210;
-  --noir-surface: #1b1815;
-  --noir-border: rgba(246, 243, 238, 0.12);
-  --noir-border-strong: rgba(246, 243, 238, 0.24);
+  /* Core Luxury Palette (Official ZAELZO Obsidian #050505 & Champagne Gold #CDA251-#F0D598) */
+  --noir: #050505;
+  --noir-elevated: #0f0e0d;
+  --noir-surface: #171513;
+  --noir-border: rgba(240, 213, 152, 0.14);
+  --noir-border-strong: rgba(240, 213, 152, 0.28);
 
   --alabaster: #f6f3ee;
   --ivory: #fbf9f6;
@@ -23,10 +23,11 @@
   --ink-border: rgba(23, 21, 19, 0.11);
   --ink-border-strong: rgba(23, 21, 19, 0.24);
 
-  --bronze: #b8935a;
-  --bronze-light: #d1b27e;
-  --bronze-dark: #8e6c38;
-  --bronze-tint: rgba(184, 147, 90, 0.12);
+  --bronze: #cda251;
+  --bronze-mid: #e9c77e;
+  --bronze-light: #f0d598;
+  --bronze-dark: #9a7430;
+  --bronze-tint: rgba(205, 162, 81, 0.14);
 
   /* Semantic Status Colors (Restrained Luxury) */
   --status-sale: #8c3424;

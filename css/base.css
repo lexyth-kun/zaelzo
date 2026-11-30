@@ -430,18 +430,70 @@ ol {
 }
 
 .brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 2.2vw, 1.95rem);
   font-weight: 500;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  padding-left: 0.34em;
   line-height: 1;
   transition: opacity var(--dur-fast) ease;
 }
 
 .brand-wordmark:hover {
-  opacity: 0.8;
+  opacity: 0.84;
+}
+
+.brand-logo-img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-logo-gold {
+  display: none;
+}
+
+.brand-logo-dark {
+  display: block;
+}
+
+.site-header.header-transparent:not(.is-light-surface) .brand-logo-gold {
+  display: block;
+}
+
+.site-header.header-transparent:not(.is-light-surface) .brand-logo-dark {
+  display: none;
+}
+
+.drawer-brand-lockup,
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.drawer-monogram-img {
+  height: 24px;
+  width: auto;
+}
+
+.drawer-wordmark-img {
+  height: 18px;
+  width: auto;
+}
+
+.footer-monogram-img {
+  height: 32px;
+  width: auto;
+}
+
+.footer-wordmark-img {
+  height: 22px;
+  width: auto;
 }
 
 .nav-right {
@@ -544,7 +596,9 @@ ol {
   .brand-wordmark {
     font-size: 1.24rem;
     letter-spacing: 0.24em;
-    padding-left: 0.24em;
+  }
+  .brand-logo-img {
+    height: 20px;
   }
   .nav-right {
     gap: 0.12rem;
@@ -1578,17 +1632,25 @@ ol {
 }
 
 .footer-wordmark-giant {
-  font-family: var(--font-serif);
-  font-size: clamp(3.6rem, 13.5vw, 11.5rem);
-  font-weight: 300;
-  letter-spacing: 0.24em;
-  line-height: 0.92;
-  text-align: center;
-  padding-left: 0.24em;
-  color: rgba(246, 243, 238, 0.08);
-  padding-block: clamp(2rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.2vw, 1.85rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  opacity: 0.16;
   user-select: none;
   overflow: hidden;
+}
+
+.footer-giant-monogram {
+  height: clamp(54px, 8vw, 108px);
+  width: auto;
+}
+
+.footer-giant-wordmark {
+  width: min(82%, 720px);
+  height: auto;
 }
 
 .footer-bottom {

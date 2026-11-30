@@ -1,58 +1,58 @@
 /* ==========================================================================
    ZAELZO — MAISON DE PARFUM
-   Master Fragrance Catalog & Olfactory Dataset
+   Master Fragrance Catalog & Olfactory Dataset (Varian Bahasa Indonesia)
    ========================================================================== */
 
 window.ZAELZO_CATALOG = (function () {
   const PRODUCTS = [
     {
-      id: 'zlz-rosea',
-      slug: 'rosea-velours',
+      id: 'zlz-melati-kedaton',
+      slug: 'melati-kedaton',
       number: '01',
-      name: 'Roséa Velours',
+      name: 'Melati Kedaton',
       subtitle: 'Extrait de Parfum',
-      archetype: 'The Muse',
-      tagline: 'Velvety Damask petals wrapped in luminous cashmere musk.',
+      archetype: 'Sang Anggun',
+      tagline: 'Kelopak melati keraton berembun yang dipeluk lembut oleh musk beludru dan cendana putih.',
       story:
-        'Terinspirasi oleh cahaya fajar di atas taman mawar berembun, Roséa Velours memadukan keanggunan kelopak Turkish Damask Rose dengan sentuhan pink pepper yang segar dan jejak white musk selembut sutra. Elegan tanpa pernah terasa berlebihan.',
+        'Terinspirasi oleh ketenangan taman keraton di pagi hari yang berembun, Melati Kedaton memadukan kemurnian melati Nusantara dengan kelopak mawar Damaskus dan sentuhan leci segar. Ditutup oleh white musk dan kayu cendana putih yang lembut, anggun, serta melekat halus sepanjang hari.',
       category: 'Extrait de Parfum',
       gender: 'For Her',
       scentFamily: 'Floral',
-      characters: ['Floral', 'Musky', 'Powdery', 'Rose', 'Soft'],
+      characters: ['Floral', 'Musky', 'Powdery', 'Melati', 'Lembut'],
       concentration: '35% Pure Perfume Oil',
       bpom: 'NA18260604101',
       badge: 'Best Seller',
       badgeType: 'default',
       auraColor: '#E5A39B',
       auraGlow: 'rgba(229, 163, 155, 0.24)',
-      rating: 4.94,
+      rating: 4.95,
       reviewCount: 168,
       image: '/assets/products/product-1.png',
       cutout: '/assets/products/bottle-1-cutout.png',
       gallery: [
         '/assets/products/product-1.png',
+        '/assets/labels/label-melati-kedaton.jpg',
         '/assets/editorial/editorial-marble.jpg',
-        '/assets/editorial/atelier-ingredients.jpg',
         '/assets/editorial/discovery-coffret.jpg'
       ],
       notes: {
-        top: ['Pink Pepper', 'Lychee Dew', 'Calabrian Bergamot'],
-        heart: ['Turkish Damask Rose', 'White Peony', 'Cashmere Wood'],
-        base: ['Skin White Musk', 'Ambrette Seed', 'Velvet Vanilla']
+        top: ['Leci Embun', 'Lada Merah Muda', 'Bergamot Calabria'],
+        heart: ['Melati Kedaton', 'Mawar Damaskus', 'Peony Putih'],
+        base: ['White Musk Halus', 'Biji Ambrette', 'Cendana Putih']
       },
       accords: [
-        { name: 'Velvet Rose', pct: 94 },
-        { name: 'Soft Musk', pct: 82 },
-        { name: 'Powdery Floral', pct: 74 },
-        { name: 'Fresh Lychee', pct: 58 }
+        { name: 'Melati Keraton', pct: 95 },
+        { name: 'Musk Beludru', pct: 84 },
+        { name: 'Floral Powdery', pct: 76 },
+        { name: 'Leci Segar', pct: 60 }
       ],
       performance: {
         longevity: 92,
         longevityLabel: '10–12 Jam',
         sillage: 78,
-        sillageLabel: 'Moderate – Elegant',
-        occasion: 'Day & Intimate Evening',
-        season: 'All-Season'
+        sillageLabel: 'Halus – Anggun',
+        occasion: 'Harian, Acara Resmi & Makan Malam',
+        season: 'Sepanjang Tahun'
       },
       variants: [
         { size: '2ML Vial', price: 29000, compareAt: null, stock: 85 },
@@ -60,7 +60,7 @@ window.ZAELZO_CATALOG = (function () {
         { size: '50ML', price: 349000, compareAt: 429000, stock: 26, default: true },
         { size: '100ML', price: 549000, compareAt: 649000, stock: 14 }
       ],
-      pairWith: 'solaris-ambre',
+      pairWith: 'cerita-popcorn',
       reviews: [
         {
           author: 'Nadia Kartika',
@@ -68,7 +68,7 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '14 Nov 2026',
           variant: '50ML',
-          text: 'Mawarnya halus banget, tidak menusuk sama sekali. Dry-down cashmere musk-nya menempel sampai malam di baju. Packaging dan botolnya terasa seperti parfum rumah mode Paris.'
+          text: 'Melatinya sangat modern dan bersih, bukan melati yang berat. Dry-down musk dan cendananya menempel lembut sampai malam di baju.'
         },
         {
           author: 'Clarissa Wijaya',
@@ -76,58 +76,58 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '02 Nov 2026',
           variant: '100ML',
-          text: 'Sudah botol kedua. Dipakai ke kantor maupun dinner selalu ditanya pakai parfum apa. Free vial-nya juga bikin jatuh cinta sama Solaris Ambre.'
+          text: 'Sudah botol kedua. Dipakai ke kantor maupun undangan selalu ditanya pakai parfum apa. Free vial-nya juga bikin langsung jatuh cinta sama Cerita Popcorn.'
         }
       ]
     },
     {
-      id: 'zlz-solaris',
-      slug: 'solaris-ambre',
+      id: 'zlz-cerita-popcorn',
+      slug: 'cerita-popcorn',
       number: '02',
-      name: 'Solaris Ambre',
+      name: 'Cerita Popcorn',
       subtitle: 'Extrait de Parfum',
-      archetype: 'The Sovereign',
-      tagline: 'Molten golden saffron, honeyed amber resin, and Madagascar vanilla.',
+      archetype: 'Sang Memikat',
+      tagline: 'Popcorn karamel keemasan, mentega panggang hangat, dan vanilla Madagaskar yang memeluk.',
       story:
-        'Diciptakan untuk menghadirkan aura hangat yang berwibawa dan memikat. Solaris Ambre menyatukan kilau golden saffron dan kapulaga dengan resin amber keemasan yang kaya, berakhir pada pelukan vanilla Madagaskar dan kayu cendana yang tahan lama.',
+        'Sebuah nostalgia manis yang diangkat ke tingkat haute parfumerie. Cerita Popcorn menangkap kehangatan popcorn karamel renyah dan sentuhan mentega panggang yang gurih, lalu meleleh lembut bersama gula aren, kacang tonka, dan vanilla Madagaskar yang creamy tanpa pernah terasa enek.',
       category: 'Extrait de Parfum',
       gender: 'Unisex',
-      scentFamily: 'Ambery',
-      characters: ['Ambery', 'Warm', 'Spicy', 'Vanilla', 'Sweet'],
+      scentFamily: 'Gourmand',
+      characters: ['Gourmand', 'Manis', 'Hangat', 'Vanilla', 'Karamel'],
       concentration: '38% Pure Perfume Oil',
       bpom: 'NA18260604102',
       badge: 'Signature',
       badgeType: 'bronze',
       auraColor: '#D48A1E',
-      auraGlow: 'rgba(212, 138, 30, 0.25)',
-      rating: 4.96,
+      auraGlow: 'rgba(205, 162, 81, 0.28)',
+      rating: 4.97,
       reviewCount: 214,
       image: '/assets/products/product-2.png',
       cutout: '/assets/products/bottle-2-cutout.png',
       gallery: [
         '/assets/products/product-2.png',
+        '/assets/labels/label-cerita-popcorn.jpg',
         '/assets/editorial/hero-campaign.jpg',
-        '/assets/editorial/atelier-ingredients.jpg',
         '/assets/editorial/discovery-coffret.jpg'
       ],
       notes: {
-        top: ['Golden Saffron', 'Mandarin Zest', 'Green Cardamom'],
-        heart: ['Amber Resin', 'Honeyed Labdanum', 'Orange Blossom'],
-        base: ['Madagascar Vanilla', 'Siam Benzoin', 'Mysore Sandalwood']
+        top: ['Popcorn Karamel', 'Mentega Panggang', 'Kulit Jeruk Mandarin'],
+        heart: ['Gula Aren Hangat', 'Kacang Tonka', 'Resin Amber Emas'],
+        base: ['Vanilla Madagaskar', 'Benzoin Siam', 'Kayu Cendana Creamy']
       },
       accords: [
-        { name: 'Golden Amber', pct: 96 },
-        { name: 'Warm Spice', pct: 80 },
-        { name: 'Resinous Vanilla', pct: 86 },
-        { name: 'Creamy Wood', pct: 68 }
+        { name: 'Karamel Popcorn', pct: 96 },
+        { name: 'Vanilla Creamy', pct: 88 },
+        { name: 'Gourmand Hangat', pct: 86 },
+        { name: 'Amber Lembut', pct: 72 }
       ],
       performance: {
         longevity: 96,
         longevityLabel: '12–14 Jam',
         sillage: 88,
-        sillageLabel: 'Strong – Magnetic',
-        occasion: 'Evening, Formal & Signature Daily',
-        season: 'Rainy & Night'
+        sillageLabel: 'Kuat – Memikat',
+        occasion: 'Malam Hari, Kencan & Signature Harian',
+        season: 'Ruangan AC & Musim Hujan'
       },
       variants: [
         { size: '2ML Vial', price: 29000, compareAt: null, stock: 90 },
@@ -135,7 +135,7 @@ window.ZAELZO_CATALOG = (function () {
         { size: '50ML', price: 379000, compareAt: 459000, stock: 22, default: true },
         { size: '100ML', price: 589000, compareAt: 699000, stock: 12 }
       ],
-      pairWith: 'nocturne-oud',
+      pairWith: 'hutan-hujan-amazon',
       reviews: [
         {
           author: 'Raka Pradipta',
@@ -143,7 +143,7 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '19 Nov 2026',
           variant: '100ML',
-          text: 'Amber paling rapi yang pernah saya coba dari rumah parfum lokal. Hangat, creamy, dan proyeksinya elegan banget di ruangan ber-AC.'
+          text: 'Gourmand paling berkelas yang pernah saya coba! Aroma popcorn karamelnya unik, gurih-manisnya pas, dan dry-down vanillanya super mewah di ruangan ber-AC.'
         },
         {
           author: 'Aurelia Tan',
@@ -151,58 +151,58 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '09 Nov 2026',
           variant: '50ML',
-          text: 'Layering Solaris Ambre dengan Roséa Velours hasilnya benar-benar luar biasa mewah. Botol kacanya berat dan kokoh.'
+          text: 'Layering Cerita Popcorn dengan Melati Kedaton hasilnya benar-benar memukau. Label emboss dan botol kacanya terasa sangat eksklusif.'
         }
       ]
     },
     {
-      id: 'zlz-nocturne',
-      slug: 'nocturne-oud',
+      id: 'zlz-hutan-hujan-amazon',
+      slug: 'hutan-hujan-amazon',
       number: '03',
-      name: 'Nocturne Oud',
+      name: 'Hutan Hujan Amazon',
       subtitle: 'Extrait de Parfum',
-      archetype: 'The Enigmatic',
-      tagline: 'Aged Indonesian agarwood steeped in cognac, incense smoke, and dark suede.',
+      archetype: 'Sang Misterius',
+      tagline: 'Gaharu tua yang basah oleh hujan rimba, berpadu asap dupa, lumut kayu, dan nilam pekat.',
       story:
-        'Penghormatan terhadap warisan gaharu Nusantara yang ditafsirkan melalui kacamata haute parfumerie modern. Nocturne Oud membuka dengan aroma cognac gelap dan lada hitam sebelum menyelam ke jantung oud berumur panjang, dupa halus, dan kulit suede yang misterius.',
+        'Menghadirkan kedalaman rimba tropis selepas hujan deras. Hutan Hujan Amazon membuka dengan kesegaran tanah basah, lada hitam, dan pala sebelum menyelam ke jantung kayu gaharu tua, dupa olibanum, dan daun pakis gelap yang berakhir dalam jejak lumut ek dan nilam Sumatra yang berwibawa.',
       category: 'Extrait de Parfum',
       gender: 'For Him',
       scentFamily: 'Woody & Oud',
-      characters: ['Woody', 'Smoky', 'Oriental', 'Leather', 'Spicy'],
+      characters: ['Woody', 'Oud', 'Smoky', 'Earthy', 'Rempah'],
       concentration: '40% Pure Perfume Oil',
       bpom: 'NA18260604103',
       badge: 'Limited Batch',
       badgeType: 'sale',
       auraColor: '#9E3E0B',
       auraGlow: 'rgba(158, 62, 11, 0.28)',
-      rating: 4.95,
+      rating: 4.96,
       reviewCount: 142,
       image: '/assets/products/product-3.png',
       cutout: '/assets/products/bottle-3-cutout.png',
       gallery: [
         '/assets/products/product-3.png',
+        '/assets/labels/label-hutan-hujan-amazon.jpg',
         '/assets/editorial/hero-campaign.jpg',
-        '/assets/editorial/atelier-ingredients.jpg',
-        '/assets/editorial/discovery-coffret.jpg'
+        '/assets/editorial/atelier-ingredients.jpg'
       ],
       notes: {
-        top: ['Aged Cognac', 'Crushed Black Pepper', 'Nutmeg'],
-        heart: ['Indonesian Agarwood', 'Olibanum Incense', 'Dark Suede'],
-        base: ['Smoked Ambergris', 'Guaiac Wood', 'Sumatra Patchouli']
+        top: ['Hujan Rimba', 'Lada Hitam Tumbuk', 'Pala Nusantara'],
+        heart: ['Kayu Gaharu Tua', 'Dupa Olibanum', 'Daun Pakis Gelap'],
+        base: ['Lumut Kayu Ek', 'Kayu Guaiac', 'Nilam Sumatra']
       },
       accords: [
-        { name: 'Smoky Oud', pct: 95 },
-        { name: 'Dark Leather', pct: 84 },
-        { name: 'Warm Boozy', pct: 76 },
-        { name: 'Incense Resin', pct: 88 }
+        { name: 'Gaharu Berasap', pct: 95 },
+        { name: 'Kayu Rimba Basah', pct: 88 },
+        { name: 'Dupa & Resin', pct: 84 },
+        { name: 'Nilam Earthy', pct: 78 }
       ],
       performance: {
         longevity: 98,
         longevityLabel: '14+ Jam',
         sillage: 92,
-        sillageLabel: 'Statement Trail',
-        occasion: 'Gala, Night Out & Collector',
-        season: 'Evening & Cool Climate'
+        sillageLabel: 'Jejak Berkarakter',
+        occasion: 'Malam Formal, Gala & Kolektor',
+        season: 'Malam & Iklim Sejuk'
       },
       variants: [
         { size: '2ML Vial', price: 35000, compareAt: null, stock: 60 },
@@ -210,7 +210,7 @@ window.ZAELZO_CATALOG = (function () {
         { size: '50ML', price: 419000, compareAt: 499000, stock: 15, default: true },
         { size: '100ML', price: 649000, compareAt: 789000, stock: 8 }
       ],
-      pairWith: 'azurea-mare',
+      pairWith: 'tepi-pantai',
       reviews: [
         {
           author: 'Dimas Mahendra',
@@ -218,7 +218,7 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '21 Nov 2026',
           variant: '100ML',
-          text: 'Kualitas oud-nya kelas dunia—smoky dan sedikit boozy tanpa bau apek. Dua semprot saja sudah cukup bertahan dari sore sampai pagi.'
+          text: 'Hutan Hujan Amazon punya karakter oud dan kayu basah yang kelas dunia—smoky dan earthy tanpa terasa apek. Dua semprot tahan dari sore sampai pagi.'
         },
         {
           author: 'Faisal Hakim',
@@ -226,58 +226,58 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '11 Nov 2026',
           variant: '50ML',
-          text: 'Extrait 40% ini bukan gimmick. Botol warna cognac-nya kelihatan sangat berkelas di rak koleksi.'
+          text: 'Konsentrasi Extrait 40% ini benar-benar terasa. Warna cairan cokelat cognac dan label tekstur kayunya sangat berkelas.'
         }
       ]
     },
     {
-      id: 'zlz-azurea',
-      slug: 'azurea-mare',
+      id: 'zlz-tepi-pantai',
+      slug: 'tepi-pantai',
       number: '04',
-      name: 'Azurea Mare',
+      name: 'Tepi Pantai',
       subtitle: 'Extrait de Parfum',
-      archetype: 'The Visionary',
-      tagline: 'Crisp Amalfi citrus, mineral sea salt mist, and luminous blue cypress.',
+      archetype: 'Sang Tenang',
+      tagline: 'Hembusan angin laut jernih, garam samudra mineral, dan jeruk pesisir yang bersih.',
       story:
-        'Menangkap ketenangan laut biru yang jernih dan udara pesisir yang bersih. Azurea Mare memadukan kesegaran lemon Amalfi dan percikan garam laut mineral dengan kayu cemara biru serta ambroxan kristal—segar, modern, dan tetap berkelas di cuaca tropis.',
+        'Menangkap rasa lapang saat berdiri di tepian pantai berpasir putih dengan semilir angin samudra. Tepi Pantai memadukan kesegaran lemon pesisir dan kabut garam laut mineral dengan cemara biru serta ambroxan kristal—segar, jernih, dan tetap elegan di cuaca tropis Indonesia.',
       category: 'Extrait de Parfum',
       gender: 'For Him',
       scentFamily: 'Fresh & Aquatic',
-      characters: ['Fresh', 'Citrus', 'Aquatic', 'Aromatic', 'Clean'],
+      characters: ['Fresh', 'Aquatic', 'Citrus', 'Segar', 'Bersih'],
       concentration: '32% Pure Perfume Oil',
       bpom: 'NA18260604104',
       badge: 'New Arrival',
       badgeType: 'default',
       auraColor: '#66B7CE',
       auraGlow: 'rgba(102, 183, 206, 0.24)',
-      rating: 4.91,
+      rating: 4.92,
       reviewCount: 119,
       image: '/assets/products/product-4.png',
       cutout: '/assets/products/bottle-4-cutout.png',
       gallery: [
         '/assets/products/product-4.png',
+        '/assets/labels/label-tepi-pantai.jpg',
         '/assets/editorial/editorial-marble.jpg',
-        '/assets/editorial/atelier-ingredients.jpg',
         '/assets/editorial/discovery-coffret.jpg'
       ],
       notes: {
-        top: ['Amalfi Lemon', 'Sea Salt Mist', 'White Grapefruit'],
-        heart: ['Blue Cypress', 'Clary Sage', 'Mediterranean Neroli'],
-        base: ['Crystal Ambroxan', 'Sun-Bleached Driftwood', 'Clean Musk']
+        top: ['Kabut Garam Laut', 'Lemon Pesisir', 'Jeruk Bali Putih'],
+        heart: ['Cemara Biru', 'Daun Sage', 'Bunga Neroli'],
+        base: ['Ambroxan Kristal', 'Kayu Apung', 'Musk Bersih']
       },
       accords: [
-        { name: 'Mineral Aquatic', pct: 92 },
-        { name: 'Crisp Citrus', pct: 88 },
-        { name: 'Aromatic Cypress', pct: 76 },
-        { name: 'Clean Ambroxan', pct: 84 }
+        { name: 'Laut Mineral', pct: 94 },
+        { name: 'Citrus Segar', pct: 88 },
+        { name: 'Cemara Aromatik', pct: 76 },
+        { name: 'Ambroxan Bersih', pct: 84 }
       ],
       performance: {
         longevity: 86,
         longevityLabel: '8–10 Jam',
-        sillage: 74,
-        sillageLabel: 'Crisp & Inviting',
-        occasion: 'Office, Tropical Day & Resort',
-        season: 'Hot & Humid Weather'
+        sillage: 76,
+        sillageLabel: 'Jernih & Menyegarkan',
+        occasion: 'Kantor, Siang Hari & Liburan',
+        season: 'Cuaca Panas & Tropis'
       },
       variants: [
         { size: '2ML Vial', price: 29000, compareAt: null, stock: 95 },
@@ -285,7 +285,7 @@ window.ZAELZO_CATALOG = (function () {
         { size: '50ML', price: 339000, compareAt: 419000, stock: 31, default: true },
         { size: '100ML', price: 529000, compareAt: 629000, stock: 19 }
       ],
-      pairWith: 'lumiere-dor',
+      pairWith: 'mentari-pagi',
       reviews: [
         {
           author: 'Kevin Santoso',
@@ -293,7 +293,7 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '23 Nov 2026',
           variant: '100ML',
-          text: 'Parfum fresh terbaik untuk cuaca panas! Mineral sea salt dan neroli-nya terasa sangat natural, bukan bau sabun biasa.'
+          text: 'Tepi Pantai adalah parfum fresh terbaik untuk cuaca panas! Garam laut dan nerolinya terasa natural banget, seperti angin laut sungguhan.'
         },
         {
           author: 'Bima Aryo',
@@ -301,24 +301,24 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '15 Nov 2026',
           variant: '50ML',
-          text: 'Sangat aman untuk daily office tapi tetap punya kesan mahal. Longevity-nya mengejutkan untuk parfum fresh.'
+          text: 'Sangat aman untuk ke kantor tiap hari tapi tetap meninggalkan kesan mewah. Ketahanannya luar biasa untuk parfum aquatic.'
         }
       ]
     },
     {
-      id: 'zlz-lumiere',
-      slug: 'lumiere-dor',
+      id: 'zlz-mentari-pagi',
+      slug: 'mentari-pagi',
       number: '05',
-      name: "Lumière d'Or",
+      name: 'Mentari Pagi',
       subtitle: 'Extrait de Parfum',
-      archetype: 'The Radiant',
-      tagline: 'Sparkling Sicilian citron, white pear, and sunlit jasmine green tea.',
+      archetype: 'Sang Bercahaya',
+      tagline: 'Percikan yuzu cerah, daun teh hijau berembun, dan kehangatan kayu cedar keemasan.',
       story:
-        'Cahaya matahari pagi yang tertangkap di dalam flakon kristal. Lumière d’Or menghadirkan percikan yuzu dan citron Sisilia yang ceria, berpadu lembut dengan teh hijau, melati sambac, dan kayu cedar keemasan yang bersih serta menenangkan.',
+        'Cahaya matahari pagi Nusantara yang tertangkap di dalam flakon kristal. Mentari Pagi membuka dengan keceriaan yuzu segar, jeruk nipis Bali, dan buah pir putih, berpadu halus bersama daun teh hijau, melati pagi, serta akar wangi yang bersih dan membangkitkan semangat.',
       category: 'Extrait de Parfum',
       gender: 'Unisex',
       scentFamily: 'Citrus & Solar',
-      characters: ['Citrus', 'Solar', 'Fresh', 'Fruity', 'Clean'],
+      characters: ['Citrus', 'Solar', 'Fresh', 'Segar', 'Bersih'],
       concentration: '34% Pure Perfume Oil',
       bpom: 'NA18260604105',
       badge: 'Best Seller',
@@ -336,23 +336,23 @@ window.ZAELZO_CATALOG = (function () {
         '/assets/editorial/discovery-coffret.jpg'
       ],
       notes: {
-        top: ['Sicilian Citron', 'Japanese Yuzu', 'White Pear'],
-        heart: ['Green Tea Leaf', 'Jasmine Sambac', 'Petitgrain'],
-        base: ['Golden Cedarwood', 'Haitian Vetiver', 'Solar Musk']
+        top: ['Yuzu Segar', 'Jeruk Nipis Bali', 'Buah Pir Putih'],
+        heart: ['Daun Teh Hijau', 'Melati Pagi', 'Petitgrain'],
+        base: ['Kayu Cedar Emas', 'Akar Wangi', 'Musk Hangat']
       },
       accords: [
-        { name: 'Sparkling Citrus', pct: 95 },
-        { name: 'Solar Jasmine', pct: 80 },
-        { name: 'Green Tea', pct: 78 },
-        { name: 'Warm Cedar', pct: 70 }
+        { name: 'Citrus Berkilau', pct: 95 },
+        { name: 'Teh Hijau Segar', pct: 82 },
+        { name: 'Melati Pagi', pct: 76 },
+        { name: 'Cedar Hangat', pct: 70 }
       ],
       performance: {
         longevity: 88,
         longevityLabel: '9–11 Jam',
         sillage: 76,
-        sillageLabel: 'Radiant Aura',
-        occasion: 'Brunch, Daytime Luxury & Travel',
-        season: 'Spring & Summer'
+        sillageLabel: 'Cerah & Lapang',
+        occasion: 'Brunch, Aktivitas Pagi & Travel',
+        season: 'Siang Hari & Tropis'
       },
       variants: [
         { size: '2ML Vial', price: 29000, compareAt: null, stock: 88 },
@@ -360,7 +360,7 @@ window.ZAELZO_CATALOG = (function () {
         { size: '50ML', price: 349000, compareAt: 429000, stock: 24, default: true },
         { size: '100ML', price: 549000, compareAt: 649000, stock: 16 }
       ],
-      pairWith: 'rosea-velours',
+      pairWith: 'melati-kedaton',
       reviews: [
         {
           author: 'Sasha Permata',
@@ -368,30 +368,30 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '18 Nov 2026',
           variant: '50ML',
-          text: 'Yuzu dan teh hijaunya menenangkan sekali! Wanginya seperti liburan di villa mewah pagi hari.'
+          text: 'Mentari Pagi benar-benar menenangkan! Perpaduan yuzu dan teh hijaunya terasa seperti liburan pagi di vila tepi bukit.'
         }
       ]
     },
     {
-      id: 'zlz-coffret',
-      slug: 'discovery-coffret',
+      id: 'zlz-kotak-penjelajah',
+      slug: 'kotak-penjelajah',
       number: '06',
-      name: 'The Discovery Coffret',
-      subtitle: '5 × 2ML Extrait Set',
-      archetype: 'The Anthology',
-      tagline: 'Experience all five ZAELZO signature extracts before choosing your full flacon.',
+      name: 'Kotak Penjelajah',
+      subtitle: 'Set 5 × 2ML Extrait de Parfum',
+      archetype: 'Antologi Lengkap',
+      tagline: 'Jelajahi kelima varian Extrait de Parfum ZAELZO sebelum memilih flakon penuh favorit Anda.',
       story:
-        'Koleksi lengkap kelima Extrait de Parfum ikonik ZAELZO dalam kotak beludru hitam eksklusif. Dirancang untuk mengeksplorasi karakter setiap aroma di kulit Anda dari pagi hingga malam—dilengkapi voucher Rp 100.000 untuk pembelian botol penuh berikutnya.',
+        'Koleksi lengkap kelima varian ikonik ZAELZO (Melati Kedaton, Cerita Popcorn, Hutan Hujan Amazon, Tepi Pantai, dan Mentari Pagi) dalam kotak hitam eksklusif. Dirancang untuk merasakan perkembangan tiap aroma di kulit Anda dari pagi hingga malam—dilengkapi voucher Rp 100.000 untuk pembelian botol penuh berikutnya.',
       category: 'Discovery & Bundles',
       gender: 'Unisex',
       scentFamily: 'Discovery',
-      characters: ['Floral', 'Ambery', 'Woody', 'Fresh', 'Citrus'],
-      concentration: '5 Signature Extracts · Includes Rp 100K Voucher',
+      characters: ['Floral', 'Gourmand', 'Woody', 'Oud', 'Fresh', 'Aquatic', 'Citrus'],
+      concentration: '5 Varian Extrait · Termasuk Voucher Rp 100K',
       bpom: 'BPOM Certified Set',
-      badge: 'Save 20%',
+      badge: 'Hemat 20%',
       badgeType: 'sale',
-      auraColor: '#B8935A',
-      auraGlow: 'rgba(184, 147, 90, 0.22)',
+      auraColor: '#CDA251',
+      auraGlow: 'rgba(205, 162, 81, 0.24)',
       rating: 4.98,
       reviewCount: 289,
       image: '/assets/editorial/discovery-coffret.jpg',
@@ -403,29 +403,29 @@ window.ZAELZO_CATALOG = (function () {
         '/assets/editorial/editorial-marble.jpg'
       ],
       notes: {
-        top: ['Roséa Velours (Floral Musk)', 'Lumière d’Or (Solar Citrus)'],
-        heart: ['Azurea Mare (Mineral Aquatic)', 'Solaris Ambre (Golden Amber)'],
-        base: ['Nocturne Oud (Smoky Agarwood)', '+ Rp 100.000 Full-Bottle Credit']
+        top: ['Melati Kedaton (Floral Musk)', 'Mentari Pagi (Citrus Solar)'],
+        heart: ['Tepi Pantai (Aquatic Segar)', 'Cerita Popcorn (Gourmand Karamel)'],
+        base: ['Hutan Hujan Amazon (Woody Oud)', '+ Voucher Rp 100.000 Botol Penuh']
       },
       accords: [
-        { name: 'Complete Wardrobe', pct: 100 },
-        { name: 'Layering Ready', pct: 95 },
-        { name: 'Gift Presentation', pct: 98 },
-        { name: 'Travel Friendly', pct: 100 }
+        { name: '5 Varian Lengkap', pct: 100 },
+        { name: 'Siap Layering', pct: 95 },
+        { name: 'Kemasan Hadiah', pct: 98 },
+        { name: 'Praktis Dibawa', pct: 100 }
       ],
       performance: {
         longevity: 94,
         longevityLabel: '8–14+ Jam',
         sillage: 85,
-        sillageLabel: 'Full Spectrum',
-        occasion: 'Discovery, Gifting & Travel',
-        season: 'All-Season'
+        sillageLabel: 'Spektrum Lengkap',
+        occasion: 'Eksplorasi, Hadiah & Perjalanan',
+        season: 'Sepanjang Tahun'
       },
       variants: [
         { size: '5 × 2ML Coffret', price: 139000, compareAt: 175000, stock: 54, default: true },
         { size: '5 × 10ML Collector Vault', price: 499000, compareAt: 625000, stock: 16 }
       ],
-      pairWith: 'solaris-ambre',
+      pairWith: 'cerita-popcorn',
       reviews: [
         {
           author: 'Tania Kusuma',
@@ -433,30 +433,30 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '24 Nov 2026',
           variant: '5 × 2ML Coffret',
-          text: 'Kotaknya super rapi dan mewah untuk kado. Akhirnya tahu mana yang paling cocok di kulit saya sebelum beli 100ml.'
+          text: 'Kotak Penjelajah super rapi dan mewah untuk kado. Akhirnya bisa mencoba semua varian ZAELZO di kulit sebelum ambil ukuran 100ML.'
         }
       ]
     },
     {
-      id: 'zlz-duo-noir',
-      slug: 'duo-day-and-night',
+      id: 'zlz-duo-siang-malam',
+      slug: 'duo-siang-dan-malam',
       number: '07',
-      name: 'Duo Ritual: Day & Night',
-      subtitle: 'Azurea Mare + Nocturne Oud',
-      archetype: 'Curated Duo',
-      tagline: 'Crisp Mediterranean morning paired with smoky Indonesian oud after dusk.',
+      name: 'Duo Ritual: Siang & Malam',
+      subtitle: 'Tepi Pantai + Hutan Hujan Amazon',
+      archetype: 'Kurasi Duo',
+      tagline: 'Kesegaran angin laut Tepi Pantai untuk siang hari dan kedalaman Hutan Hujan Amazon di malam hari.',
       story:
-        'Pasangan kurasi terbaik untuk menemani ritme harian Anda: kesegaran mineral Azurea Mare saat siang hari, dan kedalaman eksotis Nocturne Oud untuk malam hari—atau kombinasikan keduanya untuk layering khas yang tak terlupakan.',
+        'Pasangan kurasi terbaik untuk menemani ritme harian Anda: kesegaran mineral Tepi Pantai yang jernih saat siang hari, dan kedalaman eksotis Hutan Hujan Amazon untuk malam hari—atau kombinasikan keduanya untuk layering khas yang berwibawa.',
       category: 'Discovery & Bundles',
       gender: 'For Him',
       scentFamily: 'Woody & Oud',
-      characters: ['Fresh', 'Woody', 'Smoky', 'Aquatic', 'Citrus'],
-      concentration: '2 Full Flacons · Save Rp 109.000',
+      characters: ['Fresh', 'Aquatic', 'Woody', 'Oud', 'Smoky'],
+      concentration: '2 Flakon Penuh · Hemat Rp 109.000',
       bpom: 'BPOM Certified Duo',
       badge: 'Bundle · -15%',
       badgeType: 'sale',
-      auraColor: '#B8935A',
-      auraGlow: 'rgba(184, 147, 90, 0.22)',
+      auraColor: '#CDA251',
+      auraGlow: 'rgba(205, 162, 81, 0.24)',
       rating: 4.96,
       reviewCount: 74,
       image: '/assets/editorial/hero-campaign.jpg',
@@ -468,28 +468,28 @@ window.ZAELZO_CATALOG = (function () {
         '/assets/products/product-3.png'
       ],
       notes: {
-        top: ['Amalfi Lemon', 'Sea Salt', 'Aged Cognac'],
-        heart: ['Blue Cypress', 'Indonesian Agarwood', 'Incense'],
-        base: ['Crystal Ambroxan', 'Dark Suede', 'Guaiac Wood']
+        top: ['Garam Laut Mineral', 'Lemon Pesisir', 'Lada Hitam'],
+        heart: ['Cemara Biru', 'Kayu Gaharu Tua', 'Dupa Olibanum'],
+        base: ['Ambroxan Kristal', 'Lumut Ek', 'Nilam Sumatra']
       },
       accords: [
-        { name: 'Daytime Crispness', pct: 90 },
-        { name: 'Nighttime Depth', pct: 96 },
-        { name: 'Layering Synergy', pct: 94 }
+        { name: 'Kesegaran Siang', pct: 90 },
+        { name: 'Kedalaman Malam', pct: 96 },
+        { name: 'Sinergi Layering', pct: 94 }
       ],
       performance: {
         longevity: 95,
         longevityLabel: '10–14 Jam',
         sillage: 86,
-        sillageLabel: 'Versatile Power',
-        occasion: '24-Hour Complete Wardrobe',
-        season: 'All-Season'
+        sillageLabel: 'Serbaguna & Kuat',
+        occasion: 'Koleksi Lengkap 24 Jam',
+        season: 'Sepanjang Tahun'
       },
       variants: [
         { size: '2 × 50ML Duo', price: 649000, compareAt: 758000, stock: 18, default: true },
         { size: '2 × 100ML Duo', price: 999000, compareAt: 1178000, stock: 9 }
       ],
-      pairWith: 'discovery-coffret',
+      pairWith: 'kotak-penjelajah',
       reviews: [
         {
           author: 'Hendro Wijaya',
@@ -497,30 +497,30 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '16 Nov 2026',
           variant: '2 × 50ML Duo',
-          text: 'Value terbaik! Pagi pakai Azurea, malam tinggal timpa Nocturne Oud, transisi aromanya benar-benar seamless.'
+          text: 'Paket terbaik! Pagi pakai Tepi Pantai, sore ke malam tinggal timpa Hutan Hujan Amazon, transisi aromanya benar-benar menyatu.'
         }
       ]
     },
     {
-      id: 'zlz-duo-solar',
-      slug: 'duo-golden-hour',
+      id: 'zlz-duo-senja-keemasan',
+      slug: 'duo-senja-keemasan',
       number: '08',
-      name: 'Duo Ritual: Golden Hour',
-      subtitle: "Lumière d'Or + Solaris Ambre",
-      archetype: 'Curated Duo',
-      tagline: 'Radiant Sicilian citron layered over molten golden saffron and vanilla.',
+      name: 'Duo Ritual: Senja Keemasan',
+      subtitle: 'Mentari Pagi + Cerita Popcorn',
+      archetype: 'Kurasi Duo',
+      tagline: 'Kecerahan yuzu Mentari Pagi berlapis manis hangat karamel Cerita Popcorn.',
       story:
-        'Ritual layering paling digemari oleh komunitas ZAELZO. Kecerahan yuzu dan teh hijau dari Lumière d’Or mengangkat kehangatan amber dan saffron Solaris Ambre menjadi aura keemasan yang memikat sepanjang hari.',
+        'Ritual layering favorit komunitas ZAELZO. Kecerahan yuzu dan teh hijau dari Mentari Pagi mengangkat kehangatan popcorn karamel dan vanilla Cerita Popcorn menjadi aura keemasan yang manis, segar, dan memikat sepanjang hari.',
       category: 'Discovery & Bundles',
       gender: 'Unisex',
-      scentFamily: 'Ambery',
-      characters: ['Citrus', 'Ambery', 'Solar', 'Vanilla', 'Warm'],
-      concentration: '2 Full Flacons · Save Rp 109.000',
+      scentFamily: 'Gourmand',
+      characters: ['Citrus', 'Gourmand', 'Manis', 'Vanilla', 'Hangat'],
+      concentration: '2 Flakon Penuh · Hemat Rp 109.000',
       bpom: 'BPOM Certified Duo',
       badge: 'Bundle · -15%',
       badgeType: 'sale',
       auraColor: '#D48A1E',
-      auraGlow: 'rgba(212, 138, 30, 0.24)',
+      auraGlow: 'rgba(205, 162, 81, 0.25)',
       rating: 4.97,
       reviewCount: 83,
       image: '/assets/editorial/editorial-marble.jpg',
@@ -532,28 +532,28 @@ window.ZAELZO_CATALOG = (function () {
         '/assets/products/product-2.png'
       ],
       notes: {
-        top: ['Sicilian Citron', 'Japanese Yuzu', 'Golden Saffron'],
-        heart: ['Jasmine Sambac', 'Amber Resin', 'Orange Blossom'],
-        base: ['Madagascar Vanilla', 'Golden Cedar', 'Sandalwood']
+        top: ['Yuzu Segar', 'Popcorn Karamel', 'Mentega Panggang'],
+        heart: ['Daun Teh Hijau', 'Gula Aren Hangat', 'Kacang Tonka'],
+        base: ['Vanilla Madagaskar', 'Kayu Cedar Emas', 'Cendana Creamy']
       },
       accords: [
-        { name: 'Sunlit Amber', pct: 95 },
-        { name: 'Sparkling Citrus', pct: 88 },
-        { name: 'Layering Harmony', pct: 98 }
+        { name: 'Gourmand Cerah', pct: 95 },
+        { name: 'Citrus Berkilau', pct: 88 },
+        { name: 'Harmoni Layering', pct: 98 }
       ],
       performance: {
         longevity: 94,
         longevityLabel: '11–13 Jam',
         sillage: 86,
-        sillageLabel: 'Warm & Luminous',
-        occasion: 'Signature Layering & Gifting',
-        season: 'All-Season'
+        sillageLabel: 'Hangat & Bercahaya',
+        occasion: 'Signature Layering & Hadiah',
+        season: 'Sepanjang Tahun'
       },
       variants: [
         { size: '2 × 50ML Duo', price: 619000, compareAt: 728000, stock: 21, default: true },
         { size: '2 × 100ML Duo', price: 959000, compareAt: 1138000, stock: 11 }
       ],
-      pairWith: 'rosea-velours',
+      pairWith: 'melati-kedaton',
       reviews: [
         {
           author: 'Melisa Gunawan',
@@ -561,24 +561,24 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '20 Nov 2026',
           variant: '2 × 50ML Duo',
-          text: 'Kombinasi yang bikin semua orang menoleh. Dapat kotak pita ZAELZO juga, cocok banget untuk hadiah anniversary.'
+          text: 'Kombinasi Mentari Pagi dan Cerita Popcorn bikin semua orang menoleh. Wanginya segar sekaligus creamy hangat.'
         }
       ]
     }
   ];
 
   const FREE_VIALS = [
-    { id: 'vial-rosea', name: 'Roséa Velours (2ml)', note: 'Floral · Musk' },
-    { id: 'vial-solaris', name: 'Solaris Ambre (2ml)', note: 'Amber · Vanilla' },
-    { id: 'vial-nocturne', name: 'Nocturne Oud (2ml)', note: 'Smoky · Oud' },
-    { id: 'vial-azurea', name: 'Azurea Mare (2ml)', note: 'Fresh · Aquatic' },
-    { id: 'vial-lumiere', name: "Lumière d'Or (2ml)", note: 'Citrus · Solar' }
+    { id: 'vial-melati-kedaton', name: 'Melati Kedaton (2ml)', note: 'Floral · Melati' },
+    { id: 'vial-cerita-popcorn', name: 'Cerita Popcorn (2ml)', note: 'Gourmand · Karamel' },
+    { id: 'vial-hutan-hujan-amazon', name: 'Hutan Hujan Amazon (2ml)', note: 'Woody · Oud' },
+    { id: 'vial-tepi-pantai', name: 'Tepi Pantai (2ml)', note: 'Fresh · Aquatic' },
+    { id: 'vial-mentari-pagi', name: 'Mentari Pagi (2ml)', note: 'Citrus · Teh Hijau' }
   ];
 
   const PROMO_CODES = {
-    ZAELZO15: { type: 'percent', value: 15, label: '15% Privé Welcome Offer' },
-    WELCOME10: { type: 'percent', value: 10, label: '10% First Order Privilege' },
-    COFFRET100: { type: 'fixed', value: 100000, label: 'Rp 100.000 Discovery Credit' }
+    ZAELZO15: { type: 'percent', value: 15, label: 'Diskon 15% Privé Welcome' },
+    WELCOME10: { type: 'percent', value: 10, label: 'Diskon 10% Pesanan Pertama' },
+    COFFRET100: { type: 'fixed', value: 100000, label: 'Voucher Rp 100.000 Kotak Penjelajah' }
   };
 
   function getDefaultVariant(product) {

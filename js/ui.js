@@ -89,7 +89,10 @@ window.ZAELZO_UI = (function () {
               <a href="/about/" class="nav-link ${route === 'about' ? 'is-active' : ''}">Maison</a>
             </nav>
 
-            <a href="/" class="brand-wordmark" aria-label="ZAELZO Home">ZAELZO</a>
+            <a href="/" class="brand-wordmark brand-logo-link" aria-label="ZAELZO Home">
+              <img src="/assets/brand/wordmark-dark.png" alt="ZAELZO" class="brand-logo-img brand-logo-dark" />
+              <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="brand-logo-img brand-logo-gold" />
+            </a>
 
             <div class="nav-right">
               <button class="header-icon-btn" id="open-search-btn" aria-label="Search fragrances">
@@ -118,7 +121,10 @@ window.ZAELZO_UI = (function () {
           <div class="container">
             <div class="footer-top">
               <div>
-                <a href="/" class="brand-wordmark">ZAELZO</a>
+                <a href="/" class="footer-brand-lockup" aria-label="ZAELZO Home">
+                  <img src="/assets/brand/logo-monogram-transparent.svg" alt="" class="footer-monogram-img" aria-hidden="true" />
+                  <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="footer-wordmark-img" />
+                </a>
                 <p class="footer-brand-desc">
                   Indonesian haute parfumerie crafted in small calibrated batches. High-concentration Extrait de Parfum sculpted for enduring presence.
                 </p>
@@ -128,7 +134,7 @@ window.ZAELZO_UI = (function () {
                 <h3 class="footer-col-title">Boutique</h3>
                 <ul class="footer-links">
                   <li><a href="/collection/">All Fragrances</a></li>
-                  <li><a href="/collection/?category=Discovery+%26+Bundles">Discovery Coffret &amp; Bundles</a></li>
+                  <li><a href="/collection/?category=Discovery+%26+Bundles">Kotak Penjelajah &amp; Bundles</a></li>
                   <li><a href="/collection/?gender=For+Her">For Her</a></li>
                   <li><a href="/collection/?gender=For+Him">For Him</a></li>
                   <li><a href="/scent-finder/">Olfactory Concierge</a></li>
@@ -158,7 +164,10 @@ window.ZAELZO_UI = (function () {
               </div>
             </div>
 
-            <div class="footer-wordmark-giant" aria-hidden="true">ZAELZO</div>
+            <div class="footer-wordmark-giant" aria-hidden="true">
+              <img src="/assets/brand/logo-monogram-transparent.svg" alt="" class="footer-giant-monogram" />
+              <img src="/assets/brand/wordmark-gold.png" alt="" class="footer-giant-wordmark" />
+            </div>
 
             <div class="footer-bottom">
               <p>&copy; 2026 ZAELZO Maison de Parfum. All rights reserved.</p>
@@ -192,7 +201,10 @@ window.ZAELZO_UI = (function () {
       <!-- Mobile Navigation Drawer -->
       <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
         <div class="drawer-header">
-          <a href="/" class="brand-wordmark" style="font-size:1.4rem;">ZAELZO</a>
+          <a href="/" class="drawer-brand-lockup" aria-label="ZAELZO Home">
+            <img src="/assets/brand/logo-monogram-transparent.svg" alt="" class="drawer-monogram-img" aria-hidden="true" />
+            <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="drawer-wordmark-img" />
+          </a>
           <button class="drawer-close-btn" data-close-overlay aria-label="Close menu">${ICONS.close}</button>
         </div>
         <nav class="mobile-nav-list">
@@ -217,16 +229,16 @@ window.ZAELZO_UI = (function () {
         <div class="container search-overlay-inner">
           <div class="search-input-row">
             ${ICONS.search}
-            <input type="search" id="global-search-input" placeholder="Search fragrances, notes (Oud, Rose, Amber, Citrus)..." autocomplete="off" />
+            <input type="search" id="global-search-input" placeholder="Cari varian atau aroma (Cerita Popcorn, Melati, Tepi Pantai, Oud)..." autocomplete="off" />
             <button class="drawer-close-btn" data-close-overlay aria-label="Close search">${ICONS.close}</button>
           </div>
           <div class="search-quick-tags">
-            <button class="search-tag-btn" data-search-term="Oud">Oud</button>
-            <button class="search-tag-btn" data-search-term="Rose">Rose</button>
-            <button class="search-tag-btn" data-search-term="Amber">Amber</button>
-            <button class="search-tag-btn" data-search-term="Fresh">Fresh &amp; Aquatic</button>
-            <button class="search-tag-btn" data-search-term="Citrus">Citrus</button>
-            <button class="search-tag-btn" data-search-term="Discovery">Discovery Coffret</button>
+            <button class="search-tag-btn" data-search-term="Gourmand">Gourmand</button>
+            <button class="search-tag-btn" data-search-term="Melati">Melati Kedaton</button>
+            <button class="search-tag-btn" data-search-term="Hutan">Hutan Hujan Amazon</button>
+            <button class="search-tag-btn" data-search-term="Pantai">Tepi Pantai</button>
+            <button class="search-tag-btn" data-search-term="Mentari">Mentari Pagi</button>
+            <button class="search-tag-btn" data-search-term="Penjelajah">Kotak Penjelajah</button>
           </div>
           <div class="search-results-grid" id="global-search-results"></div>
         </div>

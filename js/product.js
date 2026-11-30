@@ -9,7 +9,7 @@
     window.ZAELZO_UI.mountShell({ transparentHeader: false });
 
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get('slug') || 'solaris-ambre';
+    const slug = params.get('slug') || 'cerita-popcorn';
     const product = window.ZAELZO_CATALOG.getBySlug(slug);
     let selectedVariant = window.ZAELZO_CATALOG.getDefaultVariant(product);
     let qty = 1;
