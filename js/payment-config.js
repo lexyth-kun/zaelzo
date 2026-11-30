@@ -90,13 +90,27 @@ window.ZAELZO_PAYMENT_CONFIG = (function () {
       .map((i) => `  • ${i.name} (${i.size}) × ${i.qty} — ${fmt(i.price * i.qty)}`)
       .join('\n');
 
+    const cust = order.customer || {};
+    const hasStructuredRegion = Boolean(cust.province || cust.district || cust.village);
+    const fullRegion = hasStructuredRegion
+      ? [
+          cust.village ? `Kel. ${cust.village}` : null,
+          cust.district ? `Kec. ${cust.district}` : null,
+          cust.city || null,
+          cust.province || null,
+          cust.postalCode ? `Kode Pos ${cust.postalCode}` : null
+        ]
+          .filter(Boolean)
+          .join(', ')
+      : '';
+
     const lines = [
       'Halo Admin ZAELZO,',
       'Saya ingin mengonfirmasi pembayaran pesanan berikut:',
       '',
       `No. Pesanan: #${order.id}`,
-      `Nama: ${order.customer?.name || '-'}`,
-      `WhatsApp: ${order.customer?.phone || '-'}`,
+      `Nama: ${cust.name || '-'}`,
+      `WhatsApp: ${cust.phone || '-'}`,
       `Metode Bayar: ${order.payment}`,
       '',
       'Detail Produk:',
@@ -104,8 +118,9 @@ window.ZAELZO_PAYMENT_CONFIG = (function () {
       order.vial ? `  • Free 2ML Vial: ${order.vial}` : null,
       order.giftNote ? `  • Gift Note: "${order.giftNote}"` : null,
       '',
-      `Pengiriman: ${order.shippingMethod || 'Express Insured'} (${order.customer?.city || '-'})`,
-      `Alamat: ${order.customer?.address || '-'}`,
+      `Pengiriman: ${order.shippingMethod || 'Express Insured'} (${cust.city || '-'})`,
+      `Alamat: ${hasStructuredRegion && cust.streetAddress ? cust.streetAddress : cust.address || '-'}`,
+      fullRegion ? `Wilayah: ${fullRegion}` : null,
       order.uniqueCode ? `Kode Unik 3 Digit: +Rp ${order.uniqueCode}` : null,
       `Total Transfer Persis: ${fmt(order.total)}`,
       '',

@@ -81,7 +81,7 @@
           }
           ${
             saveAmount > 0
-              ? `<span class="pdp-save-tag">Save ${window.ZAELZO_CATALOG.formatIDR(saveAmount)}</span>`
+              ? `<span class="pdp-save-tag">Save ${window.ZAELZO_CATALOG.formatIDRHTML(saveAmount)}</span>`
               : ''
           }
         </div>
@@ -89,7 +89,7 @@
         <div>
           <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem;">
             <span class="eyebrow eyebrow--muted">Select Bottle Size</span>
-            <span style="font-size:0.74rem;color:var(--status-success);">In Stock (${selectedVariant.stock} tersisa)</span>
+            <span style="font-size:0.74rem;color:var(--status-success);">In Stock (<span class="nominal-num">${selectedVariant.stock}</span> tersisa)</span>
           </div>
           <div class="variant-selector-grid">
             ${product.variants
@@ -112,7 +112,7 @@
             <button type="button" id="pdp-qty-plus" style="width:40px;height:100%;">+</button>
           </div>
           <button type="button" class="btn btn-primary" id="pdp-add-bag">
-            Add to Bag — ${window.ZAELZO_CATALOG.formatIDR(selectedVariant.price * qty)}
+            <span>Add to Bag — ${window.ZAELZO_CATALOG.formatIDRHTML(selectedVariant.price * qty)}</span>
           </button>
           <button type="button" class="btn btn-outline" id="pdp-wishlist-btn" data-wishlist-id="${product.id}" aria-label="Save to wishlist" style="padding-inline:1rem;">
             ${window.ZAELZO_UI.ICONS.heart}
@@ -123,7 +123,7 @@
 
         <div class="pdp-perks-note">
           <strong>Complimentary 2ML Discovery Vial Included</strong>
-          <span>Gratis pilih 1 vial parfum ZAELZO di halaman Bag + gratis ongkir ekspres untuk pesanan di atas Rp 150.000.</span>
+          <span>Gratis pilih 1 vial parfum ZAELZO di halaman Bag + gratis ongkir ekspres untuk pesanan di atas <span class="nominal-num">Rp 150.000</span>.</span>
         </div>
 
         <!-- Olfactory Pyramid & Performance -->
@@ -189,7 +189,7 @@
               <div style="flex:1;">
                 <span class="eyebrow">Art of Layering · Pair With</span>
                 <h4 class="display-serif" style="font-size:1.35rem;margin-top:0.2rem;">${pairProd.name}</h4>
-                <p style="font-size:0.78rem;color:rgba(246,243,238,0.72);margin-top:0.15rem;">${pairVar.size} · ${window.ZAELZO_CATALOG.formatIDR(pairVar.price)}</p>
+                <p style="font-size:0.78rem;color:rgba(246,243,238,0.72);margin-top:0.15rem;">${pairVar.size} · ${window.ZAELZO_CATALOG.formatIDRHTML(pairVar.price)}</p>
               </div>
               <button type="button" class="btn btn-light btn-sm" id="pdp-pair-add">+ Pair</button>
             </div>

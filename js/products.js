@@ -610,6 +610,10 @@ window.ZAELZO_CATALOG = (function () {
     return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
   }
 
+  function formatIDRHTML(amount) {
+    return `<span class="nominal-num">${formatIDR(amount)}</span>`;
+  }
+
   return {
     PRODUCTS,
     FREE_VIALS,
@@ -618,6 +622,7 @@ window.ZAELZO_CATALOG = (function () {
     getBySlug,
     getById,
     getSignatureFive,
-    formatIDR
+    formatIDR,
+    formatIDRHTML
   };
 })();

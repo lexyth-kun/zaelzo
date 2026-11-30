@@ -1796,6 +1796,30 @@ section[id],
   transition: border-color 200ms ease, background-color 200ms ease;
 }
 
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f5951' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  cursor: pointer;
+}
+
+.field select:disabled {
+  background-color: var(--alabaster);
+  color: var(--ink-subtle);
+  border-color: var(--ink-border);
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+.field-hint {
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+  line-height: 1.4;
+}
+
 .field textarea {
   min-height: 104px;
   resize: vertical;
@@ -1806,6 +1830,52 @@ section[id],
 .field textarea:focus {
   outline: none;
   border-color: var(--bronze-dark);
+}
+
+/* ==========================================================================
+   Times New Roman Typography For All Monetary & Numeric Nominals
+   ========================================================================== */
+.nominal-num,
+.price-current,
+.price-compare,
+.pdp-price,
+.pdp-compare,
+.variant-pill-price,
+.drawer-subtotal-val,
+.drawer-item-bottom strong,
+.cart-row-total,
+.transfer-amount-value,
+.transfer-unique-highlight,
+.unique-code-accent,
+.bank-account-num,
+.shipping-cost-num,
+#price-range-readout,
+#bundle-price-label strong,
+#bundle-price-label .price-compare,
+.account-points-val,
+.order-item-price,
+.order-total-val,
+.qty-stepper span,
+.cart-badge {
+  font-family: var(--font-num) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.nominal-num {
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.shipping-cost-num {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn .nominal-num {
+  font-family: var(--font-num) !important;
+  letter-spacing: 0.04em;
+  font-size: 1.08em;
+  text-transform: none;
 }
 
 .page-hero-minimal {

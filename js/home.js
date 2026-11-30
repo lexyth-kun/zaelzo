@@ -120,7 +120,7 @@
       ctaRow.innerHTML = `
         <a href="/product/?slug=${product.slug}" class="btn btn-light btn-sm">Lihat Detail</a>
         <button type="button" class="btn btn-outline-light btn-sm" id="story-quick-add-btn">
-          Add ${defVar.size} · ${window.ZAELZO_CATALOG.formatIDR(defVar.price)}
+          <span>Add ${defVar.size} · ${window.ZAELZO_CATALOG.formatIDRHTML(defVar.price)}</span>
         </button>
       `;
       document

@@ -1,7 +1,8 @@
 /* ==========================================================================
-   ZAELZO — MAISON DE PARFUM
-   Indonesian Boutique Checkout Flow (/checkout/)
-   Manual Payment: QRIS Statis & Bank Transfer + 3-Digit Unique Code + WhatsApp
+   ZAELZO — HOUSE OF PERFUME
+   Indonesian Checkout Flow (/checkout/)
+   Cascading Indonesia Regions (Provinsi -> Kota -> Kecamatan -> Kelurahan)
+   + Manual Alamat & Numeric Kode Pos + QRIS/Bank + 3-Digit Unique Code + WA
    ========================================================================== */
 
 (function () {
@@ -26,6 +27,8 @@
 
     const payApi = window.ZAELZO_PAYMENT_CONFIG;
     const payCfg = payApi.CONFIG;
+    const fmt = window.ZAELZO_CATALOG.formatIDR;
+    const fmtHTML = window.ZAELZO_CATALOG.formatIDRHTML;
     const user = window.ZAELZO_STORE.getUser();
     const subtotal = window.ZAELZO_STORE.getSubtotal();
     const promo = window.ZAELZO_STORE.getPromo();
@@ -56,17 +59,15 @@
       const totalEl = document.getElementById('co-total-val');
       const btnEl = document.getElementById('co-submit-btn');
       if (shipEl) {
-        shipEl.textContent =
-          shippingCost === 0
-            ? 'Complimentary'
-            : window.ZAELZO_CATALOG.formatIDR(shippingCost);
+        shipEl.innerHTML =
+          shippingCost === 0 ? 'Complimentary' : fmtHTML(shippingCost);
       }
       if (totalEl) {
         const parts = payApi.formatTransferAmountParts(total);
-        totalEl.innerHTML = `${parts.prefix}<span class="unique-code-accent">${parts.lastThree}</span>`;
+        totalEl.innerHTML = `<span class="nominal-num">${parts.prefix}<span class="unique-code-accent">${parts.lastThree}</span></span>`;
       }
       if (btnEl) {
-        btnEl.textContent = `Buat Pesanan — ${window.ZAELZO_CATALOG.formatIDR(total)}`;
+        btnEl.innerHTML = `<span>Buat Pesanan — ${fmtHTML(total)}</span>`;
       }
     }
 
@@ -88,32 +89,81 @@
       .join('');
 
     root.innerHTML = `
-      <form class="commerce-grid" id="checkout-form">
+      <form class="commerce-grid" id="checkout-form" novalidate>
         <div>
           <div class="checkout-block">
-            <h2 class="checkout-block-title">1. Informasi Kontak &amp; Pengiriman</h2>
+            <h2 class="checkout-block-title">1. Informasi Kontak &amp; Alamat Pengiriman (Indonesia)</h2>
+
             <div class="form-grid-2">
               <div class="field">
                 <label for="co-name">Nama Lengkap</label>
-                <input id="co-name" name="name" required value="${user ? user.name : ''}" placeholder="Nama penerima" />
+                <input id="co-name" name="name" required value="${user ? user.name : ''}" placeholder="Nama lengkap penerima" />
               </div>
               <div class="field">
                 <label for="co-email">Email</label>
                 <input id="co-email" name="email" type="email" required value="${user ? user.email : ''}" placeholder="nama@email.com" />
               </div>
+            </div>
+
+            <div class="field">
+              <label for="co-phone">Nomor WhatsApp / Telepon</label>
+              <input id="co-phone" name="phone" type="tel" inputmode="numeric" required placeholder="081234567890" />
+            </div>
+
+            <div class="form-grid-2">
               <div class="field">
-                <label for="co-phone">Nomor WhatsApp / Telepon</label>
-                <input id="co-phone" name="phone" type="tel" required placeholder="0812 3456 7890" />
+                <label for="co-province">Provinsi</label>
+                <select id="co-province" name="provinceCode" required>
+                  <option value="">Memuat daftar provinsi Indonesia...</option>
+                </select>
               </div>
               <div class="field">
                 <label for="co-city">Kota / Kabupaten</label>
-                <input id="co-city" name="city" required placeholder="Jakarta Selatan, Bandung, Surabaya..." />
+                <select id="co-city" name="cityCode" required disabled>
+                  <option value="">Pilih Provinsi terlebih dahulu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="co-district">Kecamatan</label>
+                <select id="co-district" name="districtCode" required disabled>
+                  <option value="">Pilih Kota / Kabupaten terlebih dahulu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="co-village">Kelurahan / Desa</label>
+                <select id="co-village" name="villageCode" required disabled>
+                  <option value="">Pilih Kecamatan terlebih dahulu</option>
+                </select>
               </div>
             </div>
+
             <div class="field">
               <label for="co-address">Alamat Lengkap</label>
-              <textarea id="co-address" name="address" required placeholder="Nama jalan, nomor rumah/apartemen, kecamatan, kode pos"></textarea>
+              <textarea id="co-address" name="address" required placeholder="Tulis manual: Nama jalan, nomor rumah/gedung, RT/RW, blok, atau patokan (teks &amp; angka)"></textarea>
+              <span class="field-hint">Tulis manual detail alamat (boleh teks dan angka, contoh: Jl. Melati No. 12B, RT 03/RW 05).</span>
             </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="co-postal">Kode Pos</label>
+                <input
+                  id="co-postal"
+                  name="postalCode"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]{5}"
+                  minlength="5"
+                  maxlength="5"
+                  autocomplete="off"
+                  required
+                  placeholder="Contoh: 12430"
+                  class="nominal-num"
+                />
+                <span class="field-hint">Tulis manual 5 digit angka saja (tanpa huruf atau spasi).</span>
+              </div>
+            </div>
+
+            <div id="co-address-error" class="auth-error-box" style="display:none;margin-top:0.25rem;"></div>
           </div>
 
           <div class="checkout-block">
@@ -127,7 +177,7 @@
                     <span style="font-size:0.78rem;color:var(--ink-muted);">Double bubble-wrap &amp; garansi pecah 100%</span>
                   </span>
                 </span>
-                <strong>${freeShipEligible ? 'FREE' : 'Rp 22.000'}</strong>
+                ${freeShipEligible ? '<strong style="color:var(--status-success);">FREE</strong>' : '<strong class="shipping-cost-num">Rp 22.000</strong>'}
               </label>
 
               <label class="radio-card">
@@ -138,7 +188,7 @@
                     <span style="font-size:0.78rem;color:var(--ink-muted);">Jabodetabek, Bandung, Surabaya &amp; Bali</span>
                   </span>
                 </span>
-                <strong>Rp 32.000</strong>
+                <strong class="shipping-cost-num">Rp 32.000</strong>
               </label>
 
               <label class="radio-card">
@@ -149,7 +199,7 @@
                     <span style="font-size:0.78rem;color:var(--ink-muted);">Khusus area Jakarta &amp; sekitarnya</span>
                   </span>
                 </span>
-                <strong>Rp 48.000</strong>
+                <strong class="shipping-cost-num">Rp 48.000</strong>
               </label>
             </div>
           </div>
@@ -170,7 +220,7 @@
               ${bankCardsHTML}
             </div>
             <p style="font-size:0.78rem;color:var(--ink-muted);line-height:1.6;">
-              Kode unik 3 digit (<strong>+Rp ${uniqueCode}</strong>) ditambahkan otomatis untuk mempermudah pengecekan mutasi, lalu konfirmasi bukti transfer langsung via WhatsApp Admin ZAELZO.
+              Kode unik 3 digit (<strong class="nominal-num">+Rp ${uniqueCode}</strong>) ditambahkan otomatis untuk mempermudah pengecekan mutasi, lalu konfirmasi bukti transfer langsung via WhatsApp Admin ZAELZO.
             </p>
           </div>
         </div>
@@ -185,9 +235,9 @@
                   <img src="${i.image}" alt="${i.name}" style="width:52px;height:62px;object-fit:contain;background:var(--alabaster);padding:4px;mix-blend-mode:multiply;" />
                   <div style="flex:1;">
                     <strong style="font-family:var(--font-serif);font-size:1.1rem;font-weight:500;">${i.name}</strong>
-                    <div style="font-size:0.74rem;color:var(--ink-muted);">${i.size} × ${i.qty}</div>
+                    <div style="font-size:0.74rem;color:var(--ink-muted);">${i.size} × <span class="nominal-num">${i.qty}</span></div>
                   </div>
-                  <span style="font-size:0.88rem;font-weight:500;">${window.ZAELZO_CATALOG.formatIDR(i.price * i.qty)}</span>
+                  <span class="nominal-num" style="font-size:0.94rem;font-weight:600;">${fmt(i.price * i.qty)}</span>
                 </div>
               `
               )
@@ -195,18 +245,18 @@
           </div>
 
           <div style="padding-top:1rem;border-top:1px solid var(--ink-border);display:flex;flex-direction:column;gap:0.65rem;">
-            <div class="summary-line"><span>Subtotal</span><span>${window.ZAELZO_CATALOG.formatIDR(subtotal)}</span></div>
+            <div class="summary-line"><span>Subtotal</span><span class="nominal-num">${fmt(subtotal)}</span></div>
             <div class="summary-line"><span>Free Vial: ${vialObj.name}</span><span style="color:var(--status-success);">FREE</span></div>
-            ${gift.enabled ? `<div class="summary-line"><span>Signature Gift Box</span><span>${window.ZAELZO_CATALOG.formatIDR(giftFee)}</span></div>` : ''}
-            ${promo ? `<div class="summary-line" style="color:var(--status-success);"><span>Promo (${promo.code})</span><span>-${window.ZAELZO_CATALOG.formatIDR(discount)}</span></div>` : ''}
-            <div class="summary-line"><span>Shipping</span><span id="co-shipping-val"></span></div>
+            ${gift.enabled ? `<div class="summary-line"><span>Signature Gift Box</span><span class="nominal-num">${fmt(giftFee)}</span></div>` : ''}
+            ${promo ? `<div class="summary-line" style="color:var(--status-success);"><span>Promo (${promo.code})</span><span class="nominal-num">-${fmt(discount)}</span></div>` : ''}
+            <div class="summary-line"><span>Shipping</span><span id="co-shipping-val" class="nominal-num"></span></div>
             <div class="summary-line">
               <span>Kode Unik Verifikasi (3 Digit)</span>
-              <span style="color:var(--bronze-dark);font-weight:600;">+Rp ${uniqueCode}</span>
+              <span class="nominal-num" style="color:var(--bronze-dark);font-weight:600;">+Rp ${uniqueCode}</span>
             </div>
             <div class="summary-line is-total">
               <span>Total Transfer</span>
-              <span class="display-serif" style="font-size:1.6rem;" id="co-total-val"></span>
+              <span class="nominal-num" style="font-size:1.55rem;font-weight:700;" id="co-total-val"></span>
             </div>
           </div>
 
@@ -215,6 +265,145 @@
         </aside>
       </form>
     `;
+
+    /* ======================================================================
+       Cascading Indonesian Region Dropdowns (Provinsi -> Kota -> Kec -> Kel)
+       ====================================================================== */
+    const provSel = document.getElementById('co-province');
+    const citySel = document.getElementById('co-city');
+    const distSel = document.getElementById('co-district');
+    const villSel = document.getElementById('co-village');
+    const postalInput = document.getElementById('co-postal');
+    const phoneInput = document.getElementById('co-phone');
+    const errorBox = document.getElementById('co-address-error');
+
+    function showCheckoutError(msg) {
+      if (!errorBox) return;
+      if (!msg) {
+        errorBox.style.display = 'none';
+        errorBox.textContent = '';
+      } else {
+        errorBox.style.display = 'block';
+        errorBox.textContent = msg;
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function resetSelect(sel, placeholder, disabled = true) {
+      if (!sel) return;
+      sel.innerHTML = `<option value="">${placeholder}</option>`;
+      sel.value = '';
+      sel.disabled = disabled;
+    }
+
+    function fillSelect(sel, list, placeholder) {
+      if (!sel) return;
+      sel.innerHTML =
+        `<option value="">${placeholder}</option>` +
+        list
+          .map(
+            (item) =>
+              `<option value="${item.code}" data-name="${item.name.replace(/"/g, '&quot;')}">${item.name}</option>`
+          )
+          .join('');
+      sel.disabled = false;
+    }
+
+    function getSelectedName(sel) {
+      if (!sel || !sel.value) return '';
+      const opt = sel.options[sel.selectedIndex];
+      return (opt?.dataset?.name || opt?.textContent || '').trim();
+    }
+
+    // Enforce numeric-only manual input for Kode Pos (no options, digits only, max 5)
+    postalInput?.addEventListener('input', (e) => {
+      const cleaned = e.target.value.replace(/\D/g, '').slice(0, 5);
+      if (e.target.value !== cleaned) e.target.value = cleaned;
+    });
+    postalInput?.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const raw = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+      const cleaned = raw.replace(/\D/g, '').slice(0, 5);
+      postalInput.value = cleaned;
+      postalInput.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    postalInput?.addEventListener('keydown', (e) => {
+      const allowedKeys = [
+        'Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Enter'
+      ];
+      if (allowedKeys.includes(e.key) || e.ctrlKey || e.metaKey) return;
+      if (!/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+      }
+    });
+
+    // Clean phone input (allow digits, +, spaces, -)
+    phoneInput?.addEventListener('input', (e) => {
+      const cleaned = e.target.value.replace(/[^0-9+\s-]/g, '').slice(0, 18);
+      if (e.target.value !== cleaned) e.target.value = cleaned;
+    });
+
+    // Load 38 Provinsi Indonesia immediately
+    const wilayahApi = window.ZAELZO_WILAYAH;
+    if (wilayahApi && provSel) {
+      wilayahApi
+        .getProvinces()
+        .then((provs) => {
+          fillSelect(provSel, provs, '-- Pilih Provinsi --');
+        })
+        .catch(() => {
+          resetSelect(provSel, 'Gagal memuat provinsi (muat ulang halaman)', true);
+        });
+
+      provSel.addEventListener('change', async () => {
+        showCheckoutError('');
+        const provCode = provSel.value;
+        resetSelect(citySel, provCode ? 'Memuat Kota / Kabupaten...' : 'Pilih Provinsi terlebih dahulu', true);
+        resetSelect(distSel, 'Pilih Kota / Kabupaten terlebih dahulu', true);
+        resetSelect(villSel, 'Pilih Kecamatan terlebih dahulu', true);
+        if (!provCode) return;
+
+        try {
+          const regencies = await wilayahApi.getRegencies(provCode);
+          // Guard against stale async response if user already changed province again
+          if (provSel.value !== provCode) return;
+          fillSelect(citySel, regencies, '-- Pilih Kota / Kabupaten --');
+        } catch {
+          resetSelect(citySel, 'Gagal memuat Kota / Kabupaten — coba pilih ulang Provinsi', true);
+        }
+      });
+
+      citySel?.addEventListener('change', async () => {
+        showCheckoutError('');
+        const cityCode = citySel.value;
+        resetSelect(distSel, cityCode ? 'Memuat Kecamatan...' : 'Pilih Kota / Kabupaten terlebih dahulu', true);
+        resetSelect(villSel, 'Pilih Kecamatan terlebih dahulu', true);
+        if (!cityCode) return;
+
+        try {
+          const districts = await wilayahApi.getDistricts(cityCode);
+          if (citySel.value !== cityCode) return;
+          fillSelect(distSel, districts, '-- Pilih Kecamatan --');
+        } catch {
+          resetSelect(distSel, 'Gagal memuat Kecamatan — coba pilih ulang Kota', true);
+        }
+      });
+
+      distSel?.addEventListener('change', async () => {
+        showCheckoutError('');
+        const distCode = distSel.value;
+        resetSelect(villSel, distCode ? 'Memuat Kelurahan / Desa...' : 'Pilih Kecamatan terlebih dahulu', true);
+        if (!distCode) return;
+
+        try {
+          const villages = await wilayahApi.getVillages(distCode);
+          if (distSel.value !== distCode) return;
+          fillSelect(villSel, villages, '-- Pilih Kelurahan / Desa --');
+        } catch {
+          resetSelect(villSel, 'Gagal memuat Kelurahan / Desa — coba pilih ulang Kecamatan', true);
+        }
+      });
+    }
 
     root.querySelectorAll('[name="shipping"]').forEach((r) =>
       r.addEventListener('change', () => {
@@ -243,7 +432,7 @@
           <div class="qris-card-box">
             <span class="eyebrow">Scan QRIS Statis</span>
             <h3 class="display-serif" style="font-size:1.6rem;margin-top:0.25rem;">${payCfg.qris.merchantName}</h3>
-            <p style="font-size:0.75rem;color:var(--ink-subtle);margin-bottom:1.1rem;">NMID: ${payCfg.qris.nmid}</p>
+            <p style="font-size:0.75rem;color:var(--ink-subtle);margin-bottom:1.1rem;">NMID: <span class="nominal-num">${payCfg.qris.nmid}</span></p>
             <div class="qris-frame">
               <img src="${payCfg.qris.image}" alt="QRIS ZAELZO House of Perfume" />
             </div>
@@ -277,19 +466,19 @@
             <span class="badge badge--bronze">Menunggu Pembayaran · Berlaku ${payCfg.paymentExpiryHours} Jam</span>
             <h2 class="section-heading" style="margin-top:0.9rem;">Instruksi Pembayaran</h2>
             <p style="color:var(--ink-muted);margin-top:0.55rem;line-height:1.7;">
-              Pesanan <strong>#${order.id}</strong> atas nama <strong>${order.customer.name}</strong> telah tercatat. Selesaikan pembayaran sesuai nominal persis di bawah ini agar pesanan Anda segera diproses.
+              Pesanan <strong class="nominal-num">#${order.id}</strong> atas nama <strong>${order.customer.name}</strong> telah tercatat. Selesaikan pembayaran sesuai nominal persis di bawah ini agar pesanan Anda segera diproses.
             </p>
           </div>
 
           <div class="transfer-amount-box">
-            <span class="eyebrow eyebrow--light">Total Transfer Persis (Termasuk Kode Unik +Rp ${order.uniqueCode})</span>
-            <div class="transfer-amount-value">
+            <span class="eyebrow eyebrow--light">Total Transfer Persis (Termasuk Kode Unik <span class="nominal-num">+Rp ${order.uniqueCode}</span>)</span>
+            <div class="transfer-amount-value nominal-num">
               ${parts.prefix}<span class="transfer-unique-highlight">${parts.lastThree}</span>
             </div>
             <p class="transfer-amount-warn">
-              Mohon transfer tepat hingga <strong>3 digit terakhir (${parts.lastThree})</strong> untuk mempercepat verifikasi pesanan Anda.
+              Mohon transfer tepat hingga <strong class="nominal-num">3 digit terakhir (${parts.lastThree})</strong> untuk mempercepat verifikasi pesanan Anda.
             </p>
-            <button type="button" class="btn btn-light btn-sm" id="copy-amount-btn">Salin Nominal (${parts.raw})</button>
+            <button type="button" class="btn btn-light btn-sm" id="copy-amount-btn"><span>Salin Nominal (<span class="nominal-num">${parts.raw}</span>)</span></button>
           </div>
 
           ${paymentInstructionHTML}
@@ -307,18 +496,19 @@
           </div>
 
           <div class="invoice-details-grid">
-            <div class="invoice-detail-row"><span>Nomor Pesanan</span><strong>#${order.id}</strong></div>
+            <div class="invoice-detail-row"><span>Nomor Pesanan</span><strong class="nominal-num">#${order.id}</strong></div>
             <div class="invoice-detail-row"><span>Metode Pembayaran</span><strong>${order.payment}</strong></div>
             <div class="invoice-detail-row"><span>Pengiriman</span><strong>${order.shippingMethod} · ${order.customer.city}</strong></div>
+            <div class="invoice-detail-row"><span>Alamat Tujuan</span><strong style="text-align:right;max-width:60%;">${order.customer.address}</strong></div>
             <div class="invoice-detail-row"><span>Free 2ML Vial</span><strong style="color:var(--status-success);">${order.vial}</strong></div>
-            <div class="invoice-detail-row"><span>Subtotal Produk</span><span>${window.ZAELZO_CATALOG.formatIDR(order.subtotal)}</span></div>
-            ${order.discount ? `<div class="invoice-detail-row" style="color:var(--status-success);"><span>Diskon Promo</span><span>-${window.ZAELZO_CATALOG.formatIDR(order.discount)}</span></div>` : ''}
-            ${order.giftFee ? `<div class="invoice-detail-row"><span>Signature Gift Box</span><span>${window.ZAELZO_CATALOG.formatIDR(order.giftFee)}</span></div>` : ''}
-            <div class="invoice-detail-row"><span>Ongkos Kirim</span><span>${order.shipping === 0 ? 'Complimentary' : window.ZAELZO_CATALOG.formatIDR(order.shipping)}</span></div>
-            <div class="invoice-detail-row"><span>Kode Unik 3 Digit</span><strong style="color:var(--bronze-dark);">+Rp ${order.uniqueCode}</strong></div>
+            <div class="invoice-detail-row"><span>Subtotal Produk</span><span class="nominal-num">${fmt(order.subtotal)}</span></div>
+            ${order.discount ? `<div class="invoice-detail-row" style="color:var(--status-success);"><span>Diskon Promo</span><span class="nominal-num">-${fmt(order.discount)}</span></div>` : ''}
+            ${order.giftFee ? `<div class="invoice-detail-row"><span>Signature Gift Box</span><span class="nominal-num">${fmt(order.giftFee)}</span></div>` : ''}
+            <div class="invoice-detail-row"><span>Ongkos Kirim</span><span class="nominal-num">${order.shipping === 0 ? 'Complimentary' : fmt(order.shipping)}</span></div>
+            <div class="invoice-detail-row"><span>Kode Unik 3 Digit</span><strong class="nominal-num" style="color:var(--bronze-dark);">+Rp ${order.uniqueCode}</strong></div>
             <div class="invoice-detail-row is-total">
               <span>Total Transfer</span>
-              <strong class="display-serif" style="font-size:1.35rem;">${parts.full}</strong>
+              <strong class="nominal-num" style="font-size:1.35rem;">${parts.full}</strong>
             </div>
           </div>
 
@@ -350,23 +540,77 @@
 
     document.getElementById('checkout-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      showCheckoutError('');
+
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const provinceName = getSelectedName(provSel);
+      const cityName = getSelectedName(citySel);
+      const districtName = getSelectedName(distSel);
+      const villageName = getSelectedName(villSel);
+      const streetAddress = String(fd.get('address') || '').trim();
+      const postalCode = String(fd.get('postalCode') || '').replace(/\D/g, '');
+
+      if (!name || !email || !phone) {
+        showCheckoutError('Mohon lengkapi Nama Lengkap, Email, dan Nomor WhatsApp terlebih dahulu.');
+        return;
+      }
+      if (!provinceName) {
+        showCheckoutError('Silakan pilih Provinsi pengiriman di Indonesia.');
+        provSel?.focus();
+        return;
+      }
+      if (!cityName) {
+        showCheckoutError('Silakan pilih Kota / Kabupaten sesuai Provinsi yang dipilih.');
+        citySel?.focus();
+        return;
+      }
+      if (!districtName) {
+        showCheckoutError('Silakan pilih Kecamatan sesuai Kota / Kabupaten yang dipilih.');
+        distSel?.focus();
+        return;
+      }
+      if (!villageName) {
+        showCheckoutError('Silakan pilih Kelurahan / Desa sesuai Kecamatan yang dipilih.');
+        villSel?.focus();
+        return;
+      }
+      if (streetAddress.length < 5) {
+        showCheckoutError('Mohon tulis Alamat Lengkap secara manual (nama jalan, nomor rumah, RT/RW).');
+        document.getElementById('co-address')?.focus();
+        return;
+      }
+      if (!/^\d{5}$/.test(postalCode)) {
+        showCheckoutError('Kode Pos wajib diisi manual berupa 5 digit angka (contoh: 12430).');
+        postalInput?.focus();
+        return;
+      }
+
+      const fullAddress = `${streetAddress}, Kel. ${villageName}, Kec. ${districtName}, ${cityName}, ${provinceName} ${postalCode}`;
+
       const submitBtn = document.getElementById('co-submit-btn');
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Membuat Pesanan...';
       }
 
-      const fd = new FormData(e.target);
       const total = getGrandTotal();
 
       try {
         const order = await window.ZAELZO_STORE.placeOrder({
           customer: {
-            name: fd.get('name'),
-            email: fd.get('email'),
-            phone: fd.get('phone'),
-            city: fd.get('city'),
-            address: fd.get('address')
+            name,
+            email,
+            phone,
+            province: provinceName,
+            city: cityName,
+            district: districtName,
+            village: villageName,
+            streetAddress,
+            postalCode,
+            address: fullAddress
           },
           items,
           subtotal,

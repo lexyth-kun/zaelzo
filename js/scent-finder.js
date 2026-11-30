@@ -221,7 +221,7 @@
               Pasangan Layering Terbaik: <strong style="color:var(--bronze-light);">${pair.name}</strong> (${pair.scentFamily})
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.4rem;">
-              <button type="button" class="btn btn-light" id="finder-add-primary">Tambah ${primary.name} (${pVar.size}) — ${window.ZAELZO_CATALOG.formatIDR(pVar.price)}</button>
+              <button type="button" class="btn btn-light" id="finder-add-primary"><span>Tambah ${primary.name} (${pVar.size}) — ${window.ZAELZO_CATALOG.formatIDRHTML(pVar.price)}</span></button>
               <button type="button" class="btn btn-bronze" id="finder-add-duo">Tambah Duo Layering</button>
               <a href="/product/?slug=${primary.slug}" class="btn btn-outline-light">Lihat Detail</a>
             </div>

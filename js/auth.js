@@ -157,7 +157,7 @@
                   <article class="order-card">
                     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;padding-bottom:0.85rem;border-bottom:1px solid var(--ink-border);">
                       <div>
-                        <strong>Order #${o.id}</strong>
+                        <strong>Order <span class="nominal-num">#${o.id}</span></strong>
                         <span style="font-size:0.78rem;color:var(--ink-muted);margin-left:0.65rem;">${o.date}</span>
                       </div>
                       <span class="badge ${isPending ? 'badge--bronze' : ''}">${o.status}</span>
@@ -167,25 +167,25 @@
                         .map(
                           (i) => `
                           <div style="display:flex;justify-content:space-between;font-size:0.88rem;gap:0.75rem;">
-                            <span>${i.name} (${i.size}) × ${i.qty}</span>
-                            <span>${window.ZAELZO_CATALOG.formatIDR(i.price * i.qty)}</span>
+                            <span>${i.name} (${i.size}) × <span class="nominal-num">${i.qty}</span></span>
+                            <span class="order-item-price">${window.ZAELZO_CATALOG.formatIDR(i.price * i.qty)}</span>
                           </div>
                         `
                         )
                         .join('')}
                       ${o.vial ? `<div style="font-size:0.78rem;color:var(--status-success);">+ Complimentary Vial: ${o.vial}</div>` : ''}
-                      ${o.uniqueCode ? `<div style="font-size:0.78rem;color:var(--bronze-dark);">Kode Unik 3 Digit: +Rp ${o.uniqueCode}</div>` : ''}
+                      ${o.uniqueCode ? `<div style="font-size:0.78rem;color:var(--bronze-dark);">Kode Unik 3 Digit: <span class="nominal-num">+Rp ${o.uniqueCode}</span></div>` : ''}
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;padding-top:0.75rem;border-top:1px solid var(--ink-border);font-size:0.9rem;">
                       <span style="color:var(--ink-muted);">${o.payment}</span>
-                      <strong>Total Transfer: ${window.ZAELZO_CATALOG.formatIDR(o.total)}</strong>
+                      <strong>Total Transfer: <span class="order-total-val">${window.ZAELZO_CATALOG.formatIDR(o.total)}</span></strong>
                     </div>
                     ${
                       isPending && payApi
                         ? `
                         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;padding-top:0.85rem;border-top:1px dashed var(--ink-border);">
                           <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Konfirmasi via WhatsApp</a>
-                          <button type="button" class="btn btn-outline btn-sm" data-copy-order-total="${o.total}">Salin Nominal (${o.total})</button>
+                          <button type="button" class="btn btn-outline btn-sm" data-copy-order-total="${o.total}"><span>Salin Nominal (<span class="nominal-num">${o.total}</span>)</span></button>
                         </div>
                       `
                         : ''
@@ -214,7 +214,7 @@
             </div>
             <div style="text-align:right;">
               <span class="eyebrow eyebrow--light">Member Points</span>
-              <div class="display-serif" style="font-size:2.3rem;color:var(--bronze-light);">${(Number(user.points) || 0).toLocaleString('id-ID')} pts</div>
+              <div class="account-points-val" style="font-size:2.2rem;color:var(--bronze-light);font-weight:600;">${(Number(user.points) || 0).toLocaleString('id-ID')} pts</div>
             </div>
           </div>
 

@@ -54,11 +54,11 @@
               <span>${
                 freeShip
                   ? 'Complimentary Express Shipping Unlocked + Free 2ML Discovery Vial'
-                  : `Tambah ${window.ZAELZO_CATALOG.formatIDR(
+                  : `Tambah ${window.ZAELZO_CATALOG.formatIDRHTML(
                       window.ZAELZO_STORE.FREE_SHIPPING_THRESHOLD - subtotal
                     )} lagi untuk Gratis Ongkir Ekspres`
               }</span>
-              <strong>${pct}%</strong>
+              <strong class="nominal-num">${pct}%</strong>
             </div>
             <div class="cart-perk-track"><div class="cart-perk-fill" style="width:${pct}%"></div></div>
           </div>
@@ -76,7 +76,7 @@
                     <h3 class="display-serif" style="font-size:1.45rem;">
                       <a href="/product/?slug=${item.slug}">${item.name}</a>
                     </h3>
-                    <p style="font-size:0.82rem;color:var(--ink-muted);">Size: ${item.size} · ${window.ZAELZO_CATALOG.formatIDR(item.price)}</p>
+                    <p style="font-size:0.82rem;color:var(--ink-muted);">Size: ${item.size} · ${window.ZAELZO_CATALOG.formatIDRHTML(item.price)}</p>
                     <div style="display:flex;align-items:center;gap:1.15rem;margin-top:0.55rem;flex-wrap:wrap;">
                       <div class="qty-stepper">
                         <button type="button" data-cart-qty="${item.productId}" data-cart-size="${item.size}" data-delta="-1">&minus;</button>
@@ -87,7 +87,7 @@
                     </div>
                   </div>
                   <div style="text-align:right;">
-                    <strong style="font-family:var(--font-serif);font-size:1.35rem;font-weight:500;">${window.ZAELZO_CATALOG.formatIDR(item.price * item.qty)}</strong>
+                    <strong class="cart-row-total" style="font-size:1.3rem;font-weight:600;">${window.ZAELZO_CATALOG.formatIDR(item.price * item.qty)}</strong>
                   </div>
                 </article>
               `
@@ -97,7 +97,7 @@
 
           <!-- Complimentary Free 2ML Vial Picker (Mykonos / Luxury Boutique Feature) -->
           <div class="vial-selector-box">
-            <span class="eyebrow">Complimentary Privilege · Rp 0</span>
+            <span class="eyebrow">Complimentary Privilege · <span class="nominal-num">Rp 0</span></span>
             <h3 class="display-serif" style="font-size:1.5rem;margin-top:0.25rem;">Pilih 1 Gratis 2ML Discovery Vial</h3>
             <p style="font-size:0.82rem;color:var(--ink-muted);margin-top:0.2rem;">Setiap pesanan ZAELZO mendapatkan satu vial 2ML pilihan Anda tanpa biaya tambahan.</p>
             <div class="vial-options-grid">
@@ -116,7 +116,7 @@
           <div style="background:var(--paper);border:1px solid var(--ink-border);padding:1.25rem;margin-top:1.25rem;">
             <label class="filter-check" style="color:var(--ink);font-weight:500;">
               <input type="checkbox" id="gift-wrap-toggle" ${gift.enabled ? 'checked' : ''} />
-              <span>Tambahkan ZAELZO Signature Ribbon Box &amp; Kartu Ucapan (+ Rp 25.000)</span>
+              <span>Tambahkan ZAELZO Signature Ribbon Box &amp; Kartu Ucapan (+ <span class="nominal-num">Rp 25.000</span>)</span>
             </label>
             <div id="gift-note-wrap" style="margin-top:0.85rem;display:${gift.enabled ? 'block' : 'none'};">
               <div class="field">
@@ -132,8 +132,8 @@
           <h2 class="display-serif" style="font-size:1.7rem;padding-bottom:0.85rem;border-bottom:1px solid var(--ink-border);">Order Summary</h2>
 
           <div class="summary-line">
-            <span>Subtotal (${window.ZAELZO_STORE.getCartCount()} items)</span>
-            <span>${window.ZAELZO_CATALOG.formatIDR(subtotal)}</span>
+            <span>Subtotal (<span class="nominal-num">${window.ZAELZO_STORE.getCartCount()}</span> items)</span>
+            <span class="nominal-num">${window.ZAELZO_CATALOG.formatIDR(subtotal)}</span>
           </div>
           <div class="summary-line">
             <span>Complimentary 2ML Vial</span>
@@ -141,24 +141,24 @@
           </div>
           ${
             gift.enabled
-              ? `<div class="summary-line"><span>Signature Gift Box &amp; Card</span><span>${window.ZAELZO_CATALOG.formatIDR(giftFee)}</span></div>`
+              ? `<div class="summary-line"><span>Signature Gift Box &amp; Card</span><span class="nominal-num">${window.ZAELZO_CATALOG.formatIDR(giftFee)}</span></div>`
               : ''
           }
           ${
             promo
               ? `<div class="summary-line" style="color:var(--status-success);">
                   <span>Promo (${promo.code}) <button type="button" id="remove-promo-btn" style="text-decoration:underline;font-size:0.72rem;margin-left:6px;">Hapus</button></span>
-                  <span>-${window.ZAELZO_CATALOG.formatIDR(discount)}</span>
+                  <span class="nominal-num">-${window.ZAELZO_CATALOG.formatIDR(discount)}</span>
                 </div>`
               : ''
           }
           <div class="summary-line">
             <span>Estimated Shipping</span>
-            <span>${estShipping === 0 ? 'Complimentary' : window.ZAELZO_CATALOG.formatIDR(estShipping)}</span>
+            ${estShipping === 0 ? '<span>Complimentary</span>' : window.ZAELZO_CATALOG.formatIDRHTML(estShipping)}
           </div>
           <div class="summary-line is-total">
             <span>Total</span>
-            <span class="display-serif" style="font-size:1.6rem;">${window.ZAELZO_CATALOG.formatIDR(total)}</span>
+            <span class="nominal-num" style="font-size:1.55rem;font-weight:700;">${window.ZAELZO_CATALOG.formatIDR(total)}</span>
           </div>
 
           <form class="promo-row" id="cart-promo-form">

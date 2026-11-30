@@ -62,8 +62,8 @@ window.ZAELZO_UI = (function () {
     const headerMount = document.getElementById('zaelzo-header-mount');
     if (headerMount) {
       const marqueeItems = [
-        'All 50ML Extrait de Parfum · Rp 80.000',
-        'Free Express Shipping Across Indonesia Over Rp 150.000',
+        'All 50ML Extrait de Parfum · <span class="nominal-num">Rp 80.000</span>',
+        'Free Express Shipping Across Indonesia Over <span class="nominal-num">Rp 150.000</span>',
         'Complimentary 2ML Discovery Vial With Every Order',
         'Use Code ZAELZO15 For 15% Welcome Privilege'
       ];
@@ -251,8 +251,8 @@ window.ZAELZO_UI = (function () {
         </div>
         <div class="cart-perk-bar">
           <div class="cart-perk-text">
-            <span id="drawer-perk-msg">Free 2ML Vial included · Free Shipping at Rp 150.000</span>
-            <strong id="drawer-perk-pct">0%</strong>
+            <span id="drawer-perk-msg">Free 2ML Vial included · Free Shipping at <span class="nominal-num">Rp 150.000</span></span>
+            <strong id="drawer-perk-pct" class="nominal-num">0%</strong>
           </div>
           <div class="cart-perk-track"><div class="cart-perk-fill" id="drawer-perk-fill" style="width:0%"></div></div>
         </div>
@@ -347,7 +347,7 @@ window.ZAELZO_UI = (function () {
             </div>
             <div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.5rem;">
               <button type="button" class="btn btn-primary btn-full" id="qm-add-btn">
-                Add to Bag — ${window.ZAELZO_CATALOG.formatIDR(selectedVariant.price)}
+                <span>Add to Bag — ${window.ZAELZO_CATALOG.formatIDRHTML(selectedVariant.price)}</span>
               </button>
               <a href="/product/?slug=${product.slug}" class="btn btn-outline btn-full btn-sm">View Full Olfactory Profile</a>
             </div>
@@ -415,7 +415,7 @@ window.ZAELZO_UI = (function () {
             <img src="${p.image}" alt="${p.name}" />
             <div class="search-result-info">
               <h4>${p.name}</h4>
-              <p>${p.scentFamily} · ${window.ZAELZO_CATALOG.formatIDR(def.price)}</p>
+              <p>${p.scentFamily} · ${window.ZAELZO_CATALOG.formatIDRHTML(def.price)}</p>
             </div>
           </a>
         `;
@@ -447,7 +447,7 @@ window.ZAELZO_UI = (function () {
         msg.textContent = 'Unlocked: Free Express Shipping + Complimentary 2ML Vial';
       } else {
         const rem = threshold - subtotal;
-        msg.textContent = `Tambah ${window.ZAELZO_CATALOG.formatIDR(rem)} lagi untuk Free Express Shipping`;
+        msg.innerHTML = `Tambah ${window.ZAELZO_CATALOG.formatIDRHTML(rem)} lagi untuk Free Express Shipping`;
       }
     }
 
@@ -511,7 +511,7 @@ window.ZAELZO_UI = (function () {
           <img src="${upsell.image}" alt="${upsell.name}" />
           <div class="drawer-pair-card-info">
             <h4>${upsell.name}</h4>
-            <p>${upsellVar.size} · ${window.ZAELZO_CATALOG.formatIDR(upsellVar.price)}</p>
+            <p>${upsellVar.size} · ${window.ZAELZO_CATALOG.formatIDRHTML(upsellVar.price)}</p>
           </div>
           <button type="button" class="btn btn-outline btn-sm" data-upsell-id="${upsell.id}" data-upsell-size="${upsellVar.size}">+ Add</button>
         </div>
@@ -738,7 +738,7 @@ window.ZAELZO_UI = (function () {
                 .join('')}
             </div>
             <button type="button" class="quick-add-btn" data-quick-add="${product.id}" data-selected-size="${def.size}">
-              Quick Add · ${window.ZAELZO_CATALOG.formatIDR(def.price)}
+              Quick Add · ${window.ZAELZO_CATALOG.formatIDRHTML(def.price)}
             </button>
           </div>
         </div>
@@ -790,7 +790,7 @@ window.ZAELZO_UI = (function () {
           const comp = Number(sizeBtn.dataset.cardCompare || 0);
           if (quickBtn) {
             quickBtn.dataset.selectedSize = sizeBtn.dataset.cardSize;
-            quickBtn.textContent = `Quick Add · ${window.ZAELZO_CATALOG.formatIDR(price)}`;
+            quickBtn.innerHTML = `Quick Add · ${window.ZAELZO_CATALOG.formatIDRHTML(price)}`;
           }
           if (priceEl) priceEl.textContent = window.ZAELZO_CATALOG.formatIDR(price);
           if (compEl) {
