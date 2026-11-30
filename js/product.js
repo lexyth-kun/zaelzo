@@ -123,7 +123,7 @@
 
         <div class="pdp-perks-note">
           <strong>Complimentary 2ML Discovery Vial Included</strong>
-          <span>Gratis pilih 1 vial parfum ZAELZO di halaman Bag + gratis ongkir ekspres untuk pesanan di atas Rp 500.000.</span>
+          <span>Gratis pilih 1 vial parfum ZAELZO di halaman Bag + gratis ongkir ekspres untuk pesanan di atas Rp 150.000.</span>
         </div>
 
         <!-- Olfactory Pyramid & Performance -->

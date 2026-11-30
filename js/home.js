@@ -416,8 +416,8 @@
         if (ready) {
           const raw = selectedIds.reduce((sum, id) => {
             const p = window.ZAELZO_CATALOG.getById(id);
-            const v35 = p.variants.find((v) => v.size === '35ML') || p.variants[0];
-            return sum + v35.price;
+            const v50 = p.variants.find((v) => v.size === '50ML') || p.variants[0];
+            return sum + v50.price;
           }, 0);
           const discounted = Math.round(raw * 0.85);
           priceLabel.innerHTML = `<strong>${window.ZAELZO_CATALOG.formatIDR(discounted)}</strong> <span class="price-compare">${window.ZAELZO_CATALOG.formatIDR(raw)}</span>`;
@@ -429,10 +429,10 @@
 
     addBundleBtn.addEventListener('click', () => {
       if (selectedIds.length < 3) return;
-      selectedIds.forEach((id) => window.ZAELZO_STORE.addToCart(id, '35ML', 1));
+      selectedIds.forEach((id) => window.ZAELZO_STORE.addToCart(id, '50ML', 1));
       window.ZAELZO_STORE.applyPromo('ZAELZO15');
       window.ZAELZO_UI.openCartDrawer();
-      window.ZAELZO_UI.toast('Custom 3×35ML Trio ditambahkan dengan diskon 15% (ZAELZO15).');
+      window.ZAELZO_UI.toast('Custom 3×50ML Trio ditambahkan dengan diskon 15% (ZAELZO15).');
     });
 
     render();

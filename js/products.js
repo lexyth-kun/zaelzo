@@ -1,6 +1,7 @@
 /* ==========================================================================
-   ZAELZO — MAISON DE PARFUM
+   ZAELZO — HOUSE OF PERFUME
    Master Fragrance Catalog & Olfactory Dataset (Varian Bahasa Indonesia)
+   All 50ML Signature Extrait de Parfum Variants: Rp 80.000
    ========================================================================== */
 
 window.ZAELZO_CATALOG = (function () {
@@ -23,17 +24,17 @@ window.ZAELZO_CATALOG = (function () {
       bpom: 'NA18260604101',
       badge: 'Best Seller',
       badgeType: 'default',
-      auraColor: '#E5A39B',
-      auraGlow: 'rgba(229, 163, 155, 0.24)',
+      auraColor: '#E2C24D',
+      auraGlow: 'rgba(226, 194, 77, 0.26)',
       rating: 4.95,
       reviewCount: 168,
-      image: '/assets/products/product-1.png?v=20261130',
-      cutout: '/assets/products/bottle-1-cutout.png?v=20261130',
+      image: '/assets/products/product-5.png?v=20261201',
+      cutout: '/assets/products/bottle-5-cutout.png?v=20261201',
       gallery: [
-        '/assets/products/product-1.png?v=20261130',
+        '/assets/products/product-5.png?v=20261201',
         '/assets/labels/label-melati-kedaton.jpg',
-        '/assets/editorial/editorial-marble.jpg',
-        '/assets/editorial/discovery-coffret.jpg'
+        '/assets/editorial/campaign-melati-kedaton.jpg?v=20261201',
+        '/assets/editorial/campaign-lineup.jpg?v=20261201'
       ],
       notes: {
         top: ['Leci Embun', 'Lada Merah Muda', 'Bergamot Segar'],
@@ -55,12 +56,12 @@ window.ZAELZO_CATALOG = (function () {
         season: 'Sepanjang Tahun'
       },
       variants: [
-        { size: '2ML Vial', price: 29000, compareAt: null, stock: 85 },
-        { size: '35ML', price: 269000, compareAt: 329000, stock: 34 },
-        { size: '50ML', price: 349000, compareAt: 429000, stock: 26, default: true },
-        { size: '100ML', price: 549000, compareAt: 649000, stock: 14 }
+        { size: '2ML Vial', price: 12000, compareAt: null, stock: 85 },
+        { size: '35ML', price: 60000, compareAt: null, stock: 34 },
+        { size: '50ML', price: 80000, compareAt: null, stock: 42, default: true },
+        { size: '100ML', price: 145000, compareAt: null, stock: 18 }
       ],
-      pairWith: 'cerita-popcorn',
+      pairWith: 'cinta-pertama',
       reviews: [
         {
           author: 'Nadia Kartika',
@@ -75,15 +76,90 @@ window.ZAELZO_CATALOG = (function () {
           city: 'Surabaya',
           rating: 5,
           date: '02 Nov 2026',
-          variant: '100ML',
-          text: 'Sudah botol kedua. Dipakai ke kantor maupun undangan selalu ditanya pakai parfum apa. Free vial-nya juga bikin langsung jatuh cinta sama Cerita Popcorn.'
+          variant: '50ML',
+          text: 'Sudah botol kedua. Dipakai ke kantor maupun undangan selalu ditanya pakai parfum apa. Free vial-nya juga bikin langsung jatuh cinta sama Cinta Pertama.'
+        }
+      ]
+    },
+    {
+      id: 'zlz-cinta-pertama',
+      slug: 'cinta-pertama',
+      number: '02',
+      name: 'Cinta Pertama',
+      subtitle: 'Extrait de Parfum',
+      archetype: 'Sang Romantis',
+      tagline: 'Mawar merah muda berembun, peony sutra, dan buah persik manis yang memeluk bak debar cinta pertama.',
+      story:
+        'Sebuah komposisi feminin yang lembut, romantis, dan tak terlupakan. Cinta Pertama membuka dengan kesegaran leci merah muda, buah persik matang, dan kelopak mawar muda, lalu mekar anggun bersama peony sutra serta magnolia putih sebelum menutup dalam dekapan white musk beludru dan vanilla krim yang memikat sepanjang hari.',
+      category: 'Extrait de Parfum',
+      gender: 'For Her',
+      scentFamily: 'Floral & Romantic',
+      characters: ['Floral', 'Feminine', 'Romantis', 'Manis', 'Musky', 'Lembut'],
+      concentration: '35% Pure Perfume Oil',
+      bpom: 'NA18260604105',
+      badge: 'Feminine Favorite',
+      badgeType: 'bronze',
+      auraColor: '#E99BA5',
+      auraGlow: 'rgba(233, 155, 165, 0.28)',
+      rating: 4.96,
+      reviewCount: 174,
+      image: '/assets/products/product-1.png?v=20261201',
+      cutout: '/assets/products/bottle-1-cutout.png?v=20261201',
+      gallery: [
+        '/assets/products/product-1.png?v=20261201',
+        '/assets/labels/label-cinta-pertama.jpg?v=20261201',
+        '/assets/editorial/editorial-marble.jpg?v=20261201',
+        '/assets/editorial/campaign-lineup.jpg?v=20261201'
+      ],
+      notes: {
+        top: ['Leci Merah Muda', 'Buah Persik Manis', 'Kelopak Mawar Muda'],
+        heart: ['Peony Sutra', 'Magnolia Putih', 'Raspberry Lembut'],
+        base: ['White Musk Beludru', 'Vanilla Krim', 'Kayu Cendana Lembut']
+      },
+      accords: [
+        { name: 'Mawar & Peony', pct: 95 },
+        { name: 'Feminin Romantis', pct: 92 },
+        { name: 'Buah Persik Manis', pct: 80 },
+        { name: 'Musk Beludru', pct: 84 }
+      ],
+      performance: {
+        longevity: 91,
+        longevityLabel: '10–12 Jam',
+        sillage: 80,
+        sillageLabel: 'Lembut & Memikat',
+        occasion: 'Kencan, Harian Feminin & Acara Spesial',
+        season: 'Sepanjang Tahun'
+      },
+      variants: [
+        { size: '2ML Vial', price: 12000, compareAt: null, stock: 92 },
+        { size: '35ML', price: 60000, compareAt: null, stock: 36 },
+        { size: '50ML', price: 80000, compareAt: null, stock: 48, default: true },
+        { size: '100ML', price: 145000, compareAt: null, stock: 20 }
+      ],
+      pairWith: 'cerita-popcorn',
+      reviews: [
+        {
+          author: 'Sasha Permata',
+          city: 'Jakarta Utara',
+          rating: 5,
+          date: '18 Nov 2026',
+          variant: '50ML',
+          text: 'Cinta Pertama benar-benar feminin dan romantis! Aroma peony dan persiknya manis lembut, botol pink-nya cantik banget untuk koleksi meja rias.'
+        },
+        {
+          author: 'Putri Anggraini',
+          city: 'Bandung',
+          rating: 5,
+          date: '12 Nov 2026',
+          variant: '50ML',
+          text: 'Wangi mawar muda dan musk-nya bikin nyaman seharian, nggak bikin pusing dan tahan lama banget di hijab maupun baju.'
         }
       ]
     },
     {
       id: 'zlz-cerita-popcorn',
       slug: 'cerita-popcorn',
-      number: '02',
+      number: '03',
       name: 'Cerita Popcorn',
       subtitle: 'Extrait de Parfum',
       archetype: 'Sang Memikat',
@@ -102,13 +178,13 @@ window.ZAELZO_CATALOG = (function () {
       auraGlow: 'rgba(205, 162, 81, 0.28)',
       rating: 4.97,
       reviewCount: 214,
-      image: '/assets/products/product-2.png?v=20261130',
-      cutout: '/assets/products/bottle-2-cutout.png?v=20261130',
+      image: '/assets/products/product-2.png?v=20261201',
+      cutout: '/assets/products/bottle-2-cutout.png?v=20261201',
       gallery: [
-        '/assets/products/product-2.png?v=20261130',
+        '/assets/products/product-2.png?v=20261201',
         '/assets/labels/label-cerita-popcorn.jpg',
-        '/assets/editorial/hero-campaign.jpg',
-        '/assets/editorial/discovery-coffret.jpg'
+        '/assets/editorial/campaign-cerita-popcorn.jpg?v=20261201',
+        '/assets/editorial/hero-campaign.jpg?v=20261201'
       ],
       notes: {
         top: ['Popcorn Karamel', 'Mentega Panggang', 'Kulit Jeruk Mandarin'],
@@ -130,10 +206,10 @@ window.ZAELZO_CATALOG = (function () {
         season: 'Ruangan AC & Musim Hujan'
       },
       variants: [
-        { size: '2ML Vial', price: 29000, compareAt: null, stock: 90 },
-        { size: '35ML', price: 289000, compareAt: 349000, stock: 28 },
-        { size: '50ML', price: 379000, compareAt: 459000, stock: 22, default: true },
-        { size: '100ML', price: 589000, compareAt: 699000, stock: 12 }
+        { size: '2ML Vial', price: 12000, compareAt: null, stock: 90 },
+        { size: '35ML', price: 60000, compareAt: null, stock: 28 },
+        { size: '50ML', price: 80000, compareAt: null, stock: 38, default: true },
+        { size: '100ML', price: 145000, compareAt: null, stock: 16 }
       ],
       pairWith: 'hutan-hujan-amazon',
       reviews: [
@@ -142,7 +218,7 @@ window.ZAELZO_CATALOG = (function () {
           city: 'Bandung',
           rating: 5,
           date: '19 Nov 2026',
-          variant: '100ML',
+          variant: '50ML',
           text: 'Gourmand paling berkelas yang pernah saya coba! Aroma popcorn karamelnya unik, gurih-manisnya pas, dan dry-down vanillanya super mewah di ruangan ber-AC.'
         },
         {
@@ -151,14 +227,14 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '09 Nov 2026',
           variant: '50ML',
-          text: 'Layering Cerita Popcorn dengan Melati Kedaton hasilnya benar-benar memukau. Label emboss dan botol kacanya terasa sangat eksklusif.'
+          text: 'Layering Cerita Popcorn dengan Cinta Pertama hasilnya benar-benar memukau. Label emboss dan botol kacanya terasa sangat eksklusif.'
         }
       ]
     },
     {
       id: 'zlz-hutan-hujan-amazon',
       slug: 'hutan-hujan-amazon',
-      number: '03',
+      number: '04',
       name: 'Hutan Hujan Amazon',
       subtitle: 'Extrait de Parfum',
       archetype: 'Sang Misterius',
@@ -177,12 +253,12 @@ window.ZAELZO_CATALOG = (function () {
       auraGlow: 'rgba(158, 62, 11, 0.28)',
       rating: 4.96,
       reviewCount: 142,
-      image: '/assets/products/product-3.png?v=20261130',
-      cutout: '/assets/products/bottle-3-cutout.png?v=20261130',
+      image: '/assets/products/product-3.png?v=20261201',
+      cutout: '/assets/products/bottle-3-cutout.png?v=20261201',
       gallery: [
-        '/assets/products/product-3.png?v=20261130',
+        '/assets/products/product-3.png?v=20261201',
         '/assets/labels/label-hutan-hujan-amazon.jpg',
-        '/assets/editorial/hero-campaign.jpg',
+        '/assets/editorial/hero-campaign.jpg?v=20261201',
         '/assets/editorial/atelier-ingredients.jpg'
       ],
       notes: {
@@ -205,10 +281,10 @@ window.ZAELZO_CATALOG = (function () {
         season: 'Malam & Iklim Sejuk'
       },
       variants: [
-        { size: '2ML Vial', price: 35000, compareAt: null, stock: 60 },
-        { size: '35ML', price: 319000, compareAt: 389000, stock: 18 },
-        { size: '50ML', price: 419000, compareAt: 499000, stock: 15, default: true },
-        { size: '100ML', price: 649000, compareAt: 789000, stock: 8 }
+        { size: '2ML Vial', price: 12000, compareAt: null, stock: 60 },
+        { size: '35ML', price: 60000, compareAt: null, stock: 22 },
+        { size: '50ML', price: 80000, compareAt: null, stock: 29, default: true },
+        { size: '100ML', price: 145000, compareAt: null, stock: 12 }
       ],
       pairWith: 'tepi-pantai',
       reviews: [
@@ -217,7 +293,7 @@ window.ZAELZO_CATALOG = (function () {
           city: 'Jakarta Barat',
           rating: 5,
           date: '21 Nov 2026',
-          variant: '100ML',
+          variant: '50ML',
           text: 'Hutan Hujan Amazon punya karakter oud dan kayu basah yang kelas dunia—smoky dan earthy tanpa terasa apek. Dua semprot tahan dari sore sampai pagi.'
         },
         {
@@ -233,7 +309,7 @@ window.ZAELZO_CATALOG = (function () {
     {
       id: 'zlz-tepi-pantai',
       slug: 'tepi-pantai',
-      number: '04',
+      number: '05',
       name: 'Tepi Pantai',
       subtitle: 'Extrait de Parfum',
       archetype: 'Sang Tenang',
@@ -252,13 +328,13 @@ window.ZAELZO_CATALOG = (function () {
       auraGlow: 'rgba(102, 183, 206, 0.24)',
       rating: 4.92,
       reviewCount: 119,
-      image: '/assets/products/product-4.png?v=20261130',
-      cutout: '/assets/products/bottle-4-cutout.png?v=20261130',
+      image: '/assets/products/product-4.png?v=20261201',
+      cutout: '/assets/products/bottle-4-cutout.png?v=20261201',
       gallery: [
-        '/assets/products/product-4.png?v=20261130',
+        '/assets/products/product-4.png?v=20261201',
         '/assets/labels/label-tepi-pantai.jpg',
-        '/assets/editorial/editorial-marble.jpg',
-        '/assets/editorial/discovery-coffret.jpg'
+        '/assets/editorial/campaign-tepi-pantai.jpg?v=20261201',
+        '/assets/editorial/campaign-lineup.jpg?v=20261201'
       ],
       notes: {
         top: ['Kabut Garam Laut', 'Lemon Pesisir', 'Jeruk Bali Putih'],
@@ -280,19 +356,19 @@ window.ZAELZO_CATALOG = (function () {
         season: 'Cuaca Panas & Tropis'
       },
       variants: [
-        { size: '2ML Vial', price: 29000, compareAt: null, stock: 95 },
-        { size: '35ML', price: 259000, compareAt: 319000, stock: 38 },
-        { size: '50ML', price: 339000, compareAt: 419000, stock: 31, default: true },
-        { size: '100ML', price: 529000, compareAt: 629000, stock: 19 }
+        { size: '2ML Vial', price: 12000, compareAt: null, stock: 95 },
+        { size: '35ML', price: 60000, compareAt: null, stock: 38 },
+        { size: '50ML', price: 80000, compareAt: null, stock: 44, default: true },
+        { size: '100ML', price: 145000, compareAt: null, stock: 19 }
       ],
-      pairWith: 'mentari-pagi',
+      pairWith: 'melati-kedaton',
       reviews: [
         {
           author: 'Kevin Santoso',
           city: 'Bali',
           rating: 5,
           date: '23 Nov 2026',
-          variant: '100ML',
+          variant: '50ML',
           text: 'Tepi Pantai adalah parfum fresh terbaik untuk cuaca panas! Garam laut dan bunga jeruknya terasa natural banget, seperti angin laut sungguhan.'
         },
         {
@@ -306,74 +382,6 @@ window.ZAELZO_CATALOG = (function () {
       ]
     },
     {
-      id: 'zlz-mentari-pagi',
-      slug: 'mentari-pagi',
-      number: '05',
-      name: 'Mentari Pagi',
-      subtitle: 'Extrait de Parfum',
-      archetype: 'Sang Bercahaya',
-      tagline: 'Percikan yuzu cerah, daun teh hijau berembun, dan kehangatan kayu cedar keemasan.',
-      story:
-        'Cahaya matahari pagi Nusantara yang tertangkap di dalam botol kristal. Mentari Pagi membuka dengan keceriaan yuzu segar, jeruk nipis Bali, dan buah pir putih, berpadu halus bersama daun teh hijau, melati pagi, serta akar wangi yang bersih dan membangkitkan semangat.',
-      category: 'Extrait de Parfum',
-      gender: 'Unisex',
-      scentFamily: 'Citrus & Solar',
-      characters: ['Citrus', 'Solar', 'Fresh', 'Segar', 'Bersih'],
-      concentration: '34% Pure Perfume Oil',
-      bpom: 'NA18260604105',
-      badge: 'Best Seller',
-      badgeType: 'bronze',
-      auraColor: '#D6B83C',
-      auraGlow: 'rgba(214, 184, 60, 0.24)',
-      rating: 4.93,
-      reviewCount: 156,
-      image: '/assets/products/product-5.png?v=20261130',
-      cutout: '/assets/products/bottle-5-cutout.png?v=20261130',
-      gallery: [
-        '/assets/products/product-5.png?v=20261130',
-        '/assets/labels/label-mentari-pagi.jpg',
-        '/assets/editorial/editorial-marble.jpg',
-        '/assets/editorial/atelier-ingredients.jpg',
-        '/assets/editorial/discovery-coffret.jpg'
-      ],
-      notes: {
-        top: ['Yuzu Segar', 'Jeruk Nipis Bali', 'Buah Pir Putih'],
-        heart: ['Daun Teh Hijau', 'Melati Pagi', 'Daun Jeruk'],
-        base: ['Kayu Cedar Emas', 'Akar Wangi', 'Musk Hangat']
-      },
-      accords: [
-        { name: 'Citrus Berkilau', pct: 95 },
-        { name: 'Teh Hijau Segar', pct: 82 },
-        { name: 'Melati Pagi', pct: 76 },
-        { name: 'Cedar Hangat', pct: 70 }
-      ],
-      performance: {
-        longevity: 88,
-        longevityLabel: '9–11 Jam',
-        sillage: 76,
-        sillageLabel: 'Cerah & Lapang',
-        occasion: 'Brunch, Aktivitas Pagi & Travel',
-        season: 'Siang Hari & Tropis'
-      },
-      variants: [
-        { size: '2ML Vial', price: 29000, compareAt: null, stock: 88 },
-        { size: '35ML', price: 269000, compareAt: 329000, stock: 30 },
-        { size: '50ML', price: 349000, compareAt: 429000, stock: 24, default: true },
-        { size: '100ML', price: 549000, compareAt: 649000, stock: 16 }
-      ],
-      pairWith: 'melati-kedaton',
-      reviews: [
-        {
-          author: 'Sasha Permata',
-          city: 'Jakarta Utara',
-          rating: 5,
-          date: '18 Nov 2026',
-          variant: '50ML',
-          text: 'Mentari Pagi benar-benar menenangkan! Perpaduan yuzu dan teh hijaunya terasa seperti liburan pagi di vila tepi bukit.'
-        }
-      ]
-    },
-    {
       id: 'zlz-kotak-penjelajah',
       slug: 'kotak-penjelajah',
       number: '06',
@@ -382,14 +390,14 @@ window.ZAELZO_CATALOG = (function () {
       archetype: 'Koleksi Lengkap',
       tagline: 'Jelajahi kelima varian Extrait de Parfum ZAELZO sebelum memilih botol penuh favorit Anda.',
       story:
-        'Koleksi lengkap kelima varian ikonik ZAELZO (Melati Kedaton, Cerita Popcorn, Hutan Hujan Amazon, Tepi Pantai, dan Mentari Pagi) dalam kotak hitam eksklusif. Dirancang untuk merasakan perkembangan tiap aroma di kulit Anda dari pagi hingga malam—dilengkapi voucher Rp 100.000 untuk pembelian botol penuh berikutnya.',
+        'Koleksi lengkap kelima varian ikonik ZAELZO (Melati Kedaton, Cinta Pertama, Cerita Popcorn, Hutan Hujan Amazon, dan Tepi Pantai) dalam kotak hitam eksklusif. Dirancang untuk merasakan perkembangan tiap aroma di kulit Anda dari pagi hingga malam—dilengkapi voucher Rp 15.000 untuk pembelian botol 50ML berikutnya.',
       category: 'Discovery & Bundles',
       gender: 'Unisex',
       scentFamily: 'Discovery',
-      characters: ['Floral', 'Gourmand', 'Woody', 'Oud', 'Fresh', 'Aquatic', 'Citrus'],
-      concentration: '5 Varian Extrait · Termasuk Voucher Rp 100K',
+      characters: ['Floral', 'Feminine', 'Gourmand', 'Woody', 'Oud', 'Fresh', 'Aquatic'],
+      concentration: '5 Varian Extrait · Termasuk Voucher Rp 15K',
       bpom: 'BPOM Certified Set',
-      badge: 'Hemat 20%',
+      badge: 'Hemat 18%',
       badgeType: 'sale',
       auraColor: '#CDA251',
       auraGlow: 'rgba(205, 162, 81, 0.24)',
@@ -400,13 +408,13 @@ window.ZAELZO_CATALOG = (function () {
       isCoverImage: true,
       gallery: [
         '/assets/editorial/discovery-coffret.jpg',
-        '/assets/editorial/hero-campaign.jpg',
-        '/assets/editorial/editorial-marble.jpg'
+        '/assets/editorial/campaign-lineup.jpg?v=20261201',
+        '/assets/editorial/hero-campaign.jpg?v=20261201'
       ],
       notes: {
-        top: ['Melati Kedaton (Floral Musk)', 'Mentari Pagi (Citrus Solar)'],
+        top: ['Melati Kedaton (Floral Melati)', 'Cinta Pertama (Feminine Mawar)'],
         heart: ['Tepi Pantai (Aquatic Segar)', 'Cerita Popcorn (Gourmand Karamel)'],
-        base: ['Hutan Hujan Amazon (Woody Oud)', '+ Voucher Rp 100.000 Botol Penuh']
+        base: ['Hutan Hujan Amazon (Woody Oud)', '+ Voucher Rp 15.000 Botol 50ML']
       },
       accords: [
         { name: '5 Varian Lengkap', pct: 100 },
@@ -423,8 +431,8 @@ window.ZAELZO_CATALOG = (function () {
         season: 'Sepanjang Tahun'
       },
       variants: [
-        { size: '5 × 2ML Discovery Set', price: 139000, compareAt: 175000, stock: 54, default: true },
-        { size: '5 × 10ML Collector Vault', price: 499000, compareAt: 625000, stock: 16 }
+        { size: '5 × 2ML Discovery Set', price: 49000, compareAt: 60000, stock: 54, default: true },
+        { size: '5 × 50ML Full Collection', price: 349000, compareAt: 400000, stock: 16 }
       ],
       pairWith: 'cerita-popcorn',
       reviews: [
@@ -434,7 +442,7 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '24 Nov 2026',
           variant: '5 × 2ML Discovery Set',
-          text: 'Kotak Penjelajah super rapi dan mewah untuk kado. Akhirnya bisa mencoba semua varian ZAELZO di kulit sebelum ambil ukuran 100ML.'
+          text: 'Kotak Penjelajah super rapi dan mewah untuk kado. Akhirnya bisa mencoba semua varian ZAELZO di kulit sebelum ambil botol 50ML.'
         }
       ]
     },
@@ -452,21 +460,21 @@ window.ZAELZO_CATALOG = (function () {
       gender: 'For Him',
       scentFamily: 'Woody & Oud',
       characters: ['Fresh', 'Aquatic', 'Woody', 'Oud', 'Smoky'],
-      concentration: '2 Botol Penuh · Hemat Rp 109.000',
+      concentration: '2 Botol 50ML · Hemat Rp 15.000',
       bpom: 'BPOM Certified Duo',
-      badge: 'Bundle · -15%',
+      badge: 'Bundle · Hemat',
       badgeType: 'sale',
       auraColor: '#CDA251',
       auraGlow: 'rgba(205, 162, 81, 0.24)',
       rating: 4.96,
       reviewCount: 74,
-      image: '/assets/editorial/hero-campaign.jpg',
-      cutout: '/assets/editorial/hero-campaign.jpg',
+      image: '/assets/editorial/hero-campaign.jpg?v=20261201',
+      cutout: '/assets/editorial/hero-campaign.jpg?v=20261201',
       isCoverImage: true,
       gallery: [
-        '/assets/editorial/hero-campaign.jpg',
-        '/assets/products/product-4.png?v=20261130',
-        '/assets/products/product-3.png?v=20261130'
+        '/assets/editorial/hero-campaign.jpg?v=20261201',
+        '/assets/products/product-4.png?v=20261201',
+        '/assets/products/product-3.png?v=20261201'
       ],
       notes: {
         top: ['Garam Laut Mineral', 'Lemon Pesisir', 'Lada Hitam'],
@@ -487,8 +495,8 @@ window.ZAELZO_CATALOG = (function () {
         season: 'Sepanjang Tahun'
       },
       variants: [
-        { size: '2 × 50ML Duo', price: 649000, compareAt: 758000, stock: 18, default: true },
-        { size: '2 × 100ML Duo', price: 999000, compareAt: 1178000, stock: 9 }
+        { size: '2 × 50ML Duo', price: 145000, compareAt: 160000, stock: 24, default: true },
+        { size: '2 × 100ML Duo', price: 259000, compareAt: 290000, stock: 12 }
       ],
       pairWith: 'kotak-penjelajah',
       reviews: [
@@ -503,56 +511,56 @@ window.ZAELZO_CATALOG = (function () {
       ]
     },
     {
-      id: 'zlz-duo-senja-keemasan',
-      slug: 'duo-senja-keemasan',
+      id: 'zlz-duo-pesona-romantis',
+      slug: 'duo-pesona-romantis',
       number: '08',
-      name: 'Duo Ritual: Senja Keemasan',
-      subtitle: 'Mentari Pagi + Cerita Popcorn',
+      name: 'Duo Ritual: Pesona Romantis',
+      subtitle: 'Cinta Pertama + Cerita Popcorn',
       archetype: 'Kurasi Duo',
-      tagline: 'Kecerahan yuzu Mentari Pagi berlapis manis hangat karamel Cerita Popcorn.',
+      tagline: 'Kelembutan feminin mawar Cinta Pertama berlapis manis hangat karamel Cerita Popcorn.',
       story:
-        'Ritual layering favorit komunitas ZAELZO. Kecerahan yuzu dan teh hijau dari Mentari Pagi mengangkat kehangatan popcorn karamel dan vanilla Cerita Popcorn menjadi aura keemasan yang manis, segar, dan memikat sepanjang hari.',
+        'Ritual layering favorit pelanggan ZAELZO. Kelembutan kelopak mawar muda dan peony sutra dari Cinta Pertama berpadu memikat dengan kehangatan popcorn karamel dan vanilla Cerita Popcorn—menciptakan aura feminin yang manis, romantis, dan berkesan sepanjang hari.',
       category: 'Discovery & Bundles',
-      gender: 'Unisex',
-      scentFamily: 'Gourmand',
-      characters: ['Citrus', 'Gourmand', 'Manis', 'Vanilla', 'Hangat'],
-      concentration: '2 Botol Penuh · Hemat Rp 109.000',
+      gender: 'For Her',
+      scentFamily: 'Floral & Romantic',
+      characters: ['Floral', 'Feminine', 'Romantis', 'Gourmand', 'Manis', 'Vanilla'],
+      concentration: '2 Botol 50ML · Hemat Rp 15.000',
       bpom: 'BPOM Certified Duo',
-      badge: 'Bundle · -15%',
+      badge: 'Bundle · Hemat',
       badgeType: 'sale',
-      auraColor: '#D48A1E',
-      auraGlow: 'rgba(205, 162, 81, 0.25)',
+      auraColor: '#E99BA5',
+      auraGlow: 'rgba(233, 155, 165, 0.25)',
       rating: 4.97,
       reviewCount: 83,
-      image: '/assets/editorial/editorial-marble.jpg',
-      cutout: '/assets/editorial/editorial-marble.jpg',
+      image: '/assets/editorial/editorial-marble.jpg?v=20261201',
+      cutout: '/assets/editorial/editorial-marble.jpg?v=20261201',
       isCoverImage: true,
       gallery: [
-        '/assets/editorial/editorial-marble.jpg',
-        '/assets/products/product-5.png?v=20261130',
-        '/assets/products/product-2.png?v=20261130'
+        '/assets/editorial/editorial-marble.jpg?v=20261201',
+        '/assets/products/product-1.png?v=20261201',
+        '/assets/products/product-2.png?v=20261201'
       ],
       notes: {
-        top: ['Yuzu Segar', 'Popcorn Karamel', 'Mentega Panggang'],
-        heart: ['Daun Teh Hijau', 'Gula Aren Hangat', 'Kacang Tonka'],
-        base: ['Vanilla Madagaskar', 'Kayu Cedar Emas', 'Cendana Creamy']
+        top: ['Leci Merah Muda', 'Buah Persik Manis', 'Popcorn Karamel'],
+        heart: ['Peony Sutra', 'Gula Aren Hangat', 'Kacang Tonka'],
+        base: ['White Musk Beludru', 'Vanilla Madagaskar', 'Cendana Creamy']
       },
       accords: [
-        { name: 'Gourmand Cerah', pct: 95 },
-        { name: 'Citrus Berkilau', pct: 88 },
+        { name: 'Floral Romantis', pct: 95 },
+        { name: 'Gourmand Manis', pct: 90 },
         { name: 'Harmoni Layering', pct: 98 }
       ],
       performance: {
         longevity: 94,
         longevityLabel: '11–13 Jam',
         sillage: 86,
-        sillageLabel: 'Hangat & Bercahaya',
+        sillageLabel: 'Hangat & Romantis',
         occasion: 'Signature Layering & Hadiah',
         season: 'Sepanjang Tahun'
       },
       variants: [
-        { size: '2 × 50ML Duo', price: 619000, compareAt: 728000, stock: 21, default: true },
-        { size: '2 × 100ML Duo', price: 959000, compareAt: 1138000, stock: 11 }
+        { size: '2 × 50ML Duo', price: 145000, compareAt: 160000, stock: 26, default: true },
+        { size: '2 × 100ML Duo', price: 259000, compareAt: 290000, stock: 14 }
       ],
       pairWith: 'melati-kedaton',
       reviews: [
@@ -562,7 +570,7 @@ window.ZAELZO_CATALOG = (function () {
           rating: 5,
           date: '20 Nov 2026',
           variant: '2 × 50ML Duo',
-          text: 'Kombinasi Mentari Pagi dan Cerita Popcorn bikin semua orang menoleh. Wanginya segar sekaligus creamy hangat.'
+          text: 'Kombinasi Cinta Pertama dan Cerita Popcorn bikin semua orang menoleh. Wanginya feminin lembut sekaligus creamy hangat.'
         }
       ]
     }
@@ -570,16 +578,16 @@ window.ZAELZO_CATALOG = (function () {
 
   const FREE_VIALS = [
     { id: 'vial-melati-kedaton', name: 'Melati Kedaton (2ml)', note: 'Floral · Melati' },
+    { id: 'vial-cinta-pertama', name: 'Cinta Pertama (2ml)', note: 'Feminine · Mawar Peony' },
     { id: 'vial-cerita-popcorn', name: 'Cerita Popcorn (2ml)', note: 'Gourmand · Karamel' },
     { id: 'vial-hutan-hujan-amazon', name: 'Hutan Hujan Amazon (2ml)', note: 'Woody · Oud' },
-    { id: 'vial-tepi-pantai', name: 'Tepi Pantai (2ml)', note: 'Fresh · Aquatic' },
-    { id: 'vial-mentari-pagi', name: 'Mentari Pagi (2ml)', note: 'Citrus · Teh Hijau' }
+    { id: 'vial-tepi-pantai', name: 'Tepi Pantai (2ml)', note: 'Fresh · Aquatic' }
   ];
 
   const PROMO_CODES = {
     ZAELZO15: { type: 'percent', value: 15, label: 'Diskon 15% Member Welcome' },
     WELCOME10: { type: 'percent', value: 10, label: 'Diskon 10% Pesanan Pertama' },
-    COFFRET100: { type: 'fixed', value: 100000, label: 'Voucher Rp 100.000 Kotak Penjelajah' }
+    PENJELAJAH15: { type: 'fixed', value: 15000, label: 'Voucher Rp 15.000 Kotak Penjelajah' }
   };
 
   function getDefaultVariant(product) {

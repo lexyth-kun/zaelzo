@@ -12,19 +12,19 @@
       question: 'Kapan Anda paling sering mengenakan parfum ini?',
       options: [
         {
-          title: 'Pagi Cerah & Akhir Pekan',
-          desc: 'Cerah, lapang, dan penuh energi untuk aktivitas siang hari.',
-          scores: { 'mentari-pagi': 3, 'tepi-pantai': 2, 'melati-kedaton': 1 }
+          title: 'Kencan Romantis & Harian Feminin',
+          desc: 'Manis lembut, anggun, dan memikat untuk setiap momen spesial.',
+          scores: { 'cinta-pertama': 3, 'melati-kedaton': 2, 'cerita-popcorn': 1 }
         },
         {
           title: 'Kantor & Keseharian Rapi',
           desc: 'Bersih, segar, dan meninggalkan kesan profesional berkelas.',
-          scores: { 'tepi-pantai': 3, 'melati-kedaton': 2, 'mentari-pagi': 2 }
+          scores: { 'tepi-pantai': 3, 'melati-kedaton': 2, 'cinta-pertama': 1 }
         },
         {
           title: 'Senja Hangat & Makan Malam',
           desc: 'Manis memikat dan nyaman untuk kencan maupun acara spesial.',
-          scores: { 'cerita-popcorn': 3, 'melati-kedaton': 2, 'hutan-hujan-amazon': 1 }
+          scores: { 'cerita-popcorn': 3, 'cinta-pertama': 2, 'hutan-hujan-amazon': 1 }
         },
         {
           title: 'Malam Formal & Kolektor',
@@ -39,9 +39,9 @@
       question: 'Suasana mana yang paling mencerminkan karakter Anda?',
       options: [
         {
-          title: 'Taman Melati Keraton',
-          desc: 'Anggun, lembut, romantis dengan sentuhan musk sehalus sutra.',
-          scores: { 'melati-kedaton': 4, 'cerita-popcorn': 1 }
+          title: 'Taman Mawar & Melati Keraton',
+          desc: 'Anggun, feminin, romantis dengan sentuhan musk sehalus sutra.',
+          scores: { 'cinta-pertama': 3, 'melati-kedaton': 3 }
         },
         {
           title: 'Karamel Hangat & Keemasan',
@@ -54,9 +54,9 @@
           scores: { 'hutan-hujan-amazon': 4, 'cerita-popcorn': 1 }
         },
         {
-          title: 'Angin Laut & Cahaya Pagi',
-          desc: 'Jernih, mineral, udara pantai segar dan percikan citrus.',
-          scores: { 'tepi-pantai': 3, 'mentari-pagi': 3 }
+          title: 'Angin Laut & Pesisir Jernih',
+          desc: 'Jernih, mineral, udara pantai segar dan percikan lemon pesisir.',
+          scores: { 'tepi-pantai': 4, 'melati-kedaton': 1 }
         }
       ]
     },
@@ -66,7 +66,12 @@
       question: 'Komposisi bahan baku apa yang paling langsung memikat Anda?',
       options: [
         {
-          title: 'Melati Kedaton & White Musk',
+          title: 'Mawar Muda, Peony & Persik Manis',
+          desc: 'Bunga feminin yang lembut dan romantis berbalut white musk.',
+          scores: { 'cinta-pertama': 4 }
+        },
+        {
+          title: 'Melati Kedaton & Cendana Putih',
           desc: 'Bunga melati murni yang bersih dengan akhiran cendana lembut.',
           scores: { 'melati-kedaton': 4 }
         },
@@ -76,14 +81,9 @@
           scores: { 'cerita-popcorn': 4 }
         },
         {
-          title: 'Kayu Gaharu, Dupa & Nilam',
-          desc: 'Oud tua yang berasap, rempah lada hitam, dan karakter earthy.',
-          scores: { 'hutan-hujan-amazon': 4 }
-        },
-        {
-          title: 'Garam Laut, Yuzu & Teh Hijau',
-          desc: 'Kesegaran pesisir mineral, citrus cerah, dan daun teh berembun.',
-          scores: { 'mentari-pagi': 3, 'tepi-pantai': 3 }
+          title: 'Gaharu Berasap atau Garam Laut Mineral',
+          desc: 'Oud tua yang berwibawa atau kesegaran pesisir yang jernih.',
+          scores: { 'hutan-hujan-amazon': 3, 'tepi-pantai': 3 }
         }
       ]
     },
@@ -93,19 +93,19 @@
       question: 'Seberapa kuat jejak aroma yang Anda inginkan?',
       options: [
         {
-          title: 'Lembut & Intim',
-          desc: 'Tercium halus saat berdekatan, bersih dan menenangkan.',
-          scores: { 'melati-kedaton': 2, 'mentari-pagi': 2, 'tepi-pantai': 2 }
+          title: 'Lembut, Feminin & Intim',
+          desc: 'Tercium halus saat berdekatan, manis bersih dan menenangkan.',
+          scores: { 'cinta-pertama': 3, 'melati-kedaton': 3 }
         },
         {
           title: 'Segar & Bercahaya',
           desc: 'Menyegarkan sekitar dengan aura bersih penuh energi.',
-          scores: { 'tepi-pantai': 3, 'mentari-pagi': 3 }
+          scores: { 'tepi-pantai': 4, 'melati-kedaton': 1 }
         },
         {
           title: 'Hangat & Memikat',
           desc: 'Menarik perhatian secara lembut namun membekas lama.',
-          scores: { 'cerita-popcorn': 3, 'melati-kedaton': 1 }
+          scores: { 'cerita-popcorn': 3, 'cinta-pertama': 2 }
         },
         {
           title: 'Intens & Berwibawa',
@@ -124,10 +124,10 @@
     let currentStep = 0;
     const totals = {
       'melati-kedaton': 0,
+      'cinta-pertama': 0,
       'cerita-popcorn': 0,
       'hutan-hujan-amazon': 0,
-      'tepi-pantai': 0,
-      'mentari-pagi': 0
+      'tepi-pantai': 0
     };
 
     function renderStep() {

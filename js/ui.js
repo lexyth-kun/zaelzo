@@ -62,9 +62,9 @@ window.ZAELZO_UI = (function () {
     const headerMount = document.getElementById('zaelzo-header-mount');
     if (headerMount) {
       const marqueeItems = [
+        'All 50ML Extrait de Parfum · Rp 80.000',
+        'Free Express Shipping Across Indonesia Over Rp 150.000',
         'Complimentary 2ML Discovery Vial With Every Order',
-        'Free Express Shipping Across Indonesia Over Rp 500.000',
-        'Extrait de Parfum · Up To 40% Pure Fragrance Oil',
         'Use Code ZAELZO15 For 15% Welcome Privilege'
       ];
       const marqueeHTML = [...marqueeItems, ...marqueeItems]
@@ -229,15 +229,15 @@ window.ZAELZO_UI = (function () {
         <div class="container search-overlay-inner">
           <div class="search-input-row">
             ${ICONS.search}
-            <input type="search" id="global-search-input" placeholder="Cari varian atau aroma (Cerita Popcorn, Melati, Tepi Pantai, Oud)..." autocomplete="off" />
+            <input type="search" id="global-search-input" placeholder="Cari varian atau aroma (Cinta Pertama, Melati Kedaton, Cerita Popcorn, Oud)..." autocomplete="off" />
             <button class="drawer-close-btn" data-close-overlay aria-label="Close search">${ICONS.close}</button>
           </div>
           <div class="search-quick-tags">
-            <button class="search-tag-btn" data-search-term="Gourmand">Gourmand</button>
+            <button class="search-tag-btn" data-search-term="Cinta Pertama">Cinta Pertama</button>
             <button class="search-tag-btn" data-search-term="Melati">Melati Kedaton</button>
+            <button class="search-tag-btn" data-search-term="Gourmand">Cerita Popcorn</button>
             <button class="search-tag-btn" data-search-term="Hutan">Hutan Hujan Amazon</button>
             <button class="search-tag-btn" data-search-term="Pantai">Tepi Pantai</button>
-            <button class="search-tag-btn" data-search-term="Mentari">Mentari Pagi</button>
             <button class="search-tag-btn" data-search-term="Penjelajah">Kotak Penjelajah</button>
           </div>
           <div class="search-results-grid" id="global-search-results"></div>
@@ -252,7 +252,7 @@ window.ZAELZO_UI = (function () {
         </div>
         <div class="cart-perk-bar">
           <div class="cart-perk-text">
-            <span id="drawer-perk-msg">Free 2ML Vial included · Free Shipping at Rp 500.000</span>
+            <span id="drawer-perk-msg">Free 2ML Vial included · Free Shipping at Rp 150.000</span>
             <strong id="drawer-perk-pct">0%</strong>
           </div>
           <div class="cart-perk-track"><div class="cart-perk-fill" id="drawer-perk-fill" style="width:0%"></div></div>
@@ -475,7 +475,7 @@ window.ZAELZO_UI = (function () {
     const inCartIds = new Set(items.map((i) => i.productId));
     const upsell =
       window.ZAELZO_CATALOG.PRODUCTS.find((p) => !inCartIds.has(p.id)) ||
-      window.ZAELZO_CATALOG.getBySlug('discovery-coffret');
+      window.ZAELZO_CATALOG.getBySlug('kotak-penjelajah');
     const upsellVar = window.ZAELZO_CATALOG.getDefaultVariant(upsell);
 
     body.innerHTML = `

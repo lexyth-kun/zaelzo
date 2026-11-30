@@ -30,7 +30,7 @@ window.ZAELZO_STORE = (function () {
     /* ignore storage restrictions */
   }
 
-  const FREE_SHIPPING_THRESHOLD = 500000;
+  const FREE_SHIPPING_THRESHOLD = 150000;
   const listeners = new Set();
 
   function readJSON(key, fallback) {

@@ -14,7 +14,7 @@
       gender: params.get('gender') || 'All',
       characters: params.get('character') ? [params.get('character')] : [],
       size: params.get('size') || 'All',
-      maxPrice: Number(params.get('maxPrice')) || 1200000,
+      maxPrice: Number(params.get('maxPrice')) || 400000,
       sort: params.get('sort') || 'featured'
     };
 
@@ -187,12 +187,12 @@
       state.gender = 'All';
       state.characters = [];
       state.size = 'All';
-      state.maxPrice = 1200000;
+      state.maxPrice = 400000;
       state.sort = 'featured';
       if (searchInput) searchInput.value = '';
       if (sortSelect) sortSelect.value = 'featured';
-      if (priceSlider) priceSlider.value = 1200000;
-      if (priceReadout) priceReadout.textContent = window.ZAELZO_CATALOG.formatIDR(1200000);
+      if (priceSlider) priceSlider.value = 400000;
+      if (priceReadout) priceReadout.textContent = window.ZAELZO_CATALOG.formatIDR(400000);
       render();
     }
 
