@@ -86,7 +86,7 @@
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.storyStep);
         setActiveStorySlide(idx, items);
-        if (scrollTriggerInstance && window.innerWidth >= 1024) {
+        if (scrollTriggerInstance) {
           const st = scrollTriggerInstance;
           const targetY =
             st.start + (st.end - st.start) * ((idx + 0.15) / items.length);
@@ -154,7 +154,9 @@
     const progressFill = document.getElementById('story-progress-fill');
     const aura = document.getElementById('scroll-aura-backdrop');
     if (counterNum) counterNum.textContent = `${product.number} / 0${items.length}`;
-    if (progressFill) progressFill.style.width = `${((idx + 1) / items.length) * 100}%`;
+    if (progressFill && !scrollTriggerInstance) {
+      progressFill.style.width = `${((idx + 1) / items.length) * 100}%`;
+    }
     if (aura) {
       aura.style.background = `radial-gradient(circle at 50% 48%, ${product.auraGlow} 0%, rgba(11, 10, 9, 0.98) 65%)`;
     }
@@ -169,6 +171,7 @@
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     /* Subtle Hero Parallax */
     const heroImg = document.querySelector('.hero-bg-media img');
@@ -186,19 +189,24 @@
       });
     }
 
-    /* Desktop Pinned Scroll-Driven Stage (Gucci The Wishes style) */
+    /* Unified Desktop & Mobile Pinned Scroll-Driven Stage (Gucci The Wishes + Velixir style) */
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
+    const bindPinnedStage = (scrollMultiplier, scrubSmooth) => {
       const pinEl = document.getElementById('scroll-story-pin');
       if (!pinEl) return;
+
+      const progressFill = document.getElementById('story-progress-fill');
+      const pedestalRing = pinEl.querySelector('.bottle-pedestal-ring');
 
       scrollTriggerInstance = ScrollTrigger.create({
         trigger: '#scroll-story-section',
         pin: pinEl,
+        pinSpacing: true,
         start: 'top top',
-        end: () => `+=${window.innerHeight * 3.2}`,
-        scrub: 0.7,
+        end: () => `+=${Math.round(window.innerHeight * scrollMultiplier)}`,
+        scrub: scrubSmooth,
         anticipatePin: 1,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           const rawIdx = Math.min(
             items.length - 1,
@@ -207,15 +215,23 @@
           if (rawIdx !== activeStoryIndex) {
             setActiveStorySlide(rawIdx, items);
           }
-          // Subtle continuous float/scale modulation inside each chapter
+          if (progressFill) {
+            const pct = Math.max(8, Math.min(100, self.progress * 100));
+            progressFill.style.width = `${pct.toFixed(1)}%`;
+          }
+          if (pedestalRing) {
+            pedestalRing.style.transform = `rotate(${(self.progress * 160).toFixed(1)}deg)`;
+          }
+          // Smooth continuous 3D float, tilt, and gentle breathing scale inside each bottle chapter
           const localProgress = (self.progress * items.length) % 1;
           const activeImg = document.querySelector(
             '.story-bottle-item.is-active img'
           );
           if (activeImg) {
-            const yShift = (localProgress - 0.5) * -18;
+            const yShift = (localProgress - 0.5) * -16;
             const rot = (localProgress - 0.5) * 3.2;
-            activeImg.style.transform = `translate3d(0, ${yShift}px, 0) rotate(${rot}deg)`;
+            const breathe = 1 + Math.sin(localProgress * Math.PI) * 0.04;
+            activeImg.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0) scale(${breathe.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
           }
         }
       });
@@ -226,7 +242,10 @@
           scrollTriggerInstance = null;
         }
       };
-    });
+    };
+
+    mm.add('(min-width: 1024px)', () => bindPinnedStage(3.2, 0.7));
+    mm.add('(max-width: 1023px)', () => bindPinnedStage(2.6, 0.5));
   }
 
   /* ========================================================================

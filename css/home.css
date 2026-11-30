@@ -515,56 +515,119 @@
 }
 
 @media (max-width: 1024px) {
+  .scroll-story-pin {
+    height: 100svh;
+    min-height: 100svh;
+    justify-content: space-between;
+    padding-block: 1.15rem 1rem;
+  }
+  .scroll-story-pin > .container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
   .scroll-story-inner {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 1.5rem;
+    gap: 0.75rem;
+    flex: 1;
+    align-content: center;
   }
   .scroll-story-left {
     align-items: center;
+    gap: 0.55rem;
+  }
+  .story-title-stack {
+    min-height: 98px;
+    width: 100%;
+  }
+  .story-name {
+    font-size: clamp(1.85rem, 6.2vw, 2.75rem);
   }
   .story-tagline {
     margin-inline: auto;
+    margin-top: 0.4rem;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    max-width: 34ch;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .scroll-bottle-stage {
+    height: clamp(205px, 34svh, 300px);
+  }
+  .bottle-pedestal-ring {
+    width: min(230px, 56vw);
+    height: min(230px, 56vw);
+  }
+  .scroll-story-right {
+    gap: 0.8rem;
   }
   .story-notes-box {
     border-left: none;
     border-top: 1px solid rgba(246, 243, 238, 0.14);
     padding-left: 0;
-    padding-top: 1.25rem;
+    padding-top: 0.7rem;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
     text-align: center;
+  }
+  .story-note-tier {
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+  }
+  .story-note-list {
+    font-size: 0.84rem;
+    line-height: 1.3;
   }
   .story-cta-row {
     padding-left: 0;
     justify-content: center;
+    gap: 0.5rem;
   }
-  .scroll-bottle-stage {
-    height: 310px;
-  }
-}
-
-@media (max-width: 680px) {
-  .story-notes-box {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
+  .story-cta-row .btn {
+    min-height: 36px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.64rem;
   }
   .story-stepper-nav {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.25rem;
   }
   .story-step-btn {
     align-items: center;
     text-align: center;
-    padding: 0.5rem 0.25rem;
+    padding: 0.4rem 0.2rem;
+  }
+  .story-step-num {
+    font-size: 0.58rem;
   }
   .story-step-name {
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .scroll-bottle-stage {
+    height: clamp(185px, 31svh, 245px);
+  }
+  .story-note-list {
+    font-size: 0.76rem;
+  }
+  .story-cta-row .btn {
+    padding: 0.42rem 0.75rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
   }
 }
 

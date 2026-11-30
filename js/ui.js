@@ -90,8 +90,13 @@ window.ZAELZO_UI = (function () {
             </nav>
 
             <a href="/" class="brand-wordmark brand-logo-link" aria-label="ZAELZO Home">
-              <img src="/assets/brand/wordmark-dark.png" alt="ZAELZO" class="brand-logo-img brand-logo-dark" />
-              <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="brand-logo-img brand-logo-gold" />
+              <img
+                src="${isTransparent ? '/assets/brand/wordmark-gold.png' : '/assets/brand/wordmark-dark.png'}"
+                alt="ZAELZO"
+                id="header-brand-logo"
+                class="brand-logo-img"
+                style="max-height:26px;width:auto;display:block;object-fit:contain;"
+              />
             </a>
 
             <div class="nav-right">
@@ -619,9 +624,20 @@ window.ZAELZO_UI = (function () {
         if (isTransparent) {
           header.classList.toggle('is-scrolled', y > 26);
           const lightTrigger = document.getElementById('light-surface-start');
+          let isLight = false;
           if (lightTrigger) {
             const rect = lightTrigger.getBoundingClientRect();
-            header.classList.toggle('is-light-surface', rect.top <= 72);
+            isLight = rect.top <= 72;
+            header.classList.toggle('is-light-surface', isLight);
+          }
+          const brandImg = document.getElementById('header-brand-logo');
+          if (brandImg) {
+            const targetSrc = isLight
+              ? '/assets/brand/wordmark-dark.png'
+              : '/assets/brand/wordmark-gold.png';
+            if (brandImg.getAttribute('src') !== targetSrc) {
+              brandImg.setAttribute('src', targetSrc);
+            }
           }
         }
 
