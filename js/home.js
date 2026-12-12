@@ -1,455 +1,231 @@
-/* ==========================================================================
-   ZAELZO — MAISON DE PARFUM
-   Landing Page Interactions: Preloader, GSAP Scroll-Driven Bottle Choreography,
-   Campaign Film Lightbox, Pick Your Scent Tabs & Discovery Bundle Builder
-   ========================================================================== */
+/* ZAELZO home. The store owns commerce and motion.js owns animation. */
+(() => {
+  'use strict';
 
-(function () {
-  function initHome() {
-    window.ZAELZO_UI.mountShell({ transparentHeader: true });
+  const catalog = window.ZAELZO_CATALOG;
+  const ui = window.ZAELZO_UI;
+  const motion = window.ZAELZO_MOTION;
+  const select = selector => document.querySelector(selector);
+  if (!ui || !catalog) return;
 
-    /* ---- Fast, Refined Preloader Dismissal ---- */
-    const preloader = document.getElementById('zaelzo-preloader');
-    if (preloader) {
-      let seen = false;
-      try {
-        seen = sessionStorage.getItem('zaelzo_intro_seen') === '1';
-        sessionStorage.setItem('zaelzo_intro_seen', '1');
-      } catch (_) {}
-      if (seen) {
-        preloader.classList.add('is-done');
-      } else {
-        setTimeout(() => preloader.classList.add('is-done'), 280);
-      }
-    }
-
-    const signatureFive = window.ZAELZO_CATALOG.getSignatureFive();
-    renderScrollStory(signatureFive);
-    initScrollDrivenChoreography(signatureFive);
-    initFilmShowcase();
-    initScentExplorer();
-    initBundleBuilder(signatureFive);
-    initGSAPReveals();
-  }
-
-  /* ========================================================================
-     1. SCROLL-DRIVEN 5-BOTTLE CHOREOGRAPHY (Gucci The Wishes + Velixir style)
-     ======================================================================== */
-  let activeStoryIndex = 0;
-  let scrollTriggerInstance = null;
-
-  function renderScrollStory(items) {
-    const titleStack = document.getElementById('story-title-stack');
-    const bottleStage = document.getElementById('story-bottle-stage');
-    const stepper = document.getElementById('story-stepper-nav');
-    if (!titleStack || !bottleStage || !stepper) return;
-
-    titleStack.innerHTML = items
-      .map(
-        (p, idx) => `
-        <div class="story-slide-copy ${idx === 0 ? 'is-active' : ''}" data-story-copy="${idx}">
-          <p class="story-archetype">${p.archetype} · ${p.concentration}</p>
-          <h2 class="story-name">${p.name}</h2>
-          <p class="story-tagline">${p.tagline}</p>
-        </div>
-      `
-      )
-      .join('');
-
-    bottleStage.innerHTML = `
-      <div class="bottle-pedestal-ring" aria-hidden="true"></div>
-      ${items
-        .map(
-          (p, idx) => `
-          <div class="story-bottle-item ${idx === 0 ? 'is-active' : ''}" data-story-bottle="${idx}">
-            <img src="${p.cutout}" alt="${p.name} Extrait de Parfum bottle" />
-          </div>
-        `
-        )
-        .join('')}
-    `;
-
-    stepper.innerHTML = items
-      .map(
-        (p, idx) => `
-        <button type="button" class="story-step-btn ${idx === 0 ? 'is-active' : ''}" data-story-step="${idx}">
-          <span class="story-step-num">${p.number}</span>
-          <span class="story-step-name">${p.name}</span>
-        </button>
-      `
-      )
-      .join('');
-
-    updateStoryRightColumn(items[0]);
-
-    stepper.querySelectorAll('[data-story-step]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.storyStep);
-        setActiveStorySlide(idx, items);
-        if (scrollTriggerInstance) {
-          const st = scrollTriggerInstance;
-          const targetY =
-            st.start + (st.end - st.start) * ((idx + 0.15) / items.length);
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
-        }
-      });
-    });
-  }
-
-  function updateStoryRightColumn(product) {
-    const notesBox = document.getElementById('story-notes-box');
-    const ctaRow = document.getElementById('story-cta-row');
-    const defVar = window.ZAELZO_CATALOG.getDefaultVariant(product);
-    if (notesBox) {
-      notesBox.innerHTML = `
-        <div class="story-note-row">
-          <span class="story-note-tier">Top Notes</span>
-          <span class="story-note-list">${product.notes.top.join(' · ')}</span>
-        </div>
-        <div class="story-note-row">
-          <span class="story-note-tier">Heart Notes</span>
-          <span class="story-note-list">${product.notes.heart.join(' · ')}</span>
-        </div>
-        <div class="story-note-row">
-          <span class="story-note-tier">Base Notes</span>
-          <span class="story-note-list">${product.notes.base.join(' · ')}</span>
-        </div>
-      `;
-    }
-    if (ctaRow) {
-      const isOut = window.ZAELZO_CATALOG.isVariantOutOfStock(product, defVar);
-      ctaRow.innerHTML = `
-        <a href="/product/?slug=${product.slug}" class="btn btn-light btn-sm">Lihat Detail</a>
-        <button type="button" class="btn btn-outline-light btn-sm" id="story-quick-add-btn" ${isOut ? 'disabled' : ''}>
-          <span>${isOut ? 'Stok Habis' : `Add ${defVar.size} · ${window.ZAELZO_CATALOG.formatIDRHTML(defVar.price)}`}</span>
-        </button>
-      `;
-      document
-        .getElementById('story-quick-add-btn')
-        ?.addEventListener('click', () => {
-          const res = window.ZAELZO_STORE.addToCart(product.id, defVar.size, 1);
-          if (res) {
-            window.ZAELZO_UI.openCartDrawer();
-            window.ZAELZO_UI.toast(`${product.name} (${defVar.size}) ditambahkan ke Bag.`);
-          }
-        });
-    }
-  }
-
-  function setActiveStorySlide(idx, items) {
-    if (idx === activeStoryIndex && document.querySelector('.story-bottle-item.is-active')) {
-      return;
-    }
-    activeStoryIndex = idx;
-    const product = items[idx];
-
-    document.querySelectorAll('[data-story-copy]').forEach((el) => {
-      el.classList.toggle('is-active', Number(el.dataset.storyCopy) === idx);
-    });
-    document.querySelectorAll('[data-story-bottle]').forEach((el) => {
-      el.classList.toggle('is-active', Number(el.dataset.storyBottle) === idx);
-    });
-    document.querySelectorAll('[data-story-step]').forEach((el) => {
-      el.classList.toggle('is-active', Number(el.dataset.storyStep) === idx);
-    });
-
-    const counterNum = document.getElementById('story-counter-num');
-    const progressFill = document.getElementById('story-progress-fill');
-    const aura = document.getElementById('scroll-aura-backdrop');
-    if (counterNum) counterNum.textContent = `${product.number} / 0${items.length}`;
-    if (progressFill && !scrollTriggerInstance) {
-      progressFill.style.width = `${((idx + 1) / items.length) * 100}%`;
-    }
-    if (aura) {
-      aura.style.background = `radial-gradient(circle at 50% 48%, ${product.auraGlow} 0%, rgba(11, 10, 9, 0.98) 65%)`;
-    }
-
-    updateStoryRightColumn(product);
-  }
-
-  function initScrollDrivenChoreography(items) {
-    if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
-      return;
-    }
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
-
-    /* Subtle Hero Parallax */
-    const heroImg = document.querySelector('.hero-bg-media img');
-    if (heroImg) {
-      gsap.to(heroImg, {
-        yPercent: 14,
-        scale: 1.13,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero-section',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    }
-
-    /* Unified Desktop & Mobile Pinned Scroll-Driven Stage (Gucci The Wishes + Velixir style) */
-    const mm = gsap.matchMedia();
-    const bindPinnedStage = (scrollMultiplier, scrubSmooth) => {
-      const pinEl = document.getElementById('scroll-story-pin');
-      if (!pinEl) return;
-
-      const progressFill = document.getElementById('story-progress-fill');
-      const pedestalRing = pinEl.querySelector('.bottle-pedestal-ring');
-
-      scrollTriggerInstance = ScrollTrigger.create({
-        trigger: '#scroll-story-section',
-        pin: pinEl,
-        pinSpacing: true,
-        start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * scrollMultiplier)}`,
-        scrub: scrubSmooth,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const rawIdx = Math.min(
-            items.length - 1,
-            Math.floor(self.progress * items.length)
-          );
-          if (rawIdx !== activeStoryIndex) {
-            setActiveStorySlide(rawIdx, items);
-          }
-          if (progressFill) {
-            const pct = Math.max(8, Math.min(100, self.progress * 100));
-            progressFill.style.width = `${pct.toFixed(1)}%`;
-          }
-          if (pedestalRing) {
-            pedestalRing.style.transform = `rotate(${(self.progress * 160).toFixed(1)}deg)`;
-          }
-          // Smooth continuous 3D float, tilt, and gentle breathing scale inside each bottle chapter
-          const localProgress = (self.progress * items.length) % 1;
-          const activeImg = document.querySelector(
-            '.story-bottle-item.is-active img'
-          );
-          if (activeImg) {
-            const yShift = (localProgress - 0.5) * -16;
-            const rot = (localProgress - 0.5) * 3.2;
-            const breathe = 1 + Math.sin(localProgress * Math.PI) * 0.04;
-            activeImg.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0) scale(${breathe.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
-          }
-        }
-      });
-
-      return () => {
-        if (scrollTriggerInstance) {
-          scrollTriggerInstance.kill();
-          scrollTriggerInstance = null;
-        }
-      };
+  function initCampaign() {
+    const hero = select('#hero');
+    const group = select('.campaign-scenes');
+    const first = group.firstElementChild;
+    const items = catalog.getSignatureFive();
+    const descriptions = {
+      'cinta-pertama': 'Mawar muda dan peony bertemu manisnya persik, lalu menyisakan jejak vanila di kulit.',
+      'cerita-popcorn': 'Popcorn karamel dan vanila Madagaskar membawa kita kembali ke kursi bioskop.',
+      'hutan-hujan-amazon': 'Seusai hujan, wangi tanah basah dan daun pakis berpadu dengan asap gaharu dan nilam Sumatra.',
+      'tepi-pantai': 'Percikan lemon dan garam laut membuka jalan bagi aroma cemara biru dan kayu apung.'
     };
-
-    mm.add('(min-width: 1024px)', () => bindPinnedStage(3.2, 0.7));
-    mm.add('(max-width: 1023px)', () => bindPinnedStage(2.6, 0.5));
-  }
-
-  /* ========================================================================
-     2. CAMPAIGN FILM SHOWCASE (PURE AUTOPLAY & CONTINUOUS LOOP)
-     ======================================================================== */
-  function initFilmShowcase() {
-    const videoEl = document.getElementById('campaign-video');
-    if (!videoEl) return;
-
-    videoEl.muted = true;
-    videoEl.defaultMuted = true;
-    videoEl.loop = true;
-    videoEl.playsInline = true;
-    videoEl.setAttribute('playsinline', '');
-    videoEl.setAttribute('webkit-playsinline', '');
-
-    const attemptPlay = () => {
-      if (videoEl.paused) {
-        const promise = videoEl.play();
-        if (promise && typeof promise.catch === 'function') {
-          promise.catch(() => {});
-        }
+    // The first slide and its product link are also useful before scripts load.
+    const slides = items.map((item, i) => {
+      const slide = i ? first.cloneNode(true) : first;
+      slide.dataset.slug = item.slug;
+      slide.setAttribute('aria-label', (i + 1) + ' dari ' + items.length);
+      if (i) {
+        slide.hidden = true;
+        const photo = slide.querySelector('img');
+        photo.fetchPriority = 'low';
+        photo.src = '/assets/campaign/' + item.slug + '.webp';
+        photo.alt = item.name + ' Extrait de Parfum';
+        const title = slide.querySelector('.campaign-title');
+        const parts = item.name.split(' ');
+        const italic = document.createElement('em');
+        italic.textContent = parts.pop();
+        title.replaceChildren(parts.join(' ') + ' ', italic);
+        slide.querySelector('.campaign-about').textContent = descriptions[item.slug] || item.tagline;
+        slide.querySelector('a').href = '/product/?slug=' + item.slug;
+        group.append(slide);
       }
-    };
-
-    attemptPlay();
-    videoEl.addEventListener('canplay', attemptPlay, { once: true });
-    videoEl.addEventListener('loadeddata', attemptPlay, { once: true });
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) attemptPlay();
-          });
-        },
-        { threshold: 0.15 }
-      );
-      observer.observe(videoEl);
-    }
-
-    // Fallback unlock if mobile low-power mode deferred initial autoplay
-    const unlockOnGesture = () => {
-      attemptPlay();
-      window.removeEventListener('touchstart', unlockOnGesture);
-      window.removeEventListener('pointerdown', unlockOnGesture);
-    };
-    window.addEventListener('touchstart', unlockOnGesture, { passive: true, once: true });
-    window.addEventListener('pointerdown', unlockOnGesture, { passive: true, once: true });
-  }
-
-  /* ========================================================================
-     3. PICK YOUR SCENT EXPLORER + MARKETPLACE SHOWCASE
-     ======================================================================== */
-  function initScentExplorer() {
-    const tabsWrap = document.getElementById('scent-family-tabs');
-    const grid = document.getElementById('home-marketplace-grid');
-    if (!tabsWrap || !grid) return;
-
-    function renderGrid(filterKey) {
-      let list = window.ZAELZO_CATALOG.PRODUCTS;
-      if (filterKey !== 'All') {
-        if (['For Her', 'For Him', 'Unisex'].includes(filterKey)) {
-          list = list.filter((p) => p.gender === filterKey);
-        } else if (filterKey === 'Bundles') {
-          list = list.filter((p) => p.category === 'Discovery & Bundles');
-        } else {
-          list = list.filter(
-            (p) =>
-              p.scentFamily.toLowerCase().includes(filterKey.toLowerCase()) ||
-              p.characters.some((c) => c.toLowerCase() === filterKey.toLowerCase())
-          );
-        }
-      }
-
-      grid.innerHTML = list.map(window.ZAELZO_UI.createProductCardHTML).join('');
-      window.ZAELZO_UI.bindProductCards(grid);
-    }
-
-    let activeFilter = 'All';
-    tabsWrap.querySelectorAll('[data-family-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        tabsWrap
-          .querySelectorAll('[data-family-filter]')
-          .forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        activeFilter = btn.dataset.familyFilter;
-        renderGrid(activeFilter);
-      });
+      return slide;
     });
 
-    renderGrid('All');
-    window.ZAELZO_CATALOG.onCatalogUpdate(() => renderGrid(activeFilter));
+    const controls = select('.campaign-controls');
+    controls.hidden = items.length < 2;
+    ui.bindCarousel({
+      root: hero, stage: group, slides,
+      previous: select('.prev'), next: select('.next'),
+      onChange(index, slide) {
+        select('#current-number').textContent = items[index].number;
+        controls.style.setProperty('--progress', (index + 1) / items.length);
+        select('#campaign-announcement').textContent = items[index].name + ', ' + slide.getAttribute('aria-label');
+      }
+    });
   }
 
-  /* ========================================================================
-     4. INTERACTIVE DISCOVERY & TRIO BUNDLE BUILDER
-     ======================================================================== */
-  function initBundleBuilder(signatureFive) {
-    const picker = document.getElementById('bundle-picker-list');
-    const slotsEl = document.getElementById('bundle-slots');
-    const addBundleBtn = document.getElementById('bundle-add-btn');
-    const priceLabel = document.getElementById('bundle-price-label');
-    if (!picker || !slotsEl || !addBundleBtn) return;
+  function initFilm() {
+    const dialog = select('#campaign-film');
+    const video = select('#campaign-video');
+    if (!dialog.showModal) return; // The anchor opens the MP4 in older browsers.
+    select('.film-start').addEventListener('click', event => {
+      event.preventDefault();
+      dialog.showModal();
+      video.play().catch(() => { /* Native controls remain available. */ });
+    });
+    select('.film-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => video.pause());
+  }
 
-    const selectedIds = [signatureFive[0].id, signatureFive[1].id];
-
+  function initCollection() {
+    const filters = select('#scent-family-tabs');
+    const grid = select('#home-marketplace-grid');
+    let filter = 'All';
     function render() {
-      picker.innerHTML = signatureFive
-        .map((p) => {
-          const picked = selectedIds.includes(p.id);
-          return `
-            <button type="button" class="bundle-bottle-choice ${picked ? 'is-picked' : ''}" data-pick-id="${p.id}">
-              <img src="${p.image}" alt="${p.name}" />
-              <span>${p.name}</span>
-            </button>
-          `;
-        })
-        .join('');
-
-      picker.querySelectorAll('[data-pick-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.pickId;
-          const idx = selectedIds.indexOf(id);
-          if (idx > -1) {
-            selectedIds.splice(idx, 1);
-          } else {
-            if (selectedIds.length >= 3) {
-              selectedIds.shift();
-            }
-            selectedIds.push(id);
-          }
-          render();
-        });
+      const list = catalog.PRODUCTS.filter(item => {
+        if (filter === 'All') return true;
+        if (filter === 'Bundles') return item.category === 'Discovery & Bundles';
+        if (filter === 'For Her' || filter === 'For Him') return item.gender === filter;
+        return item.scentFamily.includes(filter) || item.characters.includes(filter);
       });
-
-      const slots = [0, 1, 2].map((i) => {
-        const prod = selectedIds[i]
-          ? window.ZAELZO_CATALOG.getById(selectedIds[i])
-          : null;
-        return `<span class="bundle-slot-pill ${prod ? 'is-filled' : ''}">${
-          prod ? `${i + 1}. ${prod.name}` : `Slot ${i + 1}`
-        }</span>`;
-      });
-      slotsEl.innerHTML = slots.join('');
-
-      const ready = selectedIds.length === 3;
-      addBundleBtn.disabled = !ready;
-      addBundleBtn.style.opacity = ready ? '1' : '0.55';
-      if (priceLabel) {
-        if (ready) {
-          const raw = selectedIds.reduce((sum, id) => {
-            const p = window.ZAELZO_CATALOG.getById(id);
-            const v50 = p.variants.find((v) => v.size === '50ML') || p.variants[0];
-            return sum + v50.price;
-          }, 0);
-          const discounted = Math.round(raw * 0.85);
-          priceLabel.innerHTML = `<strong>${window.ZAELZO_CATALOG.formatIDR(discounted)}</strong> <span class="price-compare">${window.ZAELZO_CATALOG.formatIDR(raw)}</span>`;
-        } else {
-          priceLabel.innerHTML = `<span style="color:var(--ink-muted);font-size:0.84rem;">Pilih ${3 - selectedIds.length} aroma lagi untuk diskon 15%</span>`;
-        }
-      }
+      grid.innerHTML = list.map(ui.createProductCardHTML).join('');
+      ui.bindProductCards(grid);
+      select('#selection-size').textContent = list.length + ' produk ditampilkan';
+      motion?.refresh();
     }
-
-    addBundleBtn.addEventListener('click', () => {
-      if (selectedIds.length < 3) return;
-      selectedIds.forEach((id) => window.ZAELZO_STORE.addToCart(id, '50ML', 1));
-      window.ZAELZO_STORE.applyPromo('ZAELZO15');
-      window.ZAELZO_UI.openCartDrawer();
-      window.ZAELZO_UI.toast('Custom 3×50ML Trio ditambahkan dengan diskon 15% (ZAELZO15).');
+    filters.hidden = false;
+    filters.addEventListener('click', event => {
+      const chosen = event.target.closest('button');
+      if (!chosen || chosen.dataset.familyFilter === filter) return;
+      filter = chosen.dataset.familyFilter;
+      for (const button of filters.children) button.setAttribute('aria-pressed', button === chosen);
+      render();
     });
-
+    catalog.onCatalogUpdate(render);
     render();
   }
 
-  /* ========================================================================
-     5. SUBTLE GSAP SECTION REVEALS
-     ======================================================================== */
-  function initGSAPReveals() {
-    if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
-      return;
-    }
-    const gsap = window.gsap;
-    gsap.utils.toArray('[data-reveal]').forEach((el) => {
-      gsap.from(el, {
-        y: 28,
-        opacity: 0,
-        duration: 0.85,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
-          once: true
-        }
+  function initVoices() {
+    const group = select('.voice-picker');
+    const quotes = select('#quotes');
+    const products = catalog.getSignatureFive().filter(item => item.reviews?.length);
+    if (!products.length) return;
+    const entries = products.map((item, i) => {
+      const review = item.reviews[0];
+      const entry = document.createElement('figure');
+      const quote = document.createElement('blockquote');
+      quote.textContent = '“' + review.text + '”';
+      const byline = document.createElement('figcaption');
+      const link = document.createElement('a');
+      link.href = '/product/?slug=' + item.slug;
+      link.textContent = item.name;
+      byline.append(review.author + ' · ', link);
+      entry.append(quote, byline);
+      entry.hidden = !!i;
+      quotes.append(entry);
+      const button = document.createElement('button');
+      button.setAttribute('aria-label', 'Ulasan ' + item.name);
+      button.setAttribute('aria-pressed', i === 0);
+      button.addEventListener('click', () => {
+        entries.forEach((figure, n) => {
+          figure.hidden = i !== n;
+          group.children[n].setAttribute('aria-pressed', i === n);
+        });
       });
+      group.append(button);
+      return entry;
     });
+    select('.voices').hidden = false;
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHome);
-  } else {
-    initHome();
+
+  function initTrio() {
+    const section = document.getElementById('bundle-builder');
+    if (!section) return;
+
+    const store = window.ZAELZO_STORE;
+    const picker = section.querySelector('#bundle-picker-list');
+    const add = section.querySelector('#bundle-add-btn');
+    const slots = section.querySelector('#bundle-slots');
+    const price = section.querySelector('#bundle-price-label');
+    const promoNotice = section.querySelector('.trio-promo');
+    const promoCode = 'ZAELZO15';
+    const discount = catalog.PROMO_CODES[promoCode].value;
+
+    // Include stock already reserved by this bag. Catalog sync can replace every product.
+    function availableBottles() {
+      const cart = store.getCart();
+      const bottles = new Map();
+      for (const p of catalog.getSignatureFive()) {
+        const variant = p.variants.find(v => v.size === '50ML');
+        if (catalog.isVariantOutOfStock(p, variant)) continue;
+        const inBag = cart.find(item => item.productId === p.id && item.size === variant.size);
+        if (Number(inBag?.qty || 0) < variant.stock) bottles.set(p.id, variant);
+      }
+      return bottles;
+    }
+
+    const picked = new Set([...availableBottles().keys()].slice(0, 2));
+    picker.innerHTML = catalog.getSignatureFive().map(p => `
+      <button type="button" class="trio-choice" data-pick-id="${p.id}" aria-pressed="false">
+        <span class="trio-number" aria-hidden="true">${p.number}</span>
+        <span>${p.name}</span><span class="trio-stock" hidden>Stok habis</span>
+      </button>
+    `).join('');
+
+    function update() {
+      const bottles = availableBottles();
+      picked.forEach(id => { if (!bottles.has(id)) picked.delete(id); });
+      const ready = picked.size === 3;
+      for (const button of picker.children) {
+        const id = button.dataset.pickId;
+        const available = bottles.has(id);
+        const selected = picked.has(id);
+        button.disabled = !available || (ready && !selected);
+        button.classList.toggle('is-sold-out', !available);
+        button.querySelector('.trio-stock').hidden = available;
+        button.setAttribute('aria-pressed', String(selected));
+      }
+
+      slots.textContent = bottles.size < 3 ? 'Stok belum cukup untuk satu trio.' : `${picked.size} dari 3 dipilih`;
+      // Each signature has the same 50 ml price. Show the full trio cost before selection.
+      const ids = ready ? [...picked] : [...bottles.keys()].slice(0, 3);
+      const total = ids.reduce((sum, id) => sum + bottles.get(id).price, 0);
+      const net = total - Math.round(total * discount / 100);
+      price.innerHTML = ids.length === 3
+        ? `<del>${catalog.formatIDR(total)}</del><strong>${catalog.formatIDR(net)}</strong>`
+        : '';
+      const promo = store.getPromo();
+      promoNotice.hidden = !promo || promo.code === promoCode;
+      add.disabled = !ready;
+    }
+
+    picker.addEventListener('click', event => {
+      const choice = event.target.closest('[data-pick-id]');
+      if (!choice || choice.disabled) return;
+      const id = choice.dataset.pickId;
+      if (picked.has(id)) picked.delete(id);
+      else if (picked.size < 3) picked.add(id);
+      update();
+    });
+
+    add.addEventListener('click', () => {
+      update();
+      if (add.disabled) return;
+      // Take a snapshot before addToCart emits synchronous bag updates.
+      const ids = [...picked];
+      if (!ids.every(id => store.addToCart(id, '50ML', 1))) return;
+      store.applyPromo(promoCode);
+      ui.openCartDrawer();
+      ui.toast('Trio Anda masuk ke keranjang dengan diskon 15%.');
+    });
+
+    catalog.onCatalogUpdate(update);
+    store.subscribe(event => {
+      if (event === 'cart' || event === 'promo') update();
+    });
+    update();
+    section.querySelector('#trio-controls').hidden = false;
   }
+
+  ui.mountShell({ transparentHeader: true });
+  initCampaign();
+  initFilm();
+  initCollection();
+  initTrio();
+  initVoices();
 })();

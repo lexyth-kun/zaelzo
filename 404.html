@@ -2,47 +2,92 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>404 — Halaman Tidak Ditemukan | ZAELZO House of Perfume</title>
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#090d09" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261130" />
   <link rel="shortcut icon" href="/favicon.ico?v=20261130" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261130" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/tokens.css?v=20261210" />
-  <link rel="stylesheet" href="/css/base.css?v=20261210" />
+  <link rel="stylesheet" href="/css/tokens.css?v=20261212p1" />
+  <link rel="stylesheet" href="/css/base.css?v=20261212p1" />
+  <link rel="stylesheet" href="/css/lost.css?v=20261212p1" />
+  <script src="/js/vendor/gsap.min.js" defer></script>
+  <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/js/motion.js?v=20261212p1" defer></script>
+  <script src="/js/products.js?v=20261212p1" defer></script>
+  <script src="/js/store.js?v=20261212p1" defer></script>
+  <script src="/js/ui.js?v=20261212p1" defer></script>
+  <script src="/js/lost.js?v=20261212p1" defer></script>
 </head>
-<body class="theme-dark-top" style="background:var(--noir);color:var(--alabaster);">
+<body class="theme-dark-top">
   <div id="zaelzo-header-mount"></div>
 
-  <main style="display:flex;align-items:center;justify-content:center;min-height:74vh;padding:clamp(4rem,8vw,7rem) var(--gutter);text-align:center;">
-    <div style="max-width:540px;">
-      <span class="eyebrow">404 · Page Not Found</span>
-      <h1 class="display-serif" style="font-size:clamp(2.6rem,6vw,4.5rem);margin-top:0.85rem;line-height:1.02;">
-        A Scent Lost in <em>Silence.</em>
-      </h1>
-      <p class="section-sub section-sub--light" style="margin:1.25rem auto 2.2rem;">
-        Halaman yang Anda cari tidak tersedia atau telah dipindahkan. Kembali ke beranda atau jelajahi koleksi Extrait de Parfum ZAELZO.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
-        <a href="/" class="btn btn-light">Back to Home</a>
-        <a href="/collection/" class="btn btn-outline-light">Explore Collection</a>
+  <main class="lost" data-scene data-intro>
+    <div class="lost-garden" aria-hidden="true" data-depth="-12"></div>
+    <div class="lost-glow" aria-hidden="true" data-depth="17"></div>
+
+    <section class="lost-carousel" aria-label="Jelajahi lima aroma ZAELZO" aria-roledescription="karusel">
+      <div class="lost-scene">
+        <button class="lost-prev" type="button" aria-label="Aroma sebelumnya" hidden>
+          <svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor">
+            <path d="M23 8H2m7-7L2 8l7 7" />
+          </svg>
+        </button>
+
+        <div class="lost-digits" aria-hidden="true">
+          <svg class="lost-four" viewBox="0 0 142 204" fill="url(#lost-gold)" data-depth="-4">
+            <defs>
+              <linearGradient id="lost-gold" x1="0" y1="0" x2=".4" y2="1">
+                <stop stop-color="#d7b571" />
+                <stop offset=".4" stop-color="#fff5d3" />
+                <stop offset=".7" stop-color="#f7d794" />
+                <stop offset="1" stop-color="#b4884e" />
+              </linearGradient>
+              <path id="lost-four" d="M107 0h2v139h14q13 0 16-17h2l-3 24h-29v30q0 22 24 24v2H66v-2q24-2 24-24v-30H1v-3L107 0Zm-17 30L9 139h81Z" fill-rule="evenodd" />
+            </defs>
+            <use href="#lost-four" />
+          </svg>
+          <div class="lost-zero">
+            <div class="lost-bottles" data-depth="6">
+              <div class="lost-bottle">
+                <img src="/assets/catalog/bottle-5-cutout.webp" alt="" draggable="false" fetchpriority="high" />
+              </div>
+            </div>
+          </div>
+          <svg class="lost-four" viewBox="0 0 142 204" fill="url(#lost-gold)" data-depth="-4">
+            <use href="#lost-four" />
+          </svg>
+        </div>
+
+        <button class="lost-next" type="button" aria-label="Aroma berikutnya" hidden>
+          <svg aria-hidden="true" width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor">
+            <path d="M1 8h21M15 1l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <div aria-live="polite" aria-atomic="true">
+        <a class="lost-product" href="/product/?slug=melati-kedaton">
+          <span>Melati Kedaton</span>
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor">
+            <path d="M1 11 11 1M2 1h9v9" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="lost-copy" data-reveal>
+      <h1 class="display-serif" aria-label="404 — Kehilangan jejak?">Kehilangan <em>jejak?</em></h1>
+      <p>Halaman yang Anda cari tidak ditemukan.</p>
+      <div class="lost-actions">
+        <a class="btn btn-light" href="/">Kembali ke Beranda</a>
+        <a class="btn btn-outline-light" href="/collection/">Jelajahi Koleksi</a>
       </div>
     </div>
   </main>
 
   <div id="zaelzo-footer-mount"></div>
-
-  <script src="/js/products.js?v=20261210"></script>
-  <script src="/js/store.js?v=20261210"></script>
-  <script src="/js/ui.js?v=20261210"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      window.ZAELZO_UI.mountShell({ transparentHeader: false });
-    });
-  </script>
 </body>
 </html>

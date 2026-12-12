@@ -1,0 +1,292 @@
+/* The two fours are drawn at a fixed ratio. The middle glyph holds the perfume. */
+.lost {
+  --figure: min(38svh, 27vw, 26rem);
+  --gold: #e7ca8d;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.1rem, 3.8svh, 2.75rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 2rem) 0 3rem;
+  overflow: hidden;
+  color: var(--ivory);
+  text-align: center;
+  background: radial-gradient(ellipse 60% 67% at 50% 35%, #242415, #0d120b 57%, #070a07 89%);
+}
+
+.lost-garden, .lost-glow {
+  position: absolute;
+  inset: -1.25rem;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Frame two different jasmine details from the campaign, outside the label. */
+.lost-garden::before, .lost-garden::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  background: url("/assets/campaign/melati-kedaton.webp") no-repeat;
+}
+
+.lost-garden::before {
+  left: 0;
+  width: max(35vw, 50svh);
+  background-size: 395% auto;
+  background-position: 45% bottom;
+  mask-image: radial-gradient(ellipse 96% 86% at left bottom, #000 10%, transparent 100%);
+  opacity: .65;
+}
+
+.lost-garden::after {
+  right: 0;
+  width: max(24vw, 33svh);
+  background-size: 570% auto;
+  background-position: right top;
+  mask-image: radial-gradient(ellipse 98% 83% at right top, #000 14%, transparent 100%);
+  opacity: .65;
+}
+
+.lost-glow {
+  background:
+    radial-gradient(ellipse 55% 86% at 50% 105%, #060705 15%, transparent 88%),
+    radial-gradient(ellipse 45% 39% at 50% 35%, #cfb06510, transparent);
+}
+
+.lost-carousel {
+  width: 100%;
+  --aura: rgba(226, 194, 77, 0.26);
+}
+
+.lost-scene {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: clamp(.25rem, 6vw, 8rem);
+  align-items: center;
+  justify-items: center;
+}
+
+.lost-digits {
+  grid-column: 2;
+  grid-row: 1;
+  height: var(--figure);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--figure) * .14);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.lost-digits:active {
+  cursor: grabbing;
+}
+
+.lost-four {
+  height: 80%;
+  width: auto;
+  filter: drop-shadow(1px 4px 24px #bd914233);
+}
+
+.lost-zero {
+  position: relative;
+  width: calc(var(--figure) * .72);
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.lost-zero::before, .lost-zero::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.lost-zero::before {
+  inset: -64% -112%;
+  background: radial-gradient(closest-side, var(--aura), transparent);
+}
+
+.lost-zero::after {
+  inset: 0;
+  border: 1px solid #e3c98888;
+  border-radius: 50%;
+  mask-image: linear-gradient(160deg, #000 20%, #0002 53%, #000 100%);
+}
+
+.lost-bottles {
+  position: relative;
+  width: 65%;
+  height: 86%;
+  isolation: isolate;
+}
+
+.lost-bottle {
+  position: absolute;
+  inset: 0;
+}
+
+.lost-bottle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px #140f0b77);
+  -webkit-box-reflect: below -5% linear-gradient(to bottom, transparent 83%, rgba(0, 0, 0, .25));
+}
+
+.lost-bottle::before {
+  content: "";
+  position: absolute;
+  inset: 93% -40% -1%;
+  background: radial-gradient(closest-side, #efcd91a1, transparent);
+}
+
+.lost-prev, .lost-next {
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(2.75rem, 4.2vw, 3.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #f4e9cf70;
+  color: var(--ivory);
+  background-color: #090d0922;
+  transition: background-color var(--dur-base), color var(--dur-base);
+}
+
+.lost [hidden] {
+  display: none;
+}
+
+.lost-prev {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.lost-next {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.lost-product {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: clamp(.75rem, 2.5svh, 2.25rem);
+  gap: .85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .24em;
+  font-size: .72rem;
+  color: var(--gold);
+}
+
+.lost-product svg {
+  transition: transform var(--dur-base) var(--ease-luxury);
+}
+
+.lost-product:hover, .lost-product:focus-visible {
+  color: var(--ivory);
+}
+
+@media (hover: hover) {
+  .lost-prev:hover, .lost-next:hover {
+    color: var(--ink);
+    background-color: var(--ivory);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lost-product:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+.lost-copy {
+  padding-inline: var(--gutter);
+}
+
+.lost-copy h1 {
+  font-size: clamp(2.5rem, 4.9vw, 5.4rem);
+  text-wrap: balance;
+}
+
+.lost-copy em {
+  color: var(--gold);
+}
+
+.lost-copy p {
+  margin-top: .85rem;
+  color: #e5e3dc;
+  font-size: var(--text-sm);
+}
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .85rem;
+  margin-top: clamp(1.55rem, 4svh, 3rem);
+}
+
+@media (max-width: 640px) {
+  .lost {
+    --figure: min(35svh, 43vw);
+    padding-bottom: 2rem;
+  }
+  .lost-carousel {
+    position: relative;
+  }
+  .lost-scene {
+    gap: 0;
+  }
+  .lost-digits {
+    gap: calc(var(--figure) * .1);
+  }
+  .lost-prev, .lost-next {
+    position: absolute;
+    bottom: 0;
+  }
+  .lost-prev { left: 5vw; }
+  .lost-next { right: 5vw; }
+  .lost-copy h1 {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+  .lost-product {
+    max-width: calc(90% - 6rem);
+    margin-top: 4svh;
+    letter-spacing: .2em;
+    line-height: 1.4;
+    font-size: clamp(.61rem, 2.8vw, .72rem);
+  }
+  .lost-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: .65rem;
+  }
+  .lost-actions .btn {
+    width: min(100%, 17rem);
+    padding-inline: .5rem;
+  }
+}
+
+/* Short landscape screens keep the way home in the first viewport. */
+@media (min-width: 641px) and (max-height: 540px) {
+  .lost {
+    --figure: min(46svh, calc((50vw - 7rem) / 2.12));
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 0;
+    padding: calc(var(--header-h) + 1rem) 1rem 1rem;
+  }
+  .lost-scene { gap: .4rem; }
+  .lost-product { margin-top: .5rem; }
+  .lost-copy { padding-inline: 1rem; }
+  .lost-copy h1 { font-size: clamp(1.9rem, 4.6vw, 3.4rem); }
+  .lost-actions { margin-top: 1rem; gap: .55rem; }
+  .lost-actions .btn { width: 14rem; padding-inline: .5rem; }
+}

@@ -1,6 +1,6 @@
 /* ==========================================================================
    ZAELZO — MAISON DE PARFUM
-   Global UI Shell: Announcement Bar, Header, Search Overlay, Cart Drawer,
+   Global UI Shell: Header, Search Overlay, Cart Drawer,
    Mobile Drawer, Quick-Choose Modal, Product Card Renderer & Luxury Footer
    ========================================================================== */
 
@@ -11,7 +11,7 @@ window.ZAELZO_UI = (function () {
   };
 
   const ICONS = {
-    menu: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="15" y2="17"/></svg>`,
+    menu: `<svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M0 8h26M0 16h26"/></svg>`,
     search: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>`,
     user: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`,
     bag: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
@@ -33,6 +33,50 @@ window.ZAELZO_UI = (function () {
     return 'home';
   }
 
+  // Only the five house bottles have local WebP derivatives. Keep custom URLs intact.
+  function catalogImage(src) {
+    return (src || '').replace(/^\/assets\/products\/(product-[1-5]|bottle-[1-5]-cutout)\.png(\?.*)?$/, '/assets/catalog/$1.webp');
+  }
+
+  function bindCarousel({ root, stage, previous, next, slides, onChange }) {
+    let index = 0;
+    function step(direction) {
+      const from = slides[index];
+      index = (index + direction + slides.length) % slides.length;
+      const to = slides[index];
+      const keepFocus = from.contains(document.activeElement);
+      if (window.ZAELZO_MOTION) window.ZAELZO_MOTION.swap(from, to, direction);
+      else {
+        from.hidden = true;
+        to.hidden = false;
+      }
+      if (keepFocus) to.querySelector('a')?.focus({ preventScroll: true });
+      onChange(index, to);
+    }
+    previous.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    root.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      step(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    let start;
+    stage.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('a, button')) return;
+      start = event;
+      stage.setPointerCapture(event.pointerId);
+    });
+    stage.addEventListener('pointercancel', () => { start = null; });
+    stage.addEventListener('pointerup', event => {
+      if (start?.pointerId !== event.pointerId) return;
+      const dx = event.clientX - start.clientX;
+      const dy = event.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(36, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
+    });
+  }
+
   /* ---- Toast Notification ---- */
   function toast(message) {
     let wrap = document.getElementById('zaelzo-toast-container');
@@ -40,11 +84,13 @@ window.ZAELZO_UI = (function () {
       wrap = document.createElement('div');
       wrap.id = 'zaelzo-toast-container';
       wrap.className = 'toast-container';
+      wrap.setAttribute('role', 'status');
       document.body.appendChild(wrap);
     }
     const el = document.createElement('div');
     el.className = 'toast';
-    el.innerHTML = `<span class="toast-accent"></span><span>${message}</span>`;
+    el.innerHTML = '<span class="toast-accent"></span><span></span>';
+    el.lastElementChild.textContent = message;
     wrap.appendChild(el);
     requestAnimationFrame(() => el.classList.add('is-visible'));
     setTimeout(() => {
@@ -53,7 +99,7 @@ window.ZAELZO_UI = (function () {
     }, 3000);
   }
 
-  /* ---- Global Shell Injection (Marquee, Header, Overlays, Footer) ---- */
+  /* ---- Global Shell Injection (Header, Overlays, Footer) ---- */
   function mountShell(options = {}) {
     const route = getActiveRoute();
     const isTransparent = Boolean(options.transparentHeader);
@@ -61,32 +107,15 @@ window.ZAELZO_UI = (function () {
 
     const headerMount = document.getElementById('zaelzo-header-mount');
     if (headerMount) {
-      const marqueeItems = [
-        'All 50ML Extrait de Parfum · <span class="nominal-num">Rp 80.000</span>',
-        'Free Express Shipping Across Indonesia Over <span class="nominal-num">Rp 150.000</span>',
-        'Complimentary 2ML Discovery Vial With Every Order',
-        'Use Code ZAELZO15 For 15% Welcome Privilege'
-      ];
-      const marqueeHTML = [...marqueeItems, ...marqueeItems]
-        .map(
-          (t) =>
-            `<span class="announcement-item"><span>${t}</span><span class="announcement-dot"></span></span>`
-        )
-        .join('');
-
       headerMount.innerHTML = `
-        <div class="announcement-bar" role="region" aria-label="ZAELZO Privileges">
-          <div class="announcement-track">${marqueeHTML}</div>
-        </div>
         <header class="site-header ${isTransparent ? 'header-transparent' : ''}" id="site-header">
           <div class="container header-inner">
-            <nav class="nav-left" aria-label="Primary Navigation">
-              <button class="mobile-menu-btn" id="open-mobile-menu" aria-label="Open menu">
+            <nav class="nav-left" aria-label="Navigasi utama">
+              <button class="mobile-menu-btn" id="open-mobile-menu" aria-label="Buka menu" aria-controls="mobile-drawer">
                 ${ICONS.menu}
               </button>
-              <a href="/collection/" class="nav-link ${route === 'collection' ? 'is-active' : ''}">Collection</a>
+              <a href="/collection/" class="nav-link ${route === 'collection' ? 'is-active' : ''}">Koleksi</a>
               <a href="/scent-finder/" class="nav-link ${route === 'scent-finder' ? 'is-active' : ''}">Scent Finder</a>
-              <a href="/about/" class="nav-link ${route === 'about' ? 'is-active' : ''}">About</a>
             </nav>
 
             <a href="/" class="brand-wordmark brand-logo-link" aria-label="ZAELZO Home">
@@ -95,20 +124,20 @@ window.ZAELZO_UI = (function () {
                 alt="ZAELZO"
                 id="header-brand-logo"
                 class="brand-logo-img"
-                style="max-height:26px;width:auto;display:block;object-fit:contain;"
+                width="900" height="183"
               />
             </a>
 
             <div class="nav-right">
-              <button class="header-icon-btn" id="open-search-btn" aria-label="Search fragrances">
+              <button class="header-icon-btn" id="open-search-btn" aria-label="Cari parfum" aria-controls="search-overlay">
                 ${ICONS.search}
                 <span class="icon-label">Search</span>
               </button>
-              <a href="${user ? '/account/' : '/login/'}" class="header-icon-btn" id="header-auth-link" aria-label="Account">
+              <a href="${user ? '/account/' : '/login/'}" class="header-icon-btn" id="header-auth-link" aria-label="Akun">
                 ${ICONS.user}
-                <span class="icon-label" id="header-auth-label">${user ? user.name.split(' ')[0] : 'Login'}</span>
+                <span class="icon-label" id="header-auth-label">Akun</span>
               </a>
-              <button class="header-icon-btn" id="open-cart-btn" aria-label="Shopping bag">
+              <button class="header-icon-btn" id="open-cart-btn" aria-label="Keranjang" aria-controls="cart-drawer">
                 ${ICONS.bag}
                 <span class="icon-label">Bag</span>
                 <span class="cart-badge" id="header-cart-badge" data-count="0">0</span>
@@ -131,15 +160,15 @@ window.ZAELZO_UI = (function () {
                   <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="footer-wordmark-img" />
                 </a>
                 <p class="footer-brand-desc">
-                  Indonesian fine perfumery crafted in small calibrated batches. High-concentration Extrait de Parfum sculpted for enduring presence.
+                  Rumah parfum Indonesia. Setiap Extrait de Parfum kami racik dalam jumlah kecil dan kami matangkan selama enam minggu.
                 </p>
               </div>
 
               <div>
-                <h3 class="footer-col-title">Shop</h3>
+                <h3 class="footer-col-title">Koleksi</h3>
                 <ul class="footer-links">
-                  <li><a href="/collection/">All Fragrances</a></li>
-                  <li><a href="/collection/?category=Discovery+%26+Bundles">Kotak Penjelajah &amp; Bundles</a></li>
+                  <li><a href="/collection/">Semua parfum</a></li>
+                  <li><a href="/collection/?category=Discovery+%26+Bundles">Kotak Penjelajah &amp; Paket</a></li>
                   <li><a href="/collection/?gender=For+Her">For Her</a></li>
                   <li><a href="/collection/?gender=For+Him">For Him</a></li>
                   <li><a href="/scent-finder/">Scent Advisor</a></li>
@@ -147,25 +176,20 @@ window.ZAELZO_UI = (function () {
               </div>
 
               <div>
-                <h3 class="footer-col-title">Client Care</h3>
+                <h3 class="footer-col-title">Layanan</h3>
                 <ul class="footer-links">
-                  <li><a href="/about/">Our Story &amp; Craft</a></li>
-                  <li><a href="/cart/">Shopping Bag</a></li>
-                  <li><a href="/login/">ZAELZO Club Account</a></li>
-                  <li><a href="/about/#boutiques">Official Stores</a></li>
-                  <li><a href="/about/#authenticity">BPOM &amp; Authenticity</a></li>
+                  <li><a href="/about/">Tentang ZAELZO</a></li>
+                  <li><a href="/cart/">Keranjang</a></li>
+                  <li><a href="/login/">Akun ZAELZO</a></li>
+                  <li><a href="/about/#boutiques">Toko resmi</a></li>
+                  <li><a href="/about/#authenticity">BPOM &amp; Keaslian</a></li>
                 </ul>
               </div>
 
               <div>
-                <h3 class="footer-col-title">Private List</h3>
-                <p class="footer-newsletter-text">
-                  Receive private invitations to numbered releases, complimentary samples, and seasonal launches.
-                </p>
-                <form class="footer-newsletter-form" id="footer-newsletter-form">
-                  <input type="email" required placeholder="Your email address" aria-label="Email address" />
-                  <button type="submit">Join</button>
-                </form>
+                <h3 class="footer-col-title">Keistimewaan</h3>
+                <p class="footer-newsletter-text">Gunakan kode <strong>ZAELZO15</strong> untuk potongan 15%. Pilih satu vial 2 ml gratis untuk setiap pesanan.</p>
+                <a class="link-underline" href="/#bundle-builder">Rangkai Trio</a>
               </div>
             </div>
 
@@ -188,6 +212,10 @@ window.ZAELZO_UI = (function () {
       window.__zaelzoSessionSynced = true;
       window.ZAELZO_STORE.syncSession().then(syncGlobalCounters);
     }
+    window.ZAELZO_CATALOG.onCatalogUpdate(() => {
+      if (activeOverlay?.id === 'cart-drawer') renderCartDrawer();
+      if (activeOverlay?.id === 'search-overlay') renderSearchResults(document.getElementById('global-search-input').value);
+    });
     window.ZAELZO_STORE.subscribe(() => {
       syncGlobalCounters();
       renderCartDrawer();
@@ -202,22 +230,22 @@ window.ZAELZO_UI = (function () {
     div.innerHTML = `
       <div class="global-backdrop" id="global-backdrop"></div>
 
-      <!-- Mobile Navigation Drawer -->
-      <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+      <!-- Menu utama Drawer -->
+      <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu utama">
         <div class="drawer-header">
           <a href="/" class="drawer-brand-lockup" aria-label="ZAELZO Home">
             <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="drawer-wordmark-img" style="height:17px;max-height:18px;width:auto;display:block;object-fit:contain;" />
           </a>
-          <button class="drawer-close-btn" data-close-overlay aria-label="Close menu">${ICONS.close}</button>
+          <button class="drawer-close-btn" data-close-overlay aria-label="Tutup menu">${ICONS.close}</button>
         </div>
         <nav class="mobile-nav-list">
-          <a href="/" class="mobile-nav-link"><span>Home</span>${ICONS.arrow}</a>
-          <a href="/collection/" class="mobile-nav-link"><span>Collection</span>${ICONS.arrow}</a>
+          <a href="/" class="mobile-nav-link"><span>Beranda</span>${ICONS.arrow}</a>
+          <a href="/collection/" class="mobile-nav-link"><span>Koleksi</span>${ICONS.arrow}</a>
           <a href="/scent-finder/" class="mobile-nav-link"><span>Scent Finder</span>${ICONS.arrow}</a>
           <a href="/collection/?category=Discovery+%26+Bundles" class="mobile-nav-link"><span>Discovery &amp; Bundles</span>${ICONS.arrow}</a>
-          <a href="/about/" class="mobile-nav-link"><span>About ZAELZO</span>${ICONS.arrow}</a>
-          <a href="/cart/" class="mobile-nav-link"><span>Shopping Bag</span>${ICONS.arrow}</a>
-          <a href="/login/" class="mobile-nav-link" id="mobile-auth-link"><span>Account / Login</span>${ICONS.arrow}</a>
+          <a href="/about/" class="mobile-nav-link"><span>Tentang ZAELZO</span>${ICONS.arrow}</a>
+          <a href="/cart/" class="mobile-nav-link"><span>Keranjang</span>${ICONS.arrow}</a>
+          <a href="/login/" class="mobile-nav-link" id="mobile-auth-link"><span>Akun / Masuk</span>${ICONS.arrow}</a>
         </nav>
         <div class="mobile-nav-footer">
           <div class="mobile-social-row">
@@ -232,8 +260,8 @@ window.ZAELZO_UI = (function () {
         <div class="container search-overlay-inner">
           <div class="search-input-row">
             ${ICONS.search}
-            <input type="search" id="global-search-input" placeholder="Cari varian atau aroma (Cinta Pertama, Melati Kedaton, Cerita Popcorn, Oud)..." autocomplete="off" />
-            <button class="drawer-close-btn" data-close-overlay aria-label="Close search">${ICONS.close}</button>
+            <input type="search" id="global-search-input" aria-label="Cari nama parfum atau aroma" placeholder="Cari nama parfum atau aroma" autocomplete="off" />
+            <button class="drawer-close-btn" data-close-overlay aria-label="Tutup pencarian">${ICONS.close}</button>
           </div>
           <div class="search-quick-tags">
             <button class="search-tag-btn" data-search-term="Cinta Pertama">Cinta Pertama</button>
@@ -250,8 +278,8 @@ window.ZAELZO_UI = (function () {
       <!-- Slide-Out Shopping Bag Drawer -->
       <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Bag">
         <div class="cart-drawer-header">
-          <h2>Your Bag (<span id="drawer-cart-count">0</span>)</h2>
-          <button class="drawer-close-btn" data-close-overlay aria-label="Close bag">${ICONS.close}</button>
+          <h2>Keranjang (<span id="drawer-cart-count">0</span>)</h2>
+          <button class="drawer-close-btn" data-close-overlay aria-label="Tutup keranjang">${ICONS.close}</button>
         </div>
         <div class="cart-perk-bar">
           <div class="cart-perk-text">
@@ -262,26 +290,34 @@ window.ZAELZO_UI = (function () {
         </div>
         <div class="cart-drawer-body" id="cart-drawer-body"></div>
         <div class="cart-drawer-footer" id="cart-drawer-footer">
+          <div class="drawer-discount" id="drawer-discount" hidden></div>
           <div class="drawer-subtotal-row">
             <span class="drawer-subtotal-label">Subtotal</span>
             <span class="drawer-subtotal-val" id="drawer-subtotal-val">Rp 0</span>
           </div>
-          <p class="drawer-note">Complimentary 2ML Discovery Vial &amp; tax included. Shipping calculated at checkout.</p>
+          <p class="drawer-note">Pilih vial gratis di keranjang. Ongkir dihitung saat checkout.</p>
           <div class="drawer-actions">
-            <a href="/cart/" class="btn btn-outline btn-sm">View Bag</a>
+            <a href="/cart/" class="btn btn-outline btn-sm">Keranjang</a>
             <a href="/checkout/" class="btn btn-primary btn-sm">Checkout</a>
           </div>
         </div>
       </aside>
 
       <!-- Quick Choose Options Modal -->
-      <div class="quick-modal" id="quick-modal" role="dialog" aria-modal="true" aria-label="Choose Fragrance Options"></div>
+      <div class="quick-modal" id="quick-modal" role="dialog" aria-label="Choose Fragrance Options"></div>
     `;
     document.body.appendChild(div);
   }
 
+  let activeOverlay, restoreFocus;
   function closeAllOverlays() {
     document.body.classList.remove('no-scroll');
+    if (activeOverlay) {
+      activeOverlay.removeAttribute('aria-modal');
+      activeOverlay = null;
+      restoreFocus?.focus({ preventScroll: true });
+      restoreFocus = null;
+    }
     document.getElementById('global-backdrop')?.classList.remove('is-open');
     document.getElementById('mobile-drawer')?.classList.remove('is-open');
     document.getElementById('search-overlay')?.classList.remove('is-open');
@@ -294,7 +330,13 @@ window.ZAELZO_UI = (function () {
     closeAllOverlays();
     document.body.classList.add('no-scroll');
     document.getElementById('global-backdrop')?.classList.add('is-open');
-    document.getElementById(id)?.classList.add('is-open');
+    activeOverlay = document.getElementById(id);
+    restoreFocus = document.activeElement;
+    activeOverlay.setAttribute('role', 'dialog');
+    activeOverlay.setAttribute('aria-modal', 'true');
+    activeOverlay.classList.add('is-open');
+    const entry = activeOverlay.querySelector('input[type=search], [data-close-overlay]');
+    entry?.focus({ preventScroll: true });
   }
 
   function openCartDrawer() {
@@ -303,9 +345,8 @@ window.ZAELZO_UI = (function () {
   }
 
   function openSearchOverlay() {
-    renderSearchResults('');
+    renderSearchResults(document.getElementById('global-search-input').value);
     openOverlay('search-overlay');
-    setTimeout(() => document.getElementById('global-search-input')?.focus(), 180);
   }
 
   function openQuickModal(productId) {
@@ -320,7 +361,7 @@ window.ZAELZO_UI = (function () {
       modal.innerHTML = `
         <div class="quick-modal-grid">
           <div class="quick-modal-media ${product.isCoverImage ? 'media-cover' : ''}">
-            <img src="${product.image}" alt="${product.name}" />
+            <img src="${catalogImage(product.image)}" alt="${product.name}" />
           </div>
           <div class="quick-modal-content">
             <button class="quick-modal-close" data-close-overlay aria-label="Close">${ICONS.close}</button>
@@ -337,7 +378,7 @@ window.ZAELZO_UI = (function () {
               ${selOut ? `<span class="badge badge--soldout">Stok Habis</span>` : ''}
             </div>
             <div>
-              <p class="eyebrow eyebrow--muted" style="margin-bottom:0.55rem;">Select Size</p>
+              <p class="eyebrow eyebrow--muted" style="margin-bottom:0.55rem;">Pilih ukuran</p>
               <div class="variant-selector-grid" style="grid-template-columns:repeat(2,1fr);">
                 ${product.variants
                   .map((v) => {
@@ -354,9 +395,9 @@ window.ZAELZO_UI = (function () {
             </div>
             <div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.5rem;">
               <button type="button" class="btn btn-primary btn-full" id="qm-add-btn" ${selOut ? 'disabled' : ''}>
-                <span>${selOut ? 'Stok Habis' : `Add to Bag — ${window.ZAELZO_CATALOG.formatIDRHTML(selectedVariant.price)}`}</span>
+                <span>${selOut ? 'Stok Habis' : `Tambahkan · ${window.ZAELZO_CATALOG.formatIDRHTML(selectedVariant.price)}`}</span>
               </button>
-              <a href="/product/?slug=${product.slug}" class="btn btn-outline btn-full btn-sm">View Full Olfactory Profile</a>
+              <a href="/product/?slug=${product.slug}" class="btn btn-outline btn-full btn-sm">Lihat detail parfum</a>
             </div>
           </div>
         </div>
@@ -371,6 +412,7 @@ window.ZAELZO_UI = (function () {
           if (found) {
             selectedVariant = found;
             render();
+            modal.querySelector('.is-selected')?.focus({ preventScroll: true });
           }
         })
       );
@@ -379,7 +421,7 @@ window.ZAELZO_UI = (function () {
         if (res) {
           closeAllOverlays();
           openCartDrawer();
-          toast(`${product.name} (${selectedVariant.size}) ditambahkan ke bag.`);
+          toast(`${product.name} (${selectedVariant.size}) ditambahkan ke keranjang.`);
         }
       });
     }
@@ -412,7 +454,10 @@ window.ZAELZO_UI = (function () {
     }).slice(0, 8);
 
     if (!matches.length) {
-      container.innerHTML = `<p style="grid-column:1/-1;color:var(--ink-muted);padding-block:1rem;">Tidak ada parfum yang cocok untuk "${query}". Coba kata kunci: Oud, Rose, Amber, Fresh, atau Citrus.</p>`;
+      const message = document.createElement('p');
+      message.className = 'search-empty';
+      message.textContent = `Tidak ada parfum yang cocok untuk “${query}”. Coba cari gaharu, melati, atau jeruk.`;
+      container.replaceChildren(message);
       return;
     }
 
@@ -421,7 +466,7 @@ window.ZAELZO_UI = (function () {
         const def = window.ZAELZO_CATALOG.getDefaultVariant(p);
         return `
           <a href="/product/?slug=${p.slug}" class="search-result-card">
-            <img src="${p.image}" alt="${p.name}" />
+            <img src="${catalogImage(p.image)}" alt="${p.name}" />
             <div class="search-result-info">
               <h4>${p.name}</h4>
               <p>${p.scentFamily} · ${window.ZAELZO_CATALOG.formatIDRHTML(def.price)}</p>
@@ -453,25 +498,29 @@ window.ZAELZO_UI = (function () {
     if (pctEl) pctEl.textContent = pct + '%';
     if (msg) {
       if (subtotal >= threshold) {
-        msg.textContent = 'Unlocked: Free Express Shipping + Complimentary 2ML Vial';
+        msg.textContent = 'Gratis ongkir dan satu vial 2 ml';
       } else {
         const rem = threshold - subtotal;
-        msg.innerHTML = `Tambah ${window.ZAELZO_CATALOG.formatIDRHTML(rem)} lagi untuk Free Express Shipping`;
+        msg.innerHTML = `Tambah ${window.ZAELZO_CATALOG.formatIDRHTML(rem)} lagi untuk gratis ongkir`;
       }
     }
 
     const subEl = document.getElementById('drawer-subtotal-val');
-    if (subEl) subEl.textContent = window.ZAELZO_CATALOG.formatIDR(subtotal);
+    const discount = window.ZAELZO_STORE.getDiscountAmount(subtotal);
+    const discountLine = document.getElementById('drawer-discount');
+    discountLine.hidden = !discount;
+    discountLine.textContent = discount ? `Diskon ${window.ZAELZO_STORE.getPromo().code} −${window.ZAELZO_CATALOG.formatIDR(discount)}` : '';
+    if (subEl) subEl.textContent = window.ZAELZO_CATALOG.formatIDR(subtotal - discount);
 
     if (!items.length) {
       if (footer) footer.style.display = 'none';
       body.innerHTML = `
         <div class="cart-empty-state">
-          <span class="eyebrow">Shopping Bag</span>
-          <h3>Your Bag is Empty</h3>
+          <span class="eyebrow">Keranjang</span>
+          <h3>Keranjang Anda kosong</h3>
           <p>Mulai jelajahi koleksi Extrait de Parfum ZAELZO atau temukan aroma khas Anda lewat Scent Advisor.</p>
-          <a href="/collection/" class="btn btn-primary btn-sm">Explore Collection</a>
-          <a href="/scent-finder/" class="link-underline">Take Scent Finder</a>
+          <a href="/collection/" class="btn btn-primary btn-sm">Jelajahi koleksi</a>
+          <a href="/scent-finder/" class="link-underline">Coba Scent Finder</a>
         </div>
       `;
       return;
@@ -481,10 +530,9 @@ window.ZAELZO_UI = (function () {
 
     // Pick a "Pair With" recommendation not currently in cart
     const inCartIds = new Set(items.map((i) => i.productId));
-    const upsell =
-      window.ZAELZO_CATALOG.PRODUCTS.find((p) => !inCartIds.has(p.id)) ||
-      window.ZAELZO_CATALOG.getBySlug('kotak-penjelajah');
-    const upsellVar = window.ZAELZO_CATALOG.getDefaultVariant(upsell);
+    const catalog = window.ZAELZO_CATALOG;
+    const upsell = catalog.PRODUCTS.find(p => !inCartIds.has(p.id) && !catalog.isProductSoldOut(p));
+    const upsellVar = upsell && catalog.getDefaultVariant(upsell);
 
     body.innerHTML = `
       ${items
@@ -492,12 +540,12 @@ window.ZAELZO_UI = (function () {
           (item) => `
           <div class="drawer-item">
             <a href="/product/?slug=${item.slug}" class="drawer-item-img">
-              <img src="${item.image}" alt="${item.name}" />
+              <img src="${catalogImage(item.image)}" alt="${item.name}" />
             </a>
             <div class="drawer-item-info">
               <div class="drawer-item-top">
                 <a href="/product/?slug=${item.slug}" class="drawer-item-title">${item.name}</a>
-                <button class="drawer-item-remove" data-remove-id="${item.productId}" data-remove-size="${item.size}">Remove</button>
+                <button class="drawer-item-remove" data-remove-id="${item.productId}" data-remove-size="${item.size}">Hapus</button>
               </div>
               <span class="drawer-item-variant">${item.subtitle} · ${item.size}</span>
               <div class="drawer-item-bottom">
@@ -514,17 +562,19 @@ window.ZAELZO_UI = (function () {
         )
         .join('')}
 
+      ${upsell ? `
       <div class="drawer-pair-section">
-        <p class="drawer-pair-title">Pair With · Recommended Layering</p>
+        <p class="drawer-pair-title">Aroma pendamping</p>
         <div class="drawer-pair-card">
-          <img src="${upsell.image}" alt="${upsell.name}" />
+          <img src="${catalogImage(upsell.image)}" alt="${upsell.name}" />
           <div class="drawer-pair-card-info">
             <h4>${upsell.name}</h4>
             <p>${upsellVar.size} · ${window.ZAELZO_CATALOG.formatIDRHTML(upsellVar.price)}</p>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" data-upsell-id="${upsell.id}" data-upsell-size="${upsellVar.size}">+ Add</button>
+          <button type="button" class="btn btn-outline btn-sm" data-upsell-id="${upsell.id}" data-upsell-size="${upsellVar.size}">Tambah</button>
         </div>
       </div>
+      ` : ''}
     `;
 
     body.querySelectorAll('[data-qty-id]').forEach((btn) =>
@@ -546,12 +596,12 @@ window.ZAELZO_UI = (function () {
     );
     body.querySelectorAll('[data-upsell-id]').forEach((btn) =>
       btn.addEventListener('click', () => {
-        window.ZAELZO_STORE.addToCart(
+        const added = window.ZAELZO_STORE.addToCart(
           btn.dataset.upsellId,
           btn.dataset.upsellSize,
           1
         );
-        toast(`${upsell.name} ditambahkan untuk layering.`);
+        if (added) toast(`${upsell.name} ditambahkan untuk layering.`);
       })
     );
   }
@@ -562,6 +612,7 @@ window.ZAELZO_UI = (function () {
     if (badge) {
       badge.textContent = count;
       badge.setAttribute('data-count', String(count));
+      badge.parentElement.setAttribute('aria-label', `Keranjang, ${count} item`);
     }
     const user = window.ZAELZO_STORE.getUser();
     const authLink = document.getElementById('header-auth-link');
@@ -572,7 +623,7 @@ window.ZAELZO_UI = (function () {
     if (mobileAuth) {
       mobileAuth.setAttribute('href', user ? '/account/' : '/login/');
       const sp = mobileAuth.querySelector('span');
-      if (sp) sp.textContent = user ? `Account (${user.name.split(' ')[0]})` : 'Account / Login';
+      if (sp) sp.textContent = user ? `Account (${user.name.split(' ')[0]})` : 'Akun / Masuk';
     }
   }
 
@@ -603,47 +654,19 @@ window.ZAELZO_UI = (function () {
       })
     );
 
-    document.getElementById('footer-newsletter-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      e.target.reset();
-      toast('Selamat datang di ZAELZO Private List. Kode sambutan: ZAELZO15');
-    });
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeAllOverlays();
+      if (e.key !== 'Tab' || !activeOverlay) return;
+      const controls = [...activeOverlay.querySelectorAll('a[href], button:enabled, input:enabled, select:enabled, textarea:enabled')]
+        .filter(el => el.getClientRects().length);
+      if (!controls.length) return;
+      const first = controls[0], last = controls[controls.length - 1];
+      if (!activeOverlay.contains(document.activeElement) ||
+          document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     });
-
-    /* Prevent pinch zoom & double-tap zoom on mobile touch devices */
-    if (!window.__zaelzoZoomLocked) {
-      window.__zaelzoZoomLocked = true;
-      ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
-        document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
-      });
-      document.addEventListener(
-        'touchmove',
-        (e) => {
-          if (e.touches && e.touches.length > 1) {
-            e.preventDefault();
-          }
-        },
-        { passive: false }
-      );
-      let lastTouchEnd = 0;
-      document.addEventListener(
-        'touchend',
-        (e) => {
-          const now = Date.now();
-          if (now - lastTouchEnd <= 280) {
-            const tag = (e.target && e.target.tagName) || '';
-            if (!['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(tag)) {
-              e.preventDefault();
-            }
-          }
-          lastTouchEnd = now;
-        },
-        { passive: false }
-      );
-    }
 
     const header = document.getElementById('site-header');
     if (header) {
@@ -662,7 +685,7 @@ window.ZAELZO_UI = (function () {
           let isLight = false;
           if (lightTrigger) {
             const rect = lightTrigger.getBoundingClientRect();
-            isLight = rect.top <= 72;
+            isLight = rect.top <= header.offsetHeight;
             header.classList.toggle('is-light-surface', isLight);
           }
           const brandImg = document.getElementById('header-brand-logo');
@@ -730,11 +753,11 @@ window.ZAELZO_UI = (function () {
             ${!allSoldOut && product.badge ? `<span class="badge ${badgeClass}">${product.badge}</span>` : ''}
             ${!allSoldOut && discountPct > 0 && product.badgeType !== 'sale' ? `<span class="badge badge--light">-${discountPct}%</span>` : ''}
           </div>
-          <button type="button" class="wishlist-btn ${wish ? 'is-active' : ''}" data-wishlist-id="${product.id}" aria-label="Save to wishlist" aria-pressed="${wish}">
+          <button type="button" class="wishlist-btn ${wish ? 'is-active' : ''}" data-wishlist-id="${product.id}" aria-label="Simpan ke favorit" aria-pressed="${wish}">
             ${ICONS.heart}
           </button>
           <a href="/product/?slug=${product.slug}" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">
-            <img src="${product.image}" alt="${product.name} — ${product.subtitle}" loading="lazy" />
+            <img src="${catalogImage(product.image)}" alt="${product.name} — ${product.subtitle}" loading="lazy" />
           </a>
 
           <div class="product-card-quickbar">
@@ -743,7 +766,7 @@ window.ZAELZO_UI = (function () {
                 .map((v) => {
                   const vOut = window.ZAELZO_CATALOG.isVariantOutOfStock(product, v);
                   return `
-                  <button type="button" class="quick-size-btn ${v.size === def.size ? 'is-selected' : ''} ${vOut ? 'is-sold-out' : ''}" data-card-size="${v.size}" data-card-price="${v.price}" data-card-compare="${v.compareAt || ''}" data-card-soldout="${vOut ? '1' : '0'}">
+                  <button type="button" class="quick-size-btn ${v.size === def.size ? 'is-selected' : ''} ${vOut ? 'is-sold-out' : ''}" aria-pressed="${v.size === def.size}" data-card-size="${v.size}" data-card-price="${v.price}" data-card-compare="${v.compareAt || ''}" data-card-soldout="${vOut ? '1' : '0'}">
                     ${v.size.replace(' Vial', '').replace(' Coffret', '').replace(' Collector Vault', '')}
                   </button>
                 `;
@@ -751,7 +774,7 @@ window.ZAELZO_UI = (function () {
                 .join('')}
             </div>
             <button type="button" class="quick-add-btn" data-quick-add="${product.id}" data-selected-size="${def.size}" ${defSoldOut ? 'disabled' : ''}>
-              ${defSoldOut ? 'Stok Habis' : `Quick Add · ${window.ZAELZO_CATALOG.formatIDRHTML(def.price)}`}
+              ${defSoldOut ? 'Stok Habis' : `Tambah · ${window.ZAELZO_CATALOG.formatIDRHTML(def.price)}`}
             </button>
           </div>
         </div>
@@ -775,12 +798,12 @@ window.ZAELZO_UI = (function () {
                   : `<span class="price-compare" data-display-compare style="display:none"></span>`
               }
             </div>
-            <span style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:${allSoldOut ? 'var(--status-error)' : 'var(--ink-subtle)'};">${allSoldOut ? 'Stok Habis' : def.size}</span>
+            <span data-display-size>${allSoldOut ? 'Stok Habis' : def.size}</span>
           </div>
 
           <div class="product-card-mobile-cta">
-            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-mobile-quick-add="${product.id}" data-size="${def.size}" ${defSoldOut ? 'disabled' : ''}>${defSoldOut ? 'Stok Habis' : 'Add'}</button>
-            <button type="button" class="btn btn-outline btn-sm" data-open-quick-modal="${product.id}">Options</button>
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-mobile-quick-add="${product.id}" data-size="${def.size}" ${defSoldOut ? 'disabled' : ''}>${defSoldOut ? 'Stok Habis' : 'Tambah'}</button>
+            <button type="button" class="btn btn-outline btn-sm" data-open-quick-modal="${product.id}">Ukuran</button>
           </div>
         </div>
       </article>
@@ -797,17 +820,24 @@ window.ZAELZO_UI = (function () {
       card.querySelectorAll('[data-card-size]').forEach((sizeBtn) => {
         sizeBtn.addEventListener('click', (e) => {
           e.preventDefault();
-          card.querySelectorAll('[data-card-size]').forEach((b) => b.classList.remove('is-selected'));
-          sizeBtn.classList.add('is-selected');
+          card.querySelectorAll('[data-card-size]').forEach(b => {
+            b.classList.toggle('is-selected', b === sizeBtn);
+            b.setAttribute('aria-pressed', b === sizeBtn);
+          });
           const price = Number(sizeBtn.dataset.cardPrice);
           const comp = Number(sizeBtn.dataset.cardCompare || 0);
           const isOut = sizeBtn.dataset.cardSoldout === '1';
+          card.querySelector('[data-display-size]').textContent = isOut ? 'Stok Habis' : sizeBtn.dataset.cardSize;
+          const mobileAdd = card.querySelector('[data-mobile-quick-add]');
+          mobileAdd.dataset.size = sizeBtn.dataset.cardSize;
+          mobileAdd.disabled = isOut;
+          mobileAdd.textContent = isOut ? 'Stok Habis' : 'Tambah';
           if (quickBtn) {
             quickBtn.dataset.selectedSize = sizeBtn.dataset.cardSize;
             quickBtn.disabled = isOut;
             quickBtn.innerHTML = isOut
               ? 'Stok Habis'
-              : `Quick Add · ${window.ZAELZO_CATALOG.formatIDRHTML(price)}`;
+              : `Tambah · ${window.ZAELZO_CATALOG.formatIDRHTML(price)}`;
           }
           if (priceEl) priceEl.textContent = window.ZAELZO_CATALOG.formatIDR(price);
           if (compEl) {
@@ -826,7 +856,7 @@ window.ZAELZO_UI = (function () {
         const res = window.ZAELZO_STORE.addToCart(prodId, size, 1);
         if (res) {
           openCartDrawer();
-          toast(`${res.product.name} (${size}) ditambahkan ke Shopping Bag.`);
+          toast(`${res.product.name} (${size}) ditambahkan ke keranjang.`);
         }
       });
 
@@ -835,7 +865,7 @@ window.ZAELZO_UI = (function () {
         const res = window.ZAELZO_STORE.addToCart(prodId, btn.dataset.size, 1);
         if (res) {
           openCartDrawer();
-          toast(`${res.product.name} (${btn.dataset.size}) ditambahkan ke Shopping Bag.`);
+          toast(`${res.product.name} (${btn.dataset.size}) ditambahkan ke keranjang.`);
         }
       });
 
@@ -855,6 +885,8 @@ window.ZAELZO_UI = (function () {
   return {
     SOCIAL,
     ICONS,
+    catalogImage,
+    bindCarousel,
     mountShell,
     openCartDrawer,
     openSearchOverlay,
