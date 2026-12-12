@@ -3,210 +3,548 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ZAELZO — House of Perfume | Indonesian Fine Perfumery</title>
-  <meta name="description" content="ZAELZO House of Perfume — Koleksi Extrait de Parfum berkelas dengan konsentrasi hingga 40% fine fragrance oil. Eksplorasi katalog resmi, Scent Finder, dan Kotak Penjelajah." />
+  <title>ZAELZO — House of Perfume | Wewangian untuk Momen yang Kamu Ingat</title>
+  <meta name="description" content="ZAELZO Parfum — Rumah wewangian Indonesia dengan lima kreasi aroma unisex: Melati Kedaton, Cinta Pertama, Cerita Popcorn, Hutan Hujan Amazon, dan Tepi Pantai." />
 
   <link rel="canonical" href="https://zaelzo.biz.id/" />
   <meta property="og:site_name" content="ZAELZO — House of Perfume" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zaelzo.biz.id/" />
-  <meta property="og:title" content="ZAELZO — House of Perfume | Indonesian Fine Perfumery" />
-  <meta property="og:description" content="ZAELZO House of Perfume — Koleksi Extrait de Parfum berkelas dengan konsentrasi hingga 40% fine fragrance oil. Eksplorasi katalog resmi, Scent Finder, dan Kotak Penjelajah." />
+  <meta property="og:title" content="ZAELZO — House of Perfume | Wewangian untuk Momen yang Kamu Ingat" />
+  <meta property="og:description" content="Lima kreasi parfum ZAELZO dalam keseimbangan cahaya dan keheningan. Jelajahi koleksi resmi dan Scent Advisor." />
   <meta property="og:image" content="https://zaelzo.biz.id/assets/campaign/melati-kedaton.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ZAELZO — House of Perfume | Indonesian Fine Perfumery" />
-  <meta name="twitter:description" content="ZAELZO House of Perfume — Koleksi Extrait de Parfum berkelas dengan konsentrasi hingga 40% fine fragrance oil. Eksplorasi katalog resmi, Scent Finder, dan Kotak Penjelajah." />
+  <meta name="twitter:title" content="ZAELZO — House of Perfume" />
+  <meta name="twitter:description" content="Lima kreasi parfum ZAELZO dalam keseimbangan cahaya dan keheningan." />
   <meta name="twitter:image" content="https://zaelzo.biz.id/assets/campaign/melati-kedaton.webp" />
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261130" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261130" />
   <link rel="shortcut icon" href="/favicon.ico?v=20261130" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261130" />
-  <meta name="theme-color" content="#080a05" />
+  <meta name="theme-color" content="#0b0a09" />
+
   <link rel="preload" as="image" href="/assets/campaign/melati-kedaton.webp" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-italic.woff2" crossorigin />
-  <link rel="stylesheet" href="/css/tokens.css?v=20261212p1" />
-  <link rel="stylesheet" href="/css/base.css?v=20261212p1" />
-  <link rel="stylesheet" href="/css/home.css?v=20261212p1" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans.woff2" crossorigin />
+
+  <link rel="stylesheet" href="/css/tokens.css?v=20261212p3" />
+  <link rel="stylesheet" href="/css/base.css?v=20261212p3" />
+  <link rel="stylesheet" href="/css/home.css?v=20261212p3" />
 </head>
-<body class="theme-dark-top">
-  <a class="skip-link" href="#marketplace">Lewati ke koleksi</a>
-  <div id="zaelzo-header-mount"></div>
+<body class="pear-home">
+  <!-- Shared SVG Filters & Reusable Symbols -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Pear.no-inspired organic ink-soak filter for Daylight -> Nocturnal transition -->
+      <filter id="inkf" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur id="inkf-blur" in="SourceGraphic" stdDeviation="0" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -7" result="soak" />
+        <feBlend in="SourceGraphic" in2="soak" mode="normal" />
+      </filter>
 
-  <main>
-    <section class="campaign" id="hero" data-intro data-scene aria-roledescription="karusel" aria-label="Lima aroma khas ZAELZO">
-      <div class="campaign-scenes">
-        <article class="campaign-slide" aria-label="1 dari 5">
-          <div class="campaign-media" data-depth="-6">
-            <img src="/assets/campaign/melati-kedaton.webp" width="1672" height="941"
-              alt="Melati Kedaton di antara bunga melati putih" fetchpriority="high" draggable="false" data-parallax="5" />
-          </div>
-          <div class="campaign-copy">
-            <p class="campaign-kicker" lang="fr">Extrait de Parfum</p>
-            <h1 class="campaign-title">Melati <em>Kedaton</em></h1>
-            <p class="campaign-about">Melati berembun di taman keraton, berpadu dengan lembutnya musk dan cendana putih.</p>
-            <a href="/product/?slug=melati-kedaton" class="btn btn-light campaign-detail">
-              Jelajahi aroma
-              <svg width="27" height="14" viewBox="0 0 27 14" aria-hidden="true" fill="none" stroke="currentColor">
-                <path d="M0 7H26M20 1L26 7L20 13" />
-              </svg>
-            </a>
-          </div>
-        </article>
-      </div>
-      <div class="pollen" data-depth="22" aria-hidden="true"></div>
-      <div class="pollen pollen-near" data-depth="39" aria-hidden="true"></div>
+      <!-- Authentic ZAELZO Monogram Z Path -->
+      <path id="zlz-demi-z" d="M 319,420
+        C 330,372 341,323 354,298
+        C 367,274 388,262 428,262
+        H 795 C 824,262 851,254 872.04,233
+        L 392.0144,983.04
+        C 382,999 351,1029 315.02,1044
+        L 795.02,294 H 490
+        C 407,294 365,339 319,420 Z" />
 
-      <div class="campaign-bar">
-        <div class="campaign-controls" hidden>
-          <button type="button" class="circle-btn prev" aria-label="Aroma sebelumnya">
-            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" aria-hidden="true">
-              <path d="M22 8H1M8 1L1 8L8 15" />
+      <linearGradient id="zlz-gold-grad" gradientUnits="userSpaceOnUse" x1="290" y1="210" x2="964" y2="1044">
+        <stop offset="0" stop-color="#8C6A2F" />
+        <stop offset="0.32" stop-color="#D2AD62" />
+        <stop offset="0.56" stop-color="#F2DBAB" />
+        <stop offset="0.8" stop-color="#C99E4E" />
+        <stop offset="1" stop-color="#8C6A2F" />
+      </linearGradient>
+
+      <!-- 4-Point Architectural Star -->
+      <path id="zlz-star" d="M12 0C12.7 6.8 17.2 11.3 24 12C17.2 12.7 12.7 17.2 12 24C11.3 17.2 6.8 12.7 0 12C6.8 11.3 11.3 6.8 12 0Z" />
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="/collection/">Lewati ke katalog koleksi ZAELZO</a>
+
+  <!-- ======================================================================
+       SINGLE CONTINUOUS STICKY STORYTELLING STAGE (PEAR.NO 1:1 ARCHITECTURE)
+       ====================================================================== -->
+  <main id="top">
+    <section class="stage" id="story-stage" aria-label="Kisah ZAELZO Parfum">
+      <div class="pin" id="story-pin">
+
+        <!-- LAYER 1: ATMOSPHERIC PHOTOGRAPHIC & LIGHTING STAGE -->
+        <div class="bg-stage" id="bg-stage" aria-hidden="true">
+          <div class="bg-plate is-hero" id="plate-hero">
+            <img src="/assets/campaign/melati-kedaton.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="bg-plate" id="plate-craft-1">
+            <img src="/assets/editorial/atelier-ingredients.jpg" alt="" width="1200" height="896" loading="lazy" decoding="async" />
+          </div>
+          <div class="bg-plate" id="plate-craft-2">
+            <img src="/assets/campaign/hutan-hujan-amazon.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+          </div>
+          <div class="bg-plate" id="plate-craft-3">
+            <img src="/assets/campaign/cinta-pertama.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+          </div>
+          <div class="bg-paper" id="plate-paper">
+            <img src="/assets/editorial/editorial-marble.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+          </div>
+          <div class="bg-plate" id="plate-night">
+            <img src="/assets/campaign/cerita-popcorn.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" />
+          </div>
+          <div class="bg-orbit-aura" id="plate-orbit-aura"></div>
+          <div class="bg-celestial" id="plate-celestial">
+            <div class="celestial-clouds"></div>
+            <img src="/assets/campaign/tepi-pantai.webp" alt="" width="1672" height="941" loading="lazy" decoding="async" class="celestial-horizon" />
+          </div>
+          <div class="bg-scrim" id="bg-scrim"></div>
+          <div class="grain-veil"></div>
+        </div>
+
+        <!-- LAYER 2: 2D VECTOR CONSTELLATION & STARDUST CANVAS -->
+        <canvas class="lines" id="story-lines" aria-hidden="true"></canvas>
+
+        <!-- LAYER 3: ARCHITECTURAL BLUEPRINT HUD (.ov) -->
+        <div class="ov" id="story-ov">
+          <!-- Animated 1px Architectural Grid Rules & 4-Point Stars -->
+          <div class="grid-hud" aria-hidden="true">
+            <span class="gv gv-1"></span>
+            <span class="gv gv-2"></span>
+            <span class="gh gh-1"></span>
+            <span class="gh gh-2"></span>
+            <svg class="gx gx-1" viewBox="0 0 24 24"><use href="#zlz-star" /></svg>
+            <svg class="gx gx-2" viewBox="0 0 24 24"><use href="#zlz-star" /></svg>
+            <svg class="gx gx-3" viewBox="0 0 24 24"><use href="#zlz-star" /></svg>
+            <svg class="gx gx-4" viewBox="0 0 24 24"><use href="#zlz-star" /></svg>
+          </div>
+
+          <!-- Top-Left Self-Drawing Authentic ZAELZO Monogram Mark -->
+          <a href="#top" class="mark" id="brand-mark-btn" aria-label="ZAELZO Parfum — Kembali ke atas">
+            <svg viewBox="250 180 754 894" aria-hidden="true">
+              <use class="mark-stroke" href="#zlz-demi-z" pathLength="1" />
+              <use class="mark-stroke mark-stroke-2" href="#zlz-demi-z" transform="rotate(180 627 627)" pathLength="1" />
+              <g class="mark-fill">
+                <use href="#zlz-demi-z" />
+                <use href="#zlz-demi-z" transform="rotate(180 627 627)" />
+              </g>
             </svg>
+            <span class="mark-word">ZAELZO</span>
+          </a>
+
+          <!-- Signature 2x2 Square-Dot Menu Button -->
+          <button type="button" class="menu" id="pear-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="pear-menu-sheet">
+            <span class="menu-dots" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            <span class="menu-label">Menu</span>
           </button>
-          <button type="button" class="circle-btn next" aria-label="Aroma berikutnya">
-            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" aria-hidden="true">
-              <path d="M0 8H21M14 1L21 8L14 15" />
-            </svg>
-          </button>
-          <div class="campaign-progress" aria-hidden="true">
-            <span id="current-number">01</span><span class="track"></span><span>05</span>
-          </div>
-          <span class="sr-only" role="status" id="campaign-announcement"></span>
-        </div>
-        <a class="scroll-cue" href="#marketplace" aria-label="Gulir ke koleksi">
-          <span>Gulir</span>
-          <svg width="14" height="25" viewBox="0 0 14 25" fill="none" stroke="currentColor" aria-hidden="true">
-            <path d="M7 0V24M1 18L7 24L13 18" />
-          </svg>
-        </a>
-        <a class="film-start" href="/assets/video/zaelzo-campaign.mp4" aria-label="Putar film ZAELZO">
-          <span class="circle-btn"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
-            <path d="M3 2L13 8L3 14Z" />
-          </svg></span>
-          <span>Putar film</span>
-        </a>
-      </div>
-      <noscript><a class="no-js-collection" href="/collection/">Koleksi ZAELZO</a></noscript>
-    </section>
 
-    <dialog class="screening" aria-label="Film kampanye ZAELZO" id="campaign-film">
-      <button type="button" class="circle-btn film-close" aria-label="Tutup film" autofocus>
-        <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17" /></svg>
-      </button>
-      <video id="campaign-video" controls playsinline preload="none" poster="/assets/editorial/hero-campaign.jpg" aria-label="Koleksi ZAELZO dalam film pendek dengan musik instrumental">
-        <source src="/assets/video/zaelzo-campaign.mp4" type="video/mp4" />
-        <source src="/assets/video/zaelzo-campaign.webm" type="video/webm" />
-      </video>
-    </dialog>
-
-    <div id="light-surface-start"></div>
-    <section class="storefront" id="marketplace" aria-labelledby="collection-heading">
-      <div class="container">
-        <div class="section-intro" data-reveal>
-          <span class="eyebrow">ZAELZO House of Perfume</span>
-          <h2 class="section-heading" id="collection-heading">Koleksi <em>Parfum</em></h2>
-        </div>
-        <div id="scent-family-tabs" class="families" role="group" aria-label="Saring koleksi" hidden>
-          <button data-family-filter="All" aria-pressed="true">Semua</button>
-          <button data-family-filter="Floral" aria-pressed="false">Floral</button>
-          <button data-family-filter="Feminine" aria-pressed="false">Feminine</button>
-          <button data-family-filter="Gourmand" aria-pressed="false">Gourmand</button>
-          <button data-family-filter="Woody" aria-pressed="false">Woody &amp; Oud</button>
-          <button data-family-filter="Fresh" aria-pressed="false">Fresh &amp; Aquatic</button>
-          <button data-family-filter="For Her" aria-pressed="false">For Her</button>
-          <button data-family-filter="For Him" aria-pressed="false">For Him</button>
-          <button data-family-filter="Bundles" aria-pressed="false">Set &amp; Duo</button>
-        </div>
-        <p class="sr-only" role="status" id="selection-size"></p>
-        <div class="marketplace-grid" id="home-marketplace-grid"></div>
-        <a href="/collection/" class="link-underline">Lihat seluruh koleksi</a>
-      </div>
-    </section>
-    <section class="atelier" aria-labelledby="atelier-heading">
-      <div class="atelier-media" data-curtain>
-        <img src="/assets/editorial/atelier-ingredients.jpg" loading="lazy" width="1200" height="896"
-          alt="Gaharu, jeruk nipis, kelopak mawar dan resin di meja peracik ZAELZO" data-parallax="9" />
-      </div>
-      <div class="atelier-copy" data-reveal>
-        <span class="eyebrow">Di balik ZAELZO</span>
-        <h2 class="section-heading" id="atelier-heading">Enam minggu, <em>satu aroma.</em></h2>
-        <p>Di meja racik kami, melati bertemu cendana dan gaharu berpadu dengan nilam Sumatra. Setiap racikan kami diamkan dalam suhu dingin selama enam minggu agar aroma pembuka, inti, dan dasarnya menyatu.</p>
-        <a class="link-underline" href="/about/">Cerita kami</a>
-      </div>
-    </section>
-
-    <section class="trio" id="bundle-builder" aria-labelledby="trio-title">
-      <div class="container trio-inner">
-        <img class="trio-photo" data-curtain src="/assets/editorial/campaign-lineup.jpg"
-          width="1920" height="1080" loading="lazy" decoding="async"
-          alt="Lima parfum ZAELZO berjajar di atas marmer hitam." />
-        <div class="trio-panel">
-          <p class="eyebrow">Extrait de Parfum &nbsp;·&nbsp; 3 × 50 ml</p>
-          <h2 class="section-heading" id="trio-title">Trio <em>pilihan Anda</em></h2>
-          <p class="section-sub" id="trio-description">Pilih tiga aroma berbeda. Kode ZAELZO15 otomatis memberi potongan 15% untuk seluruh keranjang.</p>
-          <div id="trio-controls" hidden>
-            <div class="trio-choices" id="bundle-picker-list" role="group"
-              aria-label="Pilih tiga parfum" aria-describedby="trio-description"></div>
-            <div class="trio-summary" role="status" aria-atomic="true">
-              <span id="bundle-slots"></span>
-              <span id="bundle-price-label"></span>
-            </div>
-            <p class="trio-promo" hidden>Kode ZAELZO15 akan menggantikan promo yang sedang Anda pakai.</p>
-            <button type="button" class="btn btn-primary btn-full" id="bundle-add-btn" disabled>
-              Tambahkan ke keranjang
+          <!-- Top-Right Navigation & Shop CTA -->
+          <nav class="hdr" aria-label="Navigasi utama">
+            <a href="/collection/" class="hdr-link">Koleksi</a>
+            <a href="/scent-finder/" class="hdr-link">Scent Advisor</a>
+            <button type="button" class="hdr-icon" id="pear-search-btn" aria-label="Cari parfum">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="20" y1="20" x2="16.2" y2="16.2" /></svg>
             </button>
-          </div>
-          <noscript><a href="/collection/" class="link-underline">Lihat koleksi</a></noscript>
-        </div>
-      </div>
-    </section>
+            <button type="button" class="hdr-bag" id="pear-bag-btn" aria-label="Buka keranjang belanja">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+              <span class="hdr-bag-count" id="pear-bag-count">0</span>
+            </button>
+            <a href="/collection/" class="apply">
+              <span>Jelajahi Koleksi</span>
+              <span class="arw" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M8.5 3.5L13 8l-4.5 4.5" /></svg>
+              </span>
+            </a>
+          </nav>
 
-    <section class="advisor" aria-labelledby="finder-heading">
-      <div class="advisor-media" aria-hidden="true">
-        <img src="/assets/editorial/editorial-marble.jpg" alt="" width="1920" height="1080" loading="lazy" data-parallax="8" />
-      </div>
-      <div class="advisor-intro" data-reveal>
-        <span class="eyebrow">Scent Finder</span>
-        <h2 class="section-heading" id="finder-heading">Aroma apa yang <em>mewakili Anda?</em></h2>
-        <p>Jawab empat pertanyaan singkat untuk menemukan parfum yang cocok untuk Anda dan satu aroma pendampingnya.</p>
-        <a href="/scent-finder/" class="btn btn-light">Mulai kuis</a>
-      </div>
-    </section>
+          <!-- Mobile Compact Bag Trigger (shown <= 720px beside 2x2 Menu) -->
+          <button type="button" class="mobile-bag-btn" id="pear-mobile-bag-btn" aria-label="Buka keranjang belanja">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+            <span class="hdr-bag-count" id="pear-mobile-bag-count">0</span>
+          </button>
 
-    <section class="voices" aria-label="Ulasan pelanggan" hidden>
-      <div class="container-narrow" data-reveal>
-        <h2 class="eyebrow">Cerita pemakai ZAELZO</h2>
-        <div id="quotes" aria-live="polite" aria-atomic="true"></div>
-        <div class="voice-picker" role="group" aria-label="Pilih ulasan"></div>
-      </div>
-    </section>
+          <!-- Left Chapter Progress Rail (5 Ticks) -->
+          <nav class="rail" id="chapter-rail" aria-label="Bab cerita ZAELZO">
+            <button type="button" class="rail-item" data-chapter="0" data-at="0.062">
+              <span class="rail-tick"></span><em>Filosofi</em>
+            </button>
+            <button type="button" class="rail-item" data-chapter="1" data-at="0.275">
+              <span class="rail-tick"></span><em>Arsitektur</em>
+            </button>
+            <button type="button" class="rail-item" data-chapter="2" data-at="0.455">
+              <span class="rail-tick"></span><em>Dualitas</em>
+            </button>
+            <button type="button" class="rail-item" data-chapter="3" data-at="0.680">
+              <span class="rail-tick"></span><em>Lima Kreasi</em>
+            </button>
+            <button type="button" class="rail-item" data-chapter="4" data-at="0.865">
+              <span class="rail-tick"></span><em>Concierge</em>
+            </button>
+          </nav>
 
-    <section class="services" aria-label="Layanan ZAELZO">
-      <div class="container">
-        <div>
-          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M13 11h10v20H13zM15 5h6v6h-6zM13 18h10M13 25h10M27 9v8m-4-4h8" /></svg>
-          <h3>Hadiah vial 2 ml</h3><p>Pilih satu aroma di setiap pesanan.</p>
-        </div>
-        <div>
-          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 11L18 5L31 11V25L18 32L5 25ZM5 11L18 18L31 11M18 18V32M12 8L24 14V20" /></svg>
-          <h3>Gratis ongkir</h3><p>Untuk pembelian mulai Rp 150.000.</p>
-        </div>
-        <div>
-          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4Q22 8 30 9Q31 25 18 32Q5 25 6 9Q14 8 18 4ZM12 17L17 22L25 13" /></svg>
-          <h3>Keaslian terjamin</h3><a href="/about/#authenticity">Standar dan keaslian</a>
-        </div>
-      </div>
+          <!-- ================================================================
+               ACT 0 (0.0% – 4.8%): OPENING HERO
+               ================================================================ -->
+          <section class="act act-hero" id="act-hero" aria-label="Pembukaan ZAELZO">
+            <div class="hero-head">
+              <h1 class="hero-h1" data-split-lines>
+                <span class="ln"><i>ZAELZO hadir</i></span>
+                <span class="ln"><i>untuk <em>dikenang.</em></i></span>
+              </h1>
+              <p class="subhead">
+                <span class="ln"><i>Bukan sekadar aroma yang lewat, melainkan jejak yang menetap.</i></span>
+              </p>
+              <div class="hero-cta-row">
+                <a href="/collection/" class="cta">
+                  <span class="cta-base">
+                    <span>Jelajahi Koleksi</span>
+                    <svg viewBox="0 0 18 14" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h16M11 1.5L16.5 7 11 12.5" /></svg>
+                  </span>
+                  <span class="flood" aria-hidden="true">
+                    <span>Jelajahi Koleksi</span>
+                    <svg viewBox="0 0 18 14" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 7h16M11 1.5L16.5 7 11 12.5" /></svg>
+                  </span>
+                </a>
+                <button type="button" class="film-pill" id="open-film-btn" aria-label="Putar film kampanye ZAELZO">
+                  <span class="film-dot" aria-hidden="true"></span>
+                  <span>Putar Film</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-lower">
+              <span class="tag hero-tag">ZAELZO PARFUM · INDONESIA</span>
+              <p class="stand hero-stand">
+                Setiap botol ZAELZO diracik dalam keseimbangan cahaya dan keheningan — dari kesegaran melati pagi hingga kehangatan kayu dan karamel selepas senja.
+              </p>
+              <button type="button" class="scroll-hint" id="hero-scroll-btn" aria-label="Gulir untuk mulai cerita">
+                <span>Gulir</span>
+                <svg viewBox="0 0 14 22" width="12" height="19" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M7 0v20M1.5 14.5L7 20l5.5-5.5" /></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               ACT 1 (4.8% – 24.0%): FILOSOFI (3 SEQUENTIAL BEATS, CHAR-BY-CHAR)
+               ================================================================ -->
+          <section class="act act-model" id="act-model" aria-label="Filosofi ZAELZO">
+            <article class="beat-slide" data-beat="0">
+              <span class="tag beat-tag">01 · BAHAN PILIHAN</span>
+              <h2 class="beat-title">
+                <span class="ln"><i>Dimulai dari</i></span>
+                <span class="ln"><i>satu <em>ingatan.</em></i></span>
+              </h2>
+              <p class="stand beat-stand" data-char-reveal>Kami memilih bahan aromatik yang jujur — melati bersih, kelopak mawar, karamel hangat, gaharu rimba, dan angin laut pesisir.</p>
+            </article>
+
+            <article class="beat-slide" data-beat="1">
+              <span class="tag beat-tag">02 · KOMPOSISI PRESISI</span>
+              <h2 class="beat-title">
+                <span class="ln"><i>Diracik tanpa</i></span>
+                <span class="ln"><i><em>tergesa.</em></i></span>
+              </h2>
+              <p class="stand beat-stand" data-char-reveal>Bukan tentang aroma yang paling keras di ruangan, melainkan transisi pembuka, inti, dan akhir yang menyatu halus di kulit.</p>
+            </article>
+
+            <article class="beat-slide" data-beat="2">
+              <span class="tag beat-tag">03 · JEJAK UNISEX</span>
+              <h2 class="beat-title">
+                <span class="ln"><i>Milik siapa pun</i></span>
+                <span class="ln"><i>yang <em>memilihnya.</em></i></span>
+              </h2>
+              <p class="stand beat-stand" data-char-reveal>Klasik, tenang, dan bebas batas gender — cukup satu langkah terakhir sebelum Anda melangkah keluar menghadapi hari.</p>
+            </article>
+          </section>
+
+          <!-- ================================================================
+               ACT 2 (24.0% – 41.5%): ARSITEKTUR AROMA (SVG RULER 0% -> 100%)
+               ================================================================ -->
+          <section class="act act-work" id="act-work" aria-label="Arsitektur Aroma ZAELZO">
+            <!-- Left Tall Scrolling Olfactory SVG Diagram -->
+            <div class="pf-ruler-wrap" aria-hidden="true">
+              <div class="pf-in" id="pf-ruler-in">
+                <svg class="pf-svg" viewBox="0 0 640 2200" fill="none">
+                  <!-- Main vertical architectural spine -->
+                  <line x1="210" y1="40" x2="210" y2="2160" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+                  <line x1="78" y1="40" x2="78" y2="2160" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
+                  <!-- Organic olfactory wave curves cleanly to the left of text labels -->
+                  <path d="M 210 90 C 125 280, 95 480, 175 740 C 245 980, 110 1240, 170 1560 C 225 1820, 150 1980, 210 2140"
+                    stroke="#8C6A2F" stroke-opacity="0.58" stroke-width="1.4" />
+                  <path d="M 210 140 C 155 380, 195 660, 125 960 C 75 1240, 215 1540, 140 1840 C 115 1960, 165 2070, 210 2140"
+                    stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 7" />
+
+                  <!-- Milestone circles & ticks -->
+                  <g class="pf-nodes" fill="currentColor">
+                    <circle cx="210" cy="180" r="4.5" fill="#8C6A2F" />
+                    <line x1="175" y1="180" x2="460" y2="180" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+                    <text x="248" y="166" class="pf-svg-lbl">01 · TOP NOTES / PEMBUKA</text>
+                    <text x="248" y="206" class="pf-svg-sub">Leci Embun · Lemon Pesisir · Karamel</text>
+
+                    <circle cx="210" cy="1060" r="4.5" fill="#8C6A2F" />
+                    <line x1="175" y1="1060" x2="460" y2="1060" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+                    <text x="248" y="1046" class="pf-svg-lbl">02 · HEART NOTES / INTI</text>
+                    <text x="248" y="1086" class="pf-svg-sub">Melati Kedaton · Peony · Gaharu Tua</text>
+
+                    <circle cx="210" cy="1920" r="4.5" fill="#8C6A2F" />
+                    <line x1="175" y1="1920" x2="460" y2="1920" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+                    <text x="248" y="1906" class="pf-svg-lbl">03 · BASE NOTES / JEJAK AKHIR</text>
+                    <text x="248" y="1946" class="pf-svg-sub">White Musk · Cendana · Vanilla · Nilam</text>
+                  </g>
+                  <!-- Precision ruler tick marks generated dynamically by JS -->
+                  <g id="pf-ticks-group" stroke="currentColor" stroke-opacity="0.26" stroke-width="1"></g>
+                </svg>
+              </div>
+              <!-- Floating Live Progress Head Indicator -->
+              <div class="pf-head" id="pf-head">
+                <span class="pf-head-dot"></span>
+                <span class="pf-head-line"></span>
+                <span class="pf-pct" id="pf-pct">0%</span>
+                <span class="pf-phase" id="pf-phase">TOP NOTES</span>
+              </div>
+            </div>
+
+            <!-- Right Pinned Staggered Editorial Blocks -->
+            <div class="pf-fix" id="pf-fix">
+              <article class="pf-g" data-pfg="0">
+                <span class="tag">FASE 01 · TOP NOTES</span>
+                <h3>Kesan pertama dalam hitungan detik.</h3>
+                <p>Percikan awal jeruk pesisir, leci embun, lada hitam, dan karamel hangat membuka ruang secara jernih sebelum perlahan melunak di kulit.</p>
+              </article>
+
+              <article class="pf-g" data-pfg="1">
+                <span class="tag">FASE 02 · HEART NOTES</span>
+                <h3>Jantung komposisi yang membentuk karakter.</h3>
+                <p>Kelopak Melati Kedaton, peony sutra, cemara biru, dan kayu gaharu tua mengambil alih — melahirkan kepribadian utuh setiap kreasi ZAELZO.</p>
+              </article>
+
+              <article class="pf-g" data-pfg="2">
+                <span class="tag">FASE 03 · BASE NOTES</span>
+                <h3>Gema lembut yang tinggal paling akhir.</h3>
+                <p>White musk beludru, cendana putih, vanilla Madagaskar, dan nilam Sumatra menjaga keintiman aroma agar tetap hangat hingga penghujung hari.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               ACT 3 (41.5% – 61.5%): DUALITAS (HORIZON WIPE + INK-SOAK FILTER)
+               ================================================================ -->
+          <section class="act act-fin" id="act-fin" aria-label="Dualitas Siang dan Malam ZAELZO">
+            <!-- Act 0: Sunlit Ivory Daylight -->
+            <div class="fin-g fin-light" id="fin-0" data-f="0">
+              <div class="fin-soak" id="fin-soak-0">
+                <div class="fin-top">
+                  <span class="fin-chip">IVORY &amp; GOLD · SIANG HARI</span>
+                  <h2 class="fin-h">Terang untuk pagi yang jernih.</h2>
+                </div>
+                <div class="fin-bot">
+                  <p class="fin-lead">Di bawah cahaya matahari, parfum seharusnya terasa seperti ruang bernapas — bersih, anggun, dan menenangkan.</p>
+                  <p class="fin-body">Tepi Pantai, Melati Kedaton, dan Cinta Pertama dirancang untuk menemani langkah pertama Anda: ruang kerja, perjalanan, hingga percakapan hangat di siang hari.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Act 1: Nocturnal Obsidian Gold (Inverted Horizon Wipe) -->
+            <div class="fin-g fin-dark" id="fin-1" data-f="1">
+              <div class="fin-soak" id="fin-soak-1">
+                <div class="fin-top">
+                  <span class="fin-chip">DARK &amp; GOLD · SELEPAS SENJA</span>
+                  <h2 class="fin-h">Gelap untuk malam yang menetap.</h2>
+                </div>
+                <div class="fin-bot">
+                  <p class="fin-lead">Selepas pukul enam, cahaya meredup dan aroma mengambil peran yang lebih dalam — hangat, pekat, dan memikat tanpa berlebihan.</p>
+                  <p class="fin-body">Cerita Popcorn dan Hutan Hujan Amazon merangkum kehangatan karamel serta kedalaman gaharu rimba, diciptakan untuk malam yang ingin Anda simpan lama.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               ACT 4 (61.5% – 82.0%): LIMA KREASI (3D CYLINDRICAL CAROUSEL)
+               ================================================================ -->
+          <section class="act act-orbit" id="act-orbit" aria-label="Lima Kreasi Utama ZAELZO">
+            <h2 class="sign" id="orbit-sign">Lima Kreasi</h2>
+
+            <div class="faq-stage" id="orbit-stage">
+              <div class="faq-ring" id="orbit-ring">
+                <!-- 5 Signature 3D Cards hydrated dynamically from ZAELZO_CATALOG -->
+              </div>
+            </div>
+
+            <!-- Subtle Orbit Stepper & Direct Access (super helpful on touch & desktop) -->
+            <div class="orbit-controls" id="orbit-controls">
+              <button type="button" class="orbit-nav-btn" id="orbit-prev" aria-label="Varian sebelumnya">
+                <svg viewBox="0 0 20 14" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 7H2M7.5 1.5L2 7l5.5 5.5" /></svg>
+              </button>
+              <span class="orbit-index" id="orbit-index">01 / 05 · MELATI KEDATON</span>
+              <button type="button" class="orbit-nav-btn" id="orbit-next" aria-label="Varian berikutnya">
+                <svg viewBox="0 0 20 14" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 7h17M12.5 1.5L18 7l-5.5 5.5" /></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               ACT 5 (82.0% – 93.5%): KONSTELASI & PRIVATE CONCIERGE (GLASS FORM)
+               ================================================================ -->
+          <section class="act act-cf" id="act-cf" aria-label="Private Concierge dan Private List ZAELZO">
+            <div class="cf-wrap">
+              <div class="cf-lead">
+                <span class="tag">PRIVATE CONCIERGE · SCENT LIST</span>
+                <h2 class="cf-title">Temukan aroma <em>pertama Anda.</em></h2>
+                <p class="cf-copy">Belum yakin memulai dari mana? Ceritakan suasana yang paling dekat dengan Anda, atau bergabung dengan Private List ZAELZO untuk kabar rilis dan panduan personal.</p>
+                <div class="cf-links">
+                  <a href="/scent-finder/" class="cf-alt-link">Mulai Scent Advisor →</a>
+                  <a href="/collection/" class="cf-alt-link">Buka Semua Koleksi →</a>
+                </div>
+              </div>
+
+              <div class="cf-in">
+                <div class="cf-gl" aria-hidden="true"><i></i><i></i></div>
+                <form class="cf-card" id="concierge-form" novalidate>
+                  <span class="rim" aria-hidden="true"></span>
+                  <span class="rim rim2" aria-hidden="true"></span>
+                  <div class="cf-card-inner">
+                    <div class="cf-f">
+                      <label for="cf-name">NAMA LENGKAP</label>
+                      <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Nama Anda" />
+                    </div>
+                    <div class="cf-f">
+                      <label for="cf-contact">EMAIL ATAU WHATSAPP</label>
+                      <input id="cf-contact" name="contact" type="text" required placeholder="nama@email.com atau 08xxx" />
+                    </div>
+                    <div class="cf-f">
+                      <label for="cf-mood">KESAN AROMA YANG DICARI</label>
+                      <select id="cf-mood" name="mood">
+                        <option value="floral">Melati bersih &amp; anggun (Floral)</option>
+                        <option value="romantic">Mawar lembut &amp; manis (Romantic)</option>
+                        <option value="gourmand">Karamel hangat &amp; vanilla (Gourmand)</option>
+                        <option value="woody">Gaharu gelap &amp; rimba basah (Woody &amp; Oud)</option>
+                        <option value="fresh">Angin laut &amp; jeruk pesisir (Fresh &amp; Aquatic)</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="cf-send">
+                      <span>Dapatkan Rekomendasi &amp; Gabung List</span>
+                    </button>
+                    <div class="cf-result" id="cf-result" hidden></div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               ACT 6 (93.5% – 100%): FRAMED APOTHECARY COLOPHON FOOTER (.ft)
+               ================================================================ -->
+          <footer class="act act-ft" id="act-ft" aria-label="Footer ZAELZO Parfum">
+            <div class="ft-box">
+              <svg class="ft-st ft-st-tl" viewBox="0 0 24 24" aria-hidden="true"><use href="#zlz-star" /></svg>
+              <svg class="ft-st ft-st-tr" viewBox="0 0 24 24" aria-hidden="true"><use href="#zlz-star" /></svg>
+              <svg class="ft-st ft-st-bl" viewBox="0 0 24 24" aria-hidden="true"><use href="#zlz-star" /></svg>
+              <svg class="ft-st ft-st-br" viewBox="0 0 24 24" aria-hidden="true"><use href="#zlz-star" /></svg>
+
+              <div class="ft-center">
+                <svg class="ft-mark" viewBox="250 180 754 894" aria-hidden="true">
+                  <g fill="none" stroke="url(#zlz-gold-grad)" stroke-width="14">
+                    <use href="#zlz-demi-z" />
+                    <use href="#zlz-demi-z" transform="rotate(180 627 627)" />
+                  </g>
+                </svg>
+                <img src="/assets/brand/wordmark-gold.png" alt="ZAELZO" class="ft-wordmark" />
+                <p class="ft-tagline">Wewangian untuk momen yang selalu kamu ingat.</p>
+
+                <nav class="ft-nav" aria-label="Tautan cepat toko">
+                  <a href="/collection/">Koleksi</a>
+                  <a href="/scent-finder/">Scent Advisor</a>
+                  <a href="/about/">Tentang</a>
+                  <a href="/cart/">Keranjang</a>
+                  <a href="/account/">Akun Club</a>
+                </nav>
+
+                <div class="ft-actions">
+                  <a href="/collection/" class="ft-cta-pill">Buka Katalog Lengkap →</a>
+                </div>
+              </div>
+
+              <div class="ft-colophon">
+                <span>ZAELZO PARFUM · INDONESIA</span>
+                <span class="ft-socials">
+                  <a href="https://www.instagram.com/zaelzo.parfum" target="_blank" rel="noopener noreferrer">@ZAELZO.PARFUM</a>
+                  <i>·</i>
+                  <a href="https://www.tiktok.com/@zaelzo.parfum" target="_blank" rel="noopener noreferrer">TIKTOK</a>
+                </span>
+              </div>
+            </div>
+          </footer>
+
+        </div><!-- /.ov -->
+      </div><!-- /.pin -->
     </section>
   </main>
 
-  <div id="zaelzo-footer-mount"></div>
-  <script src="/js/vendor/gsap.min.js" defer></script>
-  <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/js/motion.js?v=20261212p1" defer></script>
-  <script src="/js/products.js?v=20261212p1" defer></script>
-  <script src="/js/store.js?v=20261212p1" defer></script>
-  <script src="/js/ui.js?v=20261212p1" defer></script>
-  <script src="/js/home.js?v=20261212p1" defer></script>
+  <!-- Pear.no-Style Frosted Full-Screen Navigation Menu Sheet -->
+  <div class="pear-menu-sheet" id="pear-menu-sheet" hidden aria-label="Menu navigasi ZAELZO">
+    <div class="pear-menu-backdrop" id="pear-menu-backdrop"></div>
+    <div class="pear-menu-panel">
+      <div class="pear-menu-top">
+        <span class="tag">ZAELZO PARFUM · NAVIGASI</span>
+        <button type="button" class="pear-menu-close" id="pear-menu-close" aria-label="Tutup menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
+      </div>
+      <div class="pear-menu-grid">
+        <div class="pear-menu-col">
+          <span class="pear-menu-eyebrow">E-Commerce &amp; Butik</span>
+          <a href="/collection/" class="pear-menu-big">Koleksi Parfum</a>
+          <a href="/scent-finder/" class="pear-menu-big">Scent Advisor</a>
+          <a href="/cart/" class="pear-menu-big">Keranjang Belanja</a>
+          <a href="/about/" class="pear-menu-big">Tentang ZAELZO</a>
+          <a href="/account/" class="pear-menu-big">Akun ZAELZO Club</a>
+        </div>
+        <div class="pear-menu-col">
+          <span class="pear-menu-eyebrow">Bab Storytelling</span>
+          <button type="button" class="pear-menu-chapter" data-jump="0.000"><span>00</span> Pembukaan</button>
+          <button type="button" class="pear-menu-chapter" data-jump="0.062"><span>01</span> Filosofi ZAELZO</button>
+          <button type="button" class="pear-menu-chapter" data-jump="0.275"><span>02</span> Arsitektur Aroma</button>
+          <button type="button" class="pear-menu-chapter" data-jump="0.455"><span>03</span> Dualitas Siang &amp; Malam</button>
+          <button type="button" class="pear-menu-chapter" data-jump="0.680"><span>04</span> Lima Kreasi Utama</button>
+          <button type="button" class="pear-menu-chapter" data-jump="0.865"><span>05</span> Private Concierge</button>
+        </div>
+      </div>
+      <div class="pear-menu-foot">
+        <button type="button" class="pear-menu-action" id="menu-open-search">Cari Varian atau Aroma</button>
+        <div class="pear-menu-social">
+          <a href="https://www.instagram.com/zaelzo.parfum" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/@zaelzo.parfum" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- On-Demand Campaign Film Screening Modal -->
+  <dialog class="screening" aria-label="Film kampanye ZAELZO" id="campaign-film">
+    <button type="button" class="screening-close" id="close-film-btn" aria-label="Tutup film">
+      <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17" /></svg>
+    </button>
+    <video id="campaign-video" controls playsinline preload="none" poster="/assets/editorial/hero-campaign.jpg">
+      <source src="/assets/video/zaelzo-campaign.mp4" type="video/mp4" />
+      <source src="/assets/video/zaelzo-campaign.webm" type="video/webm" />
+    </video>
+  </dialog>
+
+  <noscript>
+    <div style="padding:2rem;background:#0b0a09;color:#fffaea;text-align:center;">
+      <p>Aktifkan JavaScript untuk pengalaman storytelling interaktif ZAELZO, atau langsung buka <a href="/collection/" style="color:#d2ad62;text-decoration:underline;">Koleksi Parfum ZAELZO</a>.</p>
+    </div>
+  </noscript>
+
+  <script src="/js/products.js?v=20261212p3" defer></script>
+  <script src="/js/store.js?v=20261212p3" defer></script>
+  <script src="/js/ui.js?v=20261212p3" defer></script>
+  <script src="/js/home.js?v=20261212p3" defer></script>
 </body>
 </html>
